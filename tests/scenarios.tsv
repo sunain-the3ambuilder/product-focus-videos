@@ -1,0 +1,39 @@
+# scenario	file (under skills/product-focus-videos/references/)	phrase the file must contain
+Website or web app: site link + repo + reference reels	shared/PRODUCT-TYPES.md	## Website or web app
+Mobile app: Simulator route	shared/PRODUCT-TYPES.md	Route A · Claude drives the Simulator
+Mobile app: phone screen recordings route	shared/PRODUCT-TYPES.md	Route B · The user records their phone
+What the Simulator can't show	shared/PRODUCT-TYPES.md	The Simulator can't show
+Desktop app	shared/EDGE-CASES.md	**Desktop app**
+Command-line tool	shared/PRODUCT-TYPES.md	Command-line tool
+Physical product	shared/PRODUCT-TYPES.md	Physical product
+Only an idea, no product	shared/EDGE-CASES.md	**Only an idea, no product yet**
+Only a Figma file	shared/EDGE-CASES.md	**Only a Figma file**
+Product still in development	shared/EDGE-CASES.md	**Product still in development**
+Web app behind a login	shared/EDGE-CASES.md	**Web app behind a login**
+Live site, no repo	shared/EDGE-CASES.md	**A live site but no repo**
+Repo, no live site	shared/EDGE-CASES.md	**A repo but no live site**
+Android as well as iOS	shared/EDGE-CASES.md	**Android as well as iOS**
+No reference reel	shared/EDGE-CASES.md	**No reference reel**
+Instagram link needs a login or won't download	shared/EDGE-CASES.md	**Instagram link needs a login or won't download**
+TikTok or Shorts link	shared/EDGE-CASES.md	**TikTok or YouTube Shorts link**
+Music that can't be reused	shared/EDGE-CASES.md	**The reference uses a song**
+No ElevenLabs key	shared/EDGE-CASES.md	**No ElevenLabs key or connector**
+Credits running out	shared/EDGE-CASES.md	**Credits running out**
+A language other than English	shared/EDGE-CASES.md	**A language other than English**
+No avatar or mascot yet	shared/EDGE-CASES.md	**No avatar or mascot yet**
+3D mascot	shared/CAST.md	## 3D mascots
+9:16 output	shared/EDGE-CASES.md	**9:16 reel, Short or TikTok**
+1:1 output	shared/EDGE-CASES.md	**1:1 feed post**
+16:9 product video	shared/EDGE-CASES.md	**16:9 product video**
+App Store preview	shared/EDGE-CASES.md	**App Store preview**
+Private data in screen recordings	shared/EDGE-CASES.md	**Private data in a recording**
+A render fails halfway	shared/EDGE-CASES.md	**A render fails halfway**
+First install with nothing set up	shared/EDGE-CASES.md	**First install, nothing set up**
+Missing tools	shared/EDGE-CASES.md	**Missing tools**
+What the skill asks before it starts	shared/WORKFLOW.md	### A · Always (first video for a product)
+Replicate a reel from a link	formats/replicate.md	## 1 · Ask first
+Several links at once	formats/replicate.md	## Several links at once
+Research what works in a niche	formats/research.md	## 2 · Find the outliers
+A private kit per product	formats/kit.md	## 2 · Build the kit
+Posting: Creator vs Business accounts	shared/INSTAGRAM-POSTING.md	**Creator or Business account?**
+Songs added at upload, never baked in	shared/INSTAGRAM-POSTING.md	**Named songs are added in Instagram's audio picker

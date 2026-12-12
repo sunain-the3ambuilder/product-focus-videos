@@ -1,0 +1,11 @@
+# copy to .gitignore in the kit
+media/
+*.mp4
+*.mov
+*.m4a
+*.mp3
+*.wav
+*.blend
+*.zip
+.env
+.DS_Store

@@ -16,7 +16,7 @@
 set -euo pipefail
 
 REPO_URL="${PFV_REPO_URL:-https://github.com/sunainuxdesigner-web/product-focus-videos.git}"
-SKILLS=(product-focus-videos product-focus-reel product-focus-linkedin-x product-focus-pitch product-focus-product-video product-focus-founder-edit product-focus-strategy product-focus-cast product-focus-avatar product-focus-ugc)
+SKILLS=(product-focus-videos product-focus-reel product-focus-replicate product-focus-research product-focus-kit product-focus-linkedin-x product-focus-pitch product-focus-product-video product-focus-founder-edit product-focus-strategy product-focus-cast product-focus-avatar product-focus-ugc)
 
 say()  { printf '%s\n' "$*"; }
 ok()   { printf '  \033[32m✓\033[0m %s\n' "$*"; }
@@ -47,7 +47,7 @@ if [ -n "${BASH_SOURCE[0]:-}" ] && [ -f "${BASH_SOURCE[0]}" ]; then
   [ -d "$HERE/skills/product-focus-videos" ] && SRC="$HERE/skills"
 fi
 TMP=""
-cleanup() { [ -n "$TMP" ] && rm -rf "$TMP"; }
+cleanup() { if [ -n "$TMP" ]; then rm -rf "$TMP"; fi; }
 trap cleanup EXIT
 if [ -z "$SRC" ] && [ $UNINSTALL = 0 ]; then
   command -v git >/dev/null || die "git is needed to download the skills"
@@ -120,6 +120,8 @@ if command -v ffmpeg >/dev/null; then FILTERS="$(ffmpeg -hide_banner -filters 2>
 if command -v python3 >/dev/null && ! python3 -c "import numpy, scipy, soundfile" 2>/dev/null; then warn "Python packages for music, checks and the avatar tools: pip install numpy scipy soundfile"; fi
 command -v rhubarb >/dev/null || warn "Rhubarb Lip Sync (only for talking avatars): https://github.com/DanielSWolf/rhubarb-lip-sync/releases (put rhubarb on your PATH)"
 if command -v node >/dev/null && ! (cd "$HOME" && node -e "require.resolve('playwright')" 2>/dev/null) && ! command -v playwright >/dev/null; then warn "Playwright (renders the frames): npm i -g playwright && npx playwright install chromium"; fi
+command -v yt-dlp >/dev/null || warn "yt-dlp (only to remake a reel from a link): brew install yt-dlp  |  pip install yt-dlp"
+if command -v python3 >/dev/null && ! python3 -c "import faster_whisper" 2>/dev/null && ! python3 -c "import mlx_whisper" 2>/dev/null && ! python3 -c "import whisper" 2>/dev/null; then warn "Whisper (transcripts of reels and checks): pip install faster-whisper  (or mlx-whisper on Apple Silicon)"; fi
 
 say ""
 say "✅ Everything is done. Product Focus Videos is installed."
@@ -129,7 +131,7 @@ say "   Start with: product-focus-videos (it picks the right format for you)"
 [ ${#MISSING[@]} -gt 0 ] && say "   Before rendering, install: ${MISSING[*]}"
 say ""
 
-KICKOFF='Use the product-focus-videos skill. Get ready to make videos for the product in this folder: read the skill and all its references (rules, workflow, cast, craft, pipeline, sound, voices, skill map, templates), build the brand brain from this repo and its live site, load video-brain/CAST.md and video-brain/STYLE-LOCK.md if they exist, find where the real product can be captured, and check the tools and voice options. Then ask me the kickoff questions you cannot answer yourself in one message with a suggested answer for each (including whether I have characters or want you to create one, which voice, how much you should do on your own, and my credit budget), reply "done", and ask which video to make first: an Instagram reel, a product video, an investor video, a LinkedIn/X founder video, a founder edit, a new character, your own cartoon avatar from a photo, or a UGC video. Always ask me a few questions before making anything.'
+KICKOFF='Use the product-focus-videos skill. Get ready to make videos for the product in this folder: read the skill and all its references (rules, workflow, cast, craft, pipeline, sound, voices, skill map, templates), build the brand brain from this repo and its live site, load video-brain/CAST.md and video-brain/STYLE-LOCK.md if they exist, work out what kind of product it is (website, mobile app or other) and where the real product can be captured, and check the tools and voice options. Then ask me the kickoff questions you cannot answer yourself in one message with a suggested answer for each (including whether I have characters or want you to create one, which voice, how much you should do on your own, and my credit budget), reply "done", and ask which video to make first: an Instagram reel, a remake of a reel I paste a link to, a product video, an investor video, a LinkedIn/X founder video, a founder edit, a new character, your own cartoon avatar from a photo, a UGC video, research into what works in my niche, or a private reel kit for this product. Always ask me a few questions before making anything.'
 
 if [ "$START" = ask ]; then
   if [ -r /dev/tty ] && { command -v claude >/dev/null || command -v codex >/dev/null; }; then

@@ -39,13 +39,17 @@ Get ready to make videos for the product in this folder.
 1. Read the product-focus-videos skill and everything in its references (rules, workflow, cast, craft, pipeline, sound, voices, skill map, templates).
 2. Build the brand brain (video-brain/BRAND-BRAIN.md) from this repo and the live site [YOUR URL]: name and pronunciation, colours, fonts, logo, who it's for, what's LIVE today and what isn't. Never guess.
 3. Check for video-brain/CAST.md (characters/mascots) and video-brain/STYLE-LOCK.md (approved patterns) and load them if they exist.
-4. Find where the real product can be captured and test one screenshot.
+4. Work out what kind of product this is (website, mobile app or other; see PRODUCT-TYPES.md), find where the real product can be captured, and test one capture.
 5. Check the video tools and the voice options you can use (connector, API key or a free local voice).
 6. Ask me the kickoff questions you can't answer yourself — in one message, with a suggested answer for each — including characters (do I have any, or should you create one?), voice, how much you should do on your own, and my credit budget.
 Then reply "done" and ask which video to make first.
 ```
 
 In Codex or another tool without slash commands, drop the first line. It starts with "Use the product-focus-videos skill." instead.
+
+**A website or web app?** Add: "My product is a website: [live link], repo: [GitHub link]. Reels I like: [links or none]. Pick the voices and the format yourself and tell me why."
+
+**A mobile app?** Add: "My product is a mobile app: repo [link or this folder], store link [link]. Tell me which screens you can record in the Simulator and which ones I should record on my phone."
 
 ---
 
@@ -114,6 +118,27 @@ Every prompt for the image AI, step by step with examples: [AVATAR-AND-LIP-SYNC.
 Make a UGC-style video for [product] for [audience]. Ask me your questions first: which way (my cartoon avatar, an AI creator through my [provider] key, or me on camera), the hook, the voice and the budget. Write 40 hooks and pick the best 5. Keep it a demo, never a testimonial.
 ```
 
+### 🔁 A reel like one you saw (from a link)
+
+```
+/product-focus-replicate
+Make this reel for [product]: [link]. Presenter: [my mascot / my cartoon avatar / me / text only / two versions]. Voice: [name, or "pick one"]. Ask me your questions, then show me the breakdown and the beat table before you build.
+```
+
+### 🔎 Study a niche and plan reels
+
+```
+/product-focus-research
+Find what's working for [kind of product] on Instagram. Start from these accounts or reels: [handles or links]. Break down the top [10 / 50], and give me a playbook of reels for [product], cheapest and strongest first.
+```
+
+### 🗂️ A private kit for a product (so every new chat remembers it)
+
+```
+/product-focus-kit
+Set up a private reel kit for [product] in [folder]. My reels are in [folder], recordings in [folder], mascot in [folder]. Make it a private GitHub repo: [yes / no].
+```
+
 ### ⚡ One prompt for a fast animated reel
 
 ```
@@ -170,6 +195,8 @@ Change the lock: [value] → [new value], because [reason]. Apply it from the ne
 
 ## 5 · A video you like ("make one like this")
 
+To **remake** it for your product, use `/product-focus-replicate` (above). To only **learn** from it:
+
 ```
 Analyse this video for structure, pacing and sound only — not its footage, music or look: the hook (frame 0, first words, time of the first word), the beat sheet with timestamps, cuts a minute and the longest still stretch, the music and its level, every sound effect and what it marks, the voice, and the CTA. Then tell me the one or two techniques worth using for [product], write the brief, and wait for my OK. Keep the analysis private and delete any download afterwards.
 ```
@@ -193,6 +220,9 @@ You're my video producer for [product]. Read every attached file fully: PRODUCT-
 | Not sure, or start here | `/product-focus-videos` | "Use the product-focus-videos skill …" |
 | Ideas, hooks, scripts, a series | `/product-focus-strategy` | "Use product-focus-strategy …" |
 | Reel, Short, TikTok | `/product-focus-reel` | "Use product-focus-reel …" |
+| A reel like one I paste a link to | `/product-focus-replicate` | "Use product-focus-replicate …" |
+| What works in my niche, and a plan | `/product-focus-research` | "Use product-focus-research …" |
+| A private kit for my product | `/product-focus-kit` | "Use product-focus-kit …" |
 | Product or launch video | `/product-focus-product-video` | "Use product-focus-product-video …" |
 | Investor video | `/product-focus-pitch` | "Use product-focus-pitch …" |
 | LinkedIn / X founder video | `/product-focus-linkedin-x` | "Use product-focus-linkedin-x …" |

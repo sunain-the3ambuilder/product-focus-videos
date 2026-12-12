@@ -31,7 +31,7 @@ Every format skill follows these four stages. The founder answers questions once
    - **"Do you already have characters or a mascot?"** If yes: which ones, and where are the files (images, layered art, a 3D model, a link) or a description? Load or create the cast entry.
    - **If not: "Do you want one?"** Options: *no characters* (product, narrator and text only); *yes, Claude creates an original one*; *not sure, suggest some*.
    - **If Claude creates one:** what kind (person, animal, object or mascot, robot, something abstract), its job next to the product (sceptic, believer, guide, narrator), its personality in three words, and who it's for (kids, shop owners, developers…). Then follow `product-focus-cast`.
-6. **The real product.** Where to capture it (live URL, a test account, local dev command), and which features must or must not appear?
+6. **The real product.** What kind is it (website or web app, iOS or Android app, desktop app, command-line tool, physical product)? Where do I get the real screens: the live link and repo, a test account, the Simulator, or your phone screen recordings (`PRODUCT-TYPES.md` says what each needs)? Which features must or must not appear?
 7. **How much I do alone** (pick one; it applies until changed):
    - **Full auto:** I build, self-review and deliver. You review the finished video.
    - **Script gate (recommended):** you approve the script and the voice before I render; everything else is automatic.
@@ -42,7 +42,10 @@ Every format skill follows these four stages. The founder answers questions once
 
 | Format | Ask |
 |---|---|
-| **Instagram reel / Short** | Which reel family (character skit, real moment, founder talking head, faceless explainer, numbered list)? A one-off or a series (name, number, posting day)? The CTA keyword, and who sends the promised thing? |
+| **Instagram reel / Short** | Which reel family (character skit, real moment, founder talking head, faceless explainer, numbered list) or which format from `REEL-FORMATS.md`? A one-off or a series (name, number, posting day)? The CTA keyword, and who sends the promised thing? Which accounts post it, and are they Creator or Business (`INSTAGRAM-POSTING.md`)? |
+| **Replicate a reel from a link** | The link(s); who presents (mascot, avatar, you, text) and in how many versions; one voice per version; the real screens needed and whether recordings exist; the accounts; anything a reel must never promise (`product-focus-replicate` §1) |
+| **Research the reels that work** | Links, competitor accounts or a topic; how many reels; what you can record or film; whether I may read profiles in your signed-in browser, read-only (`product-focus-research` §1) |
+| **A private kit for a product** | Where the kit lives; a private repo or not; where the finished reels, recordings, mascot, avatar and voices are; whether small images go in the repo (`product-focus-kit` §1) |
 | **Product video** | Which feature or flow is the story? Which customer type is the hero? One cut or several (16:9 + 9:16, 30 s + 60 s)? Is a URL or QR in the end card? |
 | **Investor video** | Cold email cut (75–90 s) or full film (2–4 min)? The stage and the ask, if it's to be shown at all? Which numbers are confirmed, with their sources? Who presents, and is there raw founder footage? |
 | **Founder video (LinkedIn / X)** | Which story or lesson? Raw footage to use (path), or record new takes (I'll write a shot list)? Is it in a series ("Day N of …")? Who posts it, and when? |
@@ -147,8 +150,16 @@ In Claude Code, type the slash command, or just describe the video: `product-foc
 | Founder video for LinkedIn or X | `/product-focus-linkedin-x` | The founders' own voices, a "Day N" series, plus the post text |
 | Edit raw founder footage | `/product-focus-founder-edit` | Transcripts, cuts on word boundaries, levelled voice, captions |
 | Add, change or retire a character or mascot | `/product-focus-cast` | Interview, art check, voice audition, screen test |
+| A talking cartoon of you from one photo | `/product-focus-avatar` | Pose sheet → talking strips → lip-synced presenter |
+| A UGC or creator-style video | `/product-focus-ugc` | Your avatar, an AI creator, or you on camera; always a demo |
+| Remake a reel from a link for your product | `/product-focus-replicate` | Fetch, transcribe, frame-by-frame breakdown, your version with real screens |
+| Find what works in your niche and plan reels | `/product-focus-research` | Outliers, breakdowns, a playbook in order |
+| Set up a private kit so any session keeps making the same reels | `/product-focus-kit` | START-HERE, starter prompt, brain, cast, reels log, asset map, its own command |
 
 ## Edge cases for the whole workflow
+
+The full list, by product, reference, voice, output and new user, is in `EDGE-CASES.md`. The most common:
+
 
 | Situation | What to do |
 |---|---|

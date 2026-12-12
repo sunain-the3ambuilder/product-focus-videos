@@ -8,7 +8,7 @@
 
 [![The 47-second intro reel: a talking cartoon avatar, made from photos, explains the skills](media/intro-reel/preview.gif)](media/intro-reel/intro-reel.mp4)
 
-▶️ **[Watch the intro reel (MP4, 47 s, 9:16)](media/intro-reel/intro-reel.mp4).** A talking cartoon made from photos with `product-focus-avatar` (art from ChatGPT, everything else in code). The avatar is the author's own face: [not licensed for reuse](#15--questions-and-problems). Every one of its 8 poses has its own drawn mouths (closed, open, round), swapped in place on every syllable, with blinks and a pose change on each beat, 16 motion effects, one sound per on-screen event, and nothing still for more than a second. The voice is Bismil, generated with [ElevenLabs](https://elevenlabs.io). Captions: [intro-reel.srt](media/intro-reel/intro-reel.srt). Source: [`media/intro-reel/source/`](media/intro-reel/source/).
+▶️ **[Watch the intro reel (MP4, 47 s, 9:16)](media/intro-reel/intro-reel.mp4).** A talking cartoon made from photos with `product-focus-avatar` (art from ChatGPT, everything else in code). The avatar is the author's own face: [not licensed for reuse](#19--questions-and-problems). Every one of its 8 poses has its own drawn mouths (closed, open, round), swapped in place on every syllable, with blinks and a pose change on each beat, 16 motion effects, one sound per on-screen event, and nothing still for more than a second. The voice is Bismil, generated with [ElevenLabs](https://elevenlabs.io). Captions: [intro-reel.srt](media/intro-reel/intro-reel.srt). Source: [`media/intro-reel/source/`](media/intro-reel/source/).
 
 ---
 
@@ -38,7 +38,16 @@ If the `/product-focus-…` commands don't show up straight away, restart Claude
 Make a 30-second Instagram reel about [product] for [who it's for]. Ask me your questions first.
 ```
 
-It asks a few questions, shows you the script, makes the video, checks it, and saves the style you approve. More prompts: [section 5](#5--start-the-first-prompt) and [section 7](#7--prompts-for-every-kind-of-video). **Want your own talking cartoon?** [AVATAR-AND-LIP-SYNC.md](AVATAR-AND-LIP-SYNC.md).
+It asks a few questions, shows you the script, makes the video, checks it, and saves the style you approve. More prompts: [section 5](#5--start-the-first-prompt) and [section 10](#10--prompts-for-every-kind-of-video). **Want your own talking cartoon?** [AVATAR-AND-LIP-SYNC.md](AVATAR-AND-LIP-SYNC.md).
+
+**3 · Or paste a reel you like.** Saw a reel that went viral? Paste its link:
+
+```
+/product-focus-replicate
+Make this reel for my product: https://www.instagram.com/reel/XXXXXXXX/
+```
+
+Claude watches it frame by frame, tells you why it works, and shows you a plan for your own version with your real product. It builds only after you say yes. [How it works](#7--make-a-reel-from-a-link).
 
 ---
 
@@ -49,24 +58,28 @@ It asks a few questions, shows you the script, makes the video, checks it, and s
 3. [Install it (one command)](#3--install-it-one-command)
 4. [What gets installed](#4--what-gets-installed)
 5. [Start: the first prompt](#5--start-the-first-prompt)
-6. [How a video gets made, step by step](#6--how-a-video-gets-made-step-by-step)
-7. [Prompts for every kind of video](#7--prompts-for-every-kind-of-video)
-8. [Characters and mascots](#8--characters-and-mascots)
-9. [Voices (listen here)](#9--voices-listen-here)
-10. [Slash commands: which one for which video](#10--slash-commands-which-one-for-which-video)
-11. [Which AI tools it works with](#11--which-ai-tools-it-works-with)
-12. [What you need on your computer](#12--what-you-need-on-your-computer)
-13. [What's in this repo](#13--whats-in-this-repo)
-14. [Rules it always follows](#14--rules-it-always-follows)
-15. [Questions and problems](#15--questions-and-problems)
+6. [What to give it: a website, a mobile app, or something else](#6--what-to-give-it-a-website-a-mobile-app-or-something-else)
+7. [Make a reel from a link](#7--make-a-reel-from-a-link)
+8. [Your private product kit](#8--your-private-product-kit)
+9. [How a video gets made, step by step](#9--how-a-video-gets-made-step-by-step)
+10. [Prompts for every kind of video](#10--prompts-for-every-kind-of-video)
+11. [Characters and mascots](#11--characters-and-mascots)
+12. [Voices (listen here)](#12--voices-listen-here)
+13. [Slash commands: which one for which video](#13--slash-commands-which-one-for-which-video)
+14. [Which AI tools it works with, and skills that help](#14--which-ai-tools-it-works-with-and-skills-that-help)
+15. [What you need on your computer](#15--what-you-need-on-your-computer)
+16. [What's in this repo, and the tests](#16--whats-in-this-repo-and-the-tests)
+17. [Rules it always follows](#17--rules-it-always-follows)
+18. [When things aren't simple (edge cases)](#18--when-things-arent-simple-edge-cases)
+19. [Questions and problems](#19--questions-and-problems)
 
 ---
 
 ## 1 · What is this? (the simple version)
 
-- **A "skill" is a set of instructions an AI assistant can learn.** This repo has **10 skills** that teach Claude (or Codex) to make videos.
+- **A "skill" is a set of instructions an AI assistant can learn.** This repo has **13 skills** that teach Claude (or Codex) to make videos.
 - **You install them once** with one command.
-- **Then you talk to Claude** in your product's folder: "Make an Instagram reel about my app."
+- **Then you talk to Claude** in your product's folder: "Make an Instagram reel about my app." Or paste a reel link: "Make this for my app."
 - **Claude asks you a few questions,** like "Which voice do you like?" or "Do you want a character?"
 - **Claude makes the video by itself:**
   - takes pictures and recordings of your real app;
@@ -94,6 +107,9 @@ That's it. You don't need to know video editing.
 | 🧑‍🎨 | **Your own cartoon avatar** | Upload one photo, get an 8-pose cartoon of you that talks, lip-synced to every word, presenting fast animated reels |
 | 🤳 | **UGC videos** | Creator-style videos three ways: your cartoon avatar (free), an AI creator through a connected API (budgeted), or you on camera with a shot list |
 | 🎭 | **Characters and mascots** | Your own characters, or brand-new ones Claude designs, kept the same in every video |
+| 🔁 | **A reel from a link** | Paste any Instagram reel, TikTok or Short. Claude breaks it down frame by frame and makes your version: same structure, your real product, your voice and characters |
+| 🔎 | **Research and a playbook** | Finds the reels that beat their own accounts in your niche, breaks each one down, and gives you an ordered list of reels to make |
+| 🗂️ | **A private kit for your product** | One folder (and an optional private repo) so any new chat knows your product, your cast, your voices and what's done and next, with its own command |
 | 🧠 | **Plans and scripts** | Series ideas, hooks, timed scripts, captions, and "why did people stop watching?" fixes |
 
 ---
@@ -114,7 +130,7 @@ git clone https://github.com/sunainuxdesigner-web/product-focus-videos.git && cd
 
 **What the installer does:**
 
-1. It finds the AI tools on your computer and installs the 10 skills for each one:
+1. It finds the AI tools on your computer and installs the 13 skills for each one:
    - **Claude Code:** `~/.claude/skills`;
    - **Codex:** `~/.codex/skills`;
    - **other Agent Skills tools:** `~/.agents/skills`.
@@ -149,13 +165,16 @@ Pass options through curl like this: `curl -fsSL …/install.sh | bash -s -- --c
 
 ## 4 · What gets installed
 
-Ten folders, one per skill. Each has a `SKILL.md` (the instructions) and a `references/` folder (guides, templates and tools).
+Thirteen folders, one per skill. Each has a `SKILL.md` (the instructions) and a `references/` folder (guides, templates and tools).
 
 | Skill | Slash command | What it does |
 |---|---|---|
 | **product-focus-videos** | `/product-focus-videos` | **Start here.** It reads your product, asks the kickoff questions, and sends each request to the right playbook. It holds all the shared guides, templates and tools |
 | **product-focus-strategy** | `/product-focus-strategy` | Plans before building: series ideas, hooks, timed scripts, captions, hook A/B tests, retention fixes |
 | **product-focus-reel** | `/product-focus-reel` | Instagram reels, Shorts and TikTok |
+| **product-focus-replicate** | `/product-focus-replicate` | Paste a reel link: it breaks the reel down and makes your version with your real product |
+| **product-focus-research** | `/product-focus-research` | Finds and studies the reels that work in your niche, then plans yours in order |
+| **product-focus-kit** | `/product-focus-kit` | Sets up a private kit for one product, so every new chat keeps making the same reels |
 | **product-focus-product-video** | `/product-focus-product-video` | Product, explainer, feature and launch videos |
 | **product-focus-pitch** | `/product-focus-pitch` | Investor videos sent by email (the word "pitch" is only in the skill name, never on screen) |
 | **product-focus-linkedin-x** | `/product-focus-linkedin-x` | LinkedIn and X founder videos, plus the post text |
@@ -168,18 +187,22 @@ Ten folders, one per skill. Each has a `SKILL.md` (the instructions) and a `refe
 
 | File | What it's for |
 |---|---|
-| `shared/RULES.md` | The rules every video follows (section 14) |
+| `shared/RULES.md` | The rules every video follows (section 17) |
+| `shared/PRODUCT-TYPES.md` | What to give it for a website, a mobile app and other products (section 6) |
+| `shared/EDGE-CASES.md` | What it does when things aren't simple (section 18) |
+| `shared/REEL-FORMATS.md` | Ten reel formats that keep going viral, from a study of 50 reels |
+| `shared/INSTAGRAM-POSTING.md` | What goes in `POST.md`, Creator vs Business accounts, songs, and reading your numbers |
 | `shared/WORKFLOW.md` | How every video is made: ask → build → self-review → your notes → lock |
 | `shared/CAST.md` | How characters and mascots work, with every edge case |
 | `shared/MOTION-EFFECTS.md` | 18 motion effects, the sound for each event, the 1-second pace check and a one-prompt reel template |
 | `shared/SHORT-FORM-CRAFT.md` | The craft of short videos: hooks, structure, retention, editing, sound, series, a 10-point quality gate |
 | `shared/PIPELINE.md` | The video pipeline, step by step |
 | `shared/SOUND.md` | Voice, music, sound effects and loudness |
-| `shared/voices.json` | The six starter voices (section 9) |
+| `shared/voices.json` | The starter voices (section 12) |
 | `shared/SKILL-MAP.md` | Other skills that can help, if you have them installed |
 | `shared/BRAND-BRAIN-TEMPLATE.md` | The form Claude fills in about your product |
 | `shared/tools/` | `render-film.mjs` (draws frames), `mix.sh` (mixes and encodes), `check.sh` (checks the video), `synth_kit.py` (music), `sfx_kit.py` (sound effects), `distractatron.py` (finds boring still moments), `avatar_cut.py` (pose sheet or strip → transparent poses), `pose_canvas.py` (a pose on magenta, to upload), `talk_pose.py` (a talking strip → base pose, mouth patches, eyes, check image), `talk_strip.py` (the patch maker), `mouth_track.py` (Rhubarb + loudness → 30 fps mouth track), `avatar_data.py` (poses + track → `data.js`), `talking-avatar.js` (drop-in talking avatar for a page), `mouth_fit.py` (older fallback) |
-| `templates/` | `script-sheet.md`, `series-plan.md`, `episode-brief.md`, `video-brief.md`, `style-lock.md` |
+| `templates/` | `script-sheet.md`, `series-plan.md`, `episode-brief.md`, `video-brief.md`, `style-lock.md`, `reel-breakdown.md`, and `kit/` (every file of a product kit) |
 
 **What Claude creates in your product's folder** (nothing is created outside it):
 
@@ -207,7 +230,7 @@ Get ready to make videos for the product in this folder.
 1. Read the product-focus-videos skill and everything in its references (rules, workflow, cast, craft, pipeline, sound, voices, skill map, templates).
 2. Build the brand brain (video-brain/BRAND-BRAIN.md) from this repo and the live site [YOUR URL]: name and pronunciation, colours, fonts, logo, who it's for, what's LIVE today and what isn't. Never guess.
 3. Check for video-brain/CAST.md (characters/mascots) and video-brain/STYLE-LOCK.md (approved patterns) and load them if they exist.
-4. Find where the real product can be captured and test one screenshot.
+4. Work out what kind of product this is (website, mobile app or other), find where the real product can be captured, and test one capture.
 5. Check the video tools and the voice options you can use (connector, API key or a free local voice).
 6. Ask me the kickoff questions you can't answer yourself — in one message, with a suggested answer for each — including characters, voice, how much you should do on your own, and my credit budget.
 Then reply "done" and ask which video to make first.
@@ -222,23 +245,130 @@ Then reply "done" and ask which video to make first.
 | 1 | Who's the video for, and what should they do after watching? | "Salon owners; try the free plan" |
 | 2 | Where will it be posted, how long, and in what language? | "Instagram, 30 s, English" |
 | 3 | What should it look and feel like? | "Our brand colours, calm and premium" |
-| 4 | Whose voice? (founders, one of the six voices, a character, or none) | "sarah" |
+| 4 | Whose voice? (founders, one of the starter voices, a character, or none) | "sarah" |
 | 5 | **Who's on screen:** nobody, your cartoon avatar, a character, you on camera, or an AI creator? | "My cartoon avatar from my photo" |
-| 6 | Where can it capture the real product? | "The local dev server, logged in as the test user" |
+| 6 | **What kind of product is it, and where do the real screens come from?** (the live link and repo, a test login, the Simulator, or your phone recordings: [section 6](#6--what-to-give-it-a-website-a-mobile-app-or-something-else)) | "An iPhone app; use the Simulator, I'll record the Screen Time shield on my phone" |
 | 7 | **How much should it do on its own?** Full auto, show me the script first, or ask at every step | "Show me the script first" |
 | 8 | **Credit budget** for paid voices | "Up to 2,000 ElevenLabs credits a month" |
 
-The format you pick adds a few questions of its own. For a reel, for example: which reel style, a one-off or a series, and the CTA keyword.
+The format you pick adds a few questions of its own. For a reel, for example: which reel style or format, a one-off or a series, the CTA keyword, and which accounts post it (Creator or Business). For a reel from a link: who presents, how many versions, and which real screens it needs.
 
 ---
 
-## 6 · How a video gets made, step by step
+## 6 · What to give it: a website, a mobile app, or something else
+
+Every video shows your **real** product. What you need to give depends on what your product is. Claude works out which kind it is from your folder or link, and asks only for what's missing.
+
+### 🌐 A website or web app
+
+**You give:**
+
+1. the link to the live site;
+2. the GitHub repo link (or open Claude in the repo's folder);
+3. any reels you like, as links (optional);
+4. a test login, if the pages you want to show are behind sign-in.
+
+**Claude does the rest:** reads the repo and the site for your name, colours, fonts, logo and what's live today; picks the voices and the reel format itself (and tells you why, so you can change them); records your real site with Playwright (the live site, or your local dev server); writes, builds, checks and sends you v1.
+
+```
+/product-focus-videos
+My product is a website: [live link], repo: [GitHub link]. Reels I like: [links, or "none"]. Make an Instagram reel for [who it's for]. Pick the voice and format yourself and tell me why.
+```
+
+### 📱 A mobile app (iPhone or Android)
+
+Claude offers **two ways to get your real screens**, and recommends one:
+
+| | Route A · Claude drives the Simulator | Route B · You record your phone |
+|---|---|---|
+| **You give** | The app's repo, on a Mac with Xcode (iPhone) or Android Studio (Android) | 10–30 s screen recordings of the flows Claude lists for you |
+| **Claude does** | Builds the app, opens the Simulator or emulator, taps through each flow and records it, with a clean status bar | Cuts your clips, crops the status bar, checks every frame for private details |
+| **Best for** | The app's own screens; no work for you | Anything the Simulator can't show: Screen Time shields, notifications from other apps, the camera, widgets, purchases. Also when the app doesn't build on this computer |
+| **How to record** | Nothing to do | iPhone: Control Centre → Screen Recording. Android: Quick Settings → Screen record. Turn on Do Not Disturb first |
+
+Many reels use both: the Simulator for the app's screens, your phone for the moments only a real phone can show. Claude tells you which shots need your phone.
+
+```
+/product-focus-videos
+My product is a mobile app: repo [link or this folder], App Store / Play link [link]. Make an Instagram reel. Tell me which screens you can record in the Simulator and which ones I should record on my phone.
+```
+
+### 🧩 Something else
+
+| Your product | What you give | Where the real screens come from |
+|---|---|---|
+| **Desktop app** | The repo or the installed app, a test account | A recording of the app window |
+| **Command-line tool** | The repo and the install command | A real terminal session, recorded |
+| **Physical product or service** | Photos and videos you own, your website | Your own footage (Claude never generates the product) |
+| **Only an idea or a Figma file** | The idea or the file | No app screens yet: Claude offers a founder reel about what you're building, or waits for a build. Figma frames are shown only as designs, never as a working app |
+
+Every case, step by step: [`PRODUCT-TYPES.md`](skills/product-focus-videos/references/shared/PRODUCT-TYPES.md).
+
+---
+
+## 7 · Make a reel from a link
+
+Paste a link to any Instagram reel, TikTok or YouTube Short. Claude copies **how it's made** (the hook, the beats, the pace, the cuts, the kind of ending), never **what's in it** (the creator's footage, words, music or look).
+
+```
+/product-focus-replicate
+Make this reel for my product: [link]
+```
+
+**What happens, step by step:**
+
+1. **It asks a few questions** (one message, with a suggested answer for each): which product, which real screens it needs and whether you have recordings, who presents (your mascot, your cartoon avatar, you, or text only, and whether you want two versions), which voice, which accounts will post it and whether they're Creator or Business accounts, anything a reel must never promise, and your credit budget.
+2. **It fetches the reel privately.** It asks before downloading. If Instagram blocks the download, it asks you to save the reel (Share → Download) and drop the file in. The download is deleted when your reel is done.
+3. **It transcribes it** with word timings. Music-only reels are flagged, because their transcripts are unreliable.
+4. **It breaks it down frame by frame:** the first frame, the hook at 0.2 s, 1 s and 2.2 s, a contact sheet, the number of cuts, the loudness, and whether music sits under the voice. It writes one row: format, hook, music and audio, visuals, transitions and pace, middle, CTA, and why it works. It names the format from [ten proven formats](skills/product-focus-videos/references/shared/REEL-FORMATS.md).
+5. **It writes your version:** the same length and beats, every line new and about your product, every shot your real product. Three hook options (scored, if you have a hook scorer such as `ig-reel` installed). Every claim checked as true today.
+6. **It shows you the plan** (the breakdown, a beat table, the voices, the screens, the cost) and **builds only after your yes**.
+7. **It builds and checks it:** voice, captions from the voice's word timings, your real screens, your presenter, music and sounds, 1080×1920 at −14 LUFS. Then it watches its own video and fixes what it finds.
+8. **You get** the MP4 and a `POST.md`: caption, cover, which account posts it, collab, time slot, and whether to add a song in Instagram's audio picker. Claude never posts.
+
+**Several links?** Use `/product-focus-research` to rank them and turn them into a playbook, then make them one at a time.
+
+```
+/product-focus-research
+Here are [N] reels from my niche: [links]. Break each one down, tell me which formats work, and give me a list of reels to make for [product], cheapest and strongest first.
+```
+
+---
+
+## 8 · Your private product kit
+
+A kit is one folder for one product that holds everything a new chat needs to keep making your reels the same way: what the product is, your voice and tone, your mascot and avatar, your voices, your accounts, the reels you've made and the ones next, your research, and a map of where every video and recording is on your computer. It's also a skill, so one command starts the next reel.
+
+```
+/product-focus-kit
+Set up a private reel kit for [product]. My finished reels are in [folder], my screen recordings in [folder], my mascot in [folder]. Make it a private GitHub repo too.
+```
+
+**What it makes** (a private folder, never in this public repo):
+
+```
+<product>-reels/
+├── SKILL.md            /<product>-reels starts the next reel
+├── START-HERE.md       read first: the product, rules, cast, where everything is, how to make the next reel
+├── STARTER-PROMPT.md   paste into any new chat
+├── brain/              brand brain, voice, cast, accounts, style lock, decision log, open items
+├── reels/              REELS-LOG.md (done, scheduled, next) and a POST.md per reel
+├── research/           playbook, breakdowns, reference links
+├── assets/ASSETS.md    where every video, recording, mascot and avatar file lives on your computer
+└── media/              your heavy files (git-ignored: they stay on your computer)
+```
+
+**Videos, recordings and voice audio stay on your computer.** The private repo holds the text, and small images (mascot stills, avatar poses) only if you say yes. After every reel, Claude updates the log, the asset map and the decision log.
+
+---
+
+## 9 · How a video gets made, step by step
 
 These pictures are frames from the video at the top of this page.
 
 | | |
 |---|---|
-| ![Run one command](media/steps/2-install.jpg) | **1 · Install.** One command installs the 10 skills into Claude Code and Codex. |
+| ![Run one command](media/steps/2-install.jpg) | **1 · Install.** One command installs the skills into Claude Code and Codex. |
 | ![Answer a few questions](media/steps/3-questions.jpg) | **2 · Questions.** Claude asks what it can't find out itself, once, in one message, with a suggested answer for each. |
 | ![Claude builds it](media/steps/4-build.jpg) | **3 · Build.** It captures your real product, writes a timed script, generates the voice, composes the music and renders every frame in code. |
 | ![It checks its own work](media/steps/5-checks.jpg) | **4 · Self-review.** It checks its own video (loudness, no still moments longer than 3 s, the transcript matches the script, no banned words, only the real product), fixes what it finds, and repeats up to 3 times before you see it. |
@@ -264,7 +394,7 @@ your words ──► brand brain + kickoff answers ──► brief / script shee
 
 ---
 
-## 7 · Prompts for every kind of video
+## 10 · Prompts for every kind of video
 
 Fill in the brackets, or leave them out and Claude will ask. All of these are also in [START-PROMPT.md](START-PROMPT.md).
 
@@ -327,7 +457,28 @@ Approved. Lock this as the pattern for [format/series] in video-brain/STYLE-LOCK
 Change the lock: [value] → [new value], because [reason]. Apply it from the next video on.
 ```
 
-**👀 "Make one like this video I saw"**
+**🔁 Make a reel like one you saw (from a link)**
+
+```
+/product-focus-replicate
+Make this reel for [product]: [link]. Presenter: [my mascot / my cartoon avatar / me / text only / two versions]. Voice: [name, or "pick one"]. Ask me your questions, then show me the breakdown and the beat table before you build.
+```
+
+**🔎 Study a niche and plan reels**
+
+```
+/product-focus-research
+Find what's working for [kind of product] on Instagram. Start from these accounts or reels: [handles or links]. Break down the top [10 / 50], and give me a playbook of reels for [product], cheapest and strongest first.
+```
+
+**🗂️ Set up a private kit for a product**
+
+```
+/product-focus-kit
+Set up a private reel kit for [product] in [folder]. My reels are in [folder], recordings in [folder], mascot in [folder]. Make it a private GitHub repo: [yes / no].
+```
+
+**👀 Learn from a video without remaking it**
 
 ```
 Analyse this video for structure, pacing and sound only — not its footage, music or look: the hook, the beat sheet with timestamps, cuts a minute, the music level, every sound effect, the voice and the CTA. Tell me the one or two techniques worth using for [product], write the brief, and wait for my OK. Keep the analysis private and delete any download afterwards.
@@ -335,7 +486,7 @@ Analyse this video for structure, pacing and sound only — not its footage, mus
 
 ---
 
-## 8 · Characters and mascots
+## 11 · Characters and mascots
 
 Characters are optional. Claude asks about them in the kickoff, and again the first time a video could use one.
 
@@ -369,7 +520,7 @@ Characters are optional. Claude asks about them in the kickoff, and again the fi
   - three or more characters, with at most two talking at once.
 - **The kind of character:**
   - a silent mascot (no invented voice);
-  - a 3D mascot;
+  - a 3D mascot (the approved model only, never redrawn; stills for approval before a full render; see `CAST.md`, "3D mascots");
   - only a logo, which becomes a mascot made from its shapes;
   - one flat image, animated as a cut-out with a matched blink and mouth;
   - a sketch or photo of a toy, used as the brief.
@@ -412,7 +563,7 @@ Make a UGC-style video for [product] for [audience]. Ask me your questions first
 
 ---
 
-## 9 · Voices (listen here)
+## 12 · Voices (listen here)
 
 Claude can generate every voice line itself. There are 17 starter voices. Click to listen:
 
@@ -453,13 +604,16 @@ Claude can generate every voice line itself. There are 17 starter voices. Click 
 
 ---
 
-## 10 · Slash commands: which one for which video
+## 13 · Slash commands: which one for which video
 
 | You want | Claude Code | Codex / other tools (say this) |
 |---|---|---|
 | Not sure, or start here | `/product-focus-videos` | "Use the product-focus-videos skill …" |
 | Ideas, hooks, scripts, a series | `/product-focus-strategy` | "Use product-focus-strategy …" |
 | Reel, Short, TikTok | `/product-focus-reel` | "Use product-focus-reel …" |
+| A reel like one I paste a link to | `/product-focus-replicate` | "Use product-focus-replicate …" |
+| What works in my niche, and a plan of reels | `/product-focus-research` | "Use product-focus-research …" |
+| A private kit for my product (so every chat remembers it) | `/product-focus-kit` | "Use product-focus-kit …" |
 | Product or launch video | `/product-focus-product-video` | "Use product-focus-product-video …" |
 | Investor video | `/product-focus-pitch` | "Use product-focus-pitch …" |
 | LinkedIn / X founder video | `/product-focus-linkedin-x` | "Use product-focus-linkedin-x …" |
@@ -472,7 +626,7 @@ Claude can generate every voice line itself. There are 17 starter voices. Click 
 
 ---
 
-## 11 · Which AI tools it works with
+## 14 · Which AI tools it works with, and skills that help
 
 | Tool | How |
 |---|---|
@@ -483,30 +637,49 @@ Claude can generate every voice line itself. There are 17 starter voices. Click 
 
 **Optional helpers** (used only if you have them):
 
-- **ElevenLabs connector:** voices.
+- **ElevenLabs connector or API key:** voices.
 - **Playwright:** product captures and frames.
-- **Whisper:** transcript checks.
-- **Motion and design skills:** `animate`, `choreograph`, `stageshow`, `impeccable` and more. [`SKILL-MAP.md`](skills/product-focus-videos/references/shared/SKILL-MAP.md) says what each is for.
+- **Whisper:** transcripts of reference reels and checks of your own.
+- **yt-dlp:** fetching a reel from a link.
+- **Motion and design skills:** `animate`, `choreograph`, `stageshow`, `impeccable` and more.
+
+**Other people's skills that work well with this pack** (install them from their own repos; this pack links to them and doesn't copy them):
+
+| Skills | What for | Repo |
+|---|---|---|
+| `ig-viral`, `ig-reel`, `ig-caption`, `ig-human`, `ig-audit` and more | Finding viral reels, scoring hooks, captions without AI-sounding words, reading your numbers | [Jakeschincariol/instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) |
+| `viral-outliers` | Outlier research from your signed-in browser | [w-avw/instagram-viral-reels-research-claude-skill](https://github.com/w-avw/instagram-viral-reels-research-claude-skill) |
+| `instagram-reel-to-script` | Transcript, on-screen text and beat sheet from a saved reel | [social-media-skills/instagram-reel-to-script](https://github.com/social-media-skills/instagram-reel-to-script) |
+| `ios-simulator-skill` | Building and driving an iPhone app in the Simulator (route A) | [conorluddy/ios-simulator-skill](https://github.com/conorluddy/ios-simulator-skill) |
+| `video`, `social`, `launch`, `aso`, `copywriting` | Choosing a video approach, social posts, launches, store listings | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |
+| `remotion-*` | Building videos in Remotion instead of the HTML pipeline | [remotion-dev/skills](https://github.com/remotion-dev/skills) |
+
+[`SKILL-MAP.md`](skills/product-focus-videos/references/shared/SKILL-MAP.md) says what each skill is for and when not to use it.
 
 Claude does all the work with its own tools; there are no extra agents to set up.
 
 ---
 
-## 12 · What you need on your computer
+## 15 · What you need on your computer
 
 | For | You need | Check |
 |---|---|---|
 | Making video | **ffmpeg** with `loudnorm` | `ffmpeg -filters \| grep loudnorm` |
 | Drawing frames and capturing the product | **Node 18+**, **Playwright** and Chrome or Chromium | `npx playwright --version` |
 | Music, sound effects and checks | **Python 3** with `numpy`, `scipy`, `soundfile` | `python3 -c "import numpy, scipy, soundfile"` |
-| Transcript checks (optional) | **Whisper** (`mlx_whisper` on Apple Silicon, or `openai-whisper`) | |
-| Voices | ElevenLabs (free plan works), or Kokoro locally, or your own voice | |
+| Transcripts (reference reels and checks) | **Whisper**: `faster-whisper`, or `mlx_whisper` on Apple Silicon | `python3 -c "import faster_whisper"` |
+| A reel from a link | **yt-dlp** | `yt-dlp --version` |
+| Talking avatars | **Rhubarb Lip Sync** | `rhubarb --version` |
+| Recording an iPhone app (route A) | A Mac with **Xcode** | `xcrun simctl list devices` |
+| Recording an Android app (route A) | **Android Studio** (emulator and `adb`) | `adb version` |
+| A 3D mascot (only if you have one) | **Blender** | `blender --version` |
+| Voices | ElevenLabs (the free plan works, but it's non-commercial), or Kokoro locally, or your own voice | |
 
 The installer checks all of this and prints the exact install command for anything missing.
 
 ---
 
-## 13 · What's in this repo
+## 16 · What's in this repo, and the tests
 
 ```
 product-focus-videos/
@@ -516,8 +689,10 @@ product-focus-videos/
 ├── AGENTS.md                          notes for AI tools working on this repo
 ├── PRODUCT-FOCUS-VIDEOS-ALL-IN-ONE.md everything in one file, for chat-only AIs
 ├── AVATAR-AND-LIP-SYNC.md             the talking-avatar guide: every prompt, every step, fixes
-├── skills/                            the 10 skills (this is what gets installed)
-├── voices/                            the six voice samples + README
+├── skills/                            the 13 skills (this is what gets installed)
+├── voices/                            the 17 voice samples + README
+├── tests/                             run.sh (the tests) and scenarios.tsv (every edge case and where it's handled)
+├── .github/workflows/tests.yml        runs the tests on every push
 ├── media/
 │   ├── video/                         the 76 s launch video at the top, its preview GIF, captions, narration, notes and source
 │   ├── intro-reel/                    the 47 s avatar reel, its GIF, narration, captions, the poses, the talking mouths and the source
@@ -528,9 +703,17 @@ product-focus-videos/
 
 **The installer copies only `skills/`.** The voices and media stay on GitHub, so the install stays small.
 
+**The tests.** From the repo folder, run:
+
+```bash
+bash tests/run.sh
+```
+
+They check that every skill loads (its name and description), every skill ships the same guides, every guide, template and tool a skill mentions exists, the tools compile, the installer installs and uninstalls all 13 skills, the README and prompts cover every skill, every edge case in `tests/scenarios.tsv` is handled in a guide, and no key or oversized file is in the repo. They run on GitHub on every push.
+
 ---
 
-## 14 · Rules it always follows
+## 17 · Rules it always follows
 
 1. **Only the real product.** Screens are captured from your running app or rendered from its own code, never mocked up. Features that aren't live are never shown as working.
 2. **No "demo", "sample", "example" or "illustration" labels** on screen, and never the word "pitch".
@@ -539,19 +722,49 @@ product-focus-videos/
 5. **Characters are clearly characters,** never fake customers or fake reviews.
 6. **Your approval sets the style:** approved videos are locked in `STYLE-LOCK.md` and followed every time.
 7. **Never posts, commits, downloads or spends credits** beyond what you said.
+8. **A reel from a link copies the structure, never the creative:** no footage, words, music or look from the original. Downloads stay private and are deleted.
+9. **No promises you can't keep:** no "new reel every day" unless you said you'll post every day. Named songs are added in Instagram's audio picker when you post, never baked into the file.
 
 ---
 
-## 15 · Questions and problems
+## 18 · When things aren't simple (edge cases)
+
+Claude follows [`EDGE-CASES.md`](skills/product-focus-videos/references/shared/EDGE-CASES.md). The most common:
+
+| Situation | What it does |
+|---|---|
+| You only have an idea or a Figma file | Says a product video needs the real product, and offers an honest founder reel about what you're building. Figma frames only as designs |
+| The app is still in development | Shows only what runs today (a dev or TestFlight build). Build-in-public reels fit best |
+| Your web app needs a login | Asks for a test account. You sign in once in the browser; it never types your password |
+| A live site but no repo, or a repo but no live site | Captures the live site, or runs the repo locally. If it won't run, asks for a recording |
+| Android as well as iPhone | Asks which platform the reel is for and records that one |
+| No reference reel | Picks a proven format for your product and says why |
+| The Instagram link won't download | Asks you to save it (Share → Download) or screen-record it. Never asks for your Instagram password |
+| A TikTok or YouTube Shorts link | Works the same way |
+| The reference uses a song | Never copies it. Composed music in the file, or you add a song in Instagram's audio picker when posting |
+| No ElevenLabs, or credits run out | Offers a free local voice, your own voice, or text and music. Says the cost before spending |
+| Not in English | Asks the voice and caption languages (they can differ) and checks one line with you first |
+| No avatar or mascot yet | Offers none, your cartoon avatar from one photo, an original mascot, or you on camera |
+| 9:16, 1:1, 4:5, 16:9 or an App Store preview | Renders to the right size and safe zone; App Store previews use Apple's sizes and only footage from the app |
+| Private details in a recording | Crops or cuts them, or asks for a new recording. Never paints over the app |
+| A render fails halfway | Re-renders only the missing frames, then mixes again |
+| First install, nothing set up | The installer lists what's missing and the command for each; nothing is installed without you |
+
+---
+
+## 19 · Questions and problems
 
 | Problem | Fix |
 |---|---|
-| `/product-focus-videos` isn't found | Restart Claude Code after installing. Check `ls ~/.claude/skills` shows the 10 folders, or re-run the installer |
+| `/product-focus-videos` isn't found | Restart Claude Code after installing. Check `ls ~/.claude/skills` shows the 13 folders, or re-run the installer |
 | "ffmpeg not found" / "no loudnorm" | Install ffmpeg (`brew install ffmpeg` on Mac, `sudo apt install ffmpeg` on Linux) |
 | Playwright can't find a browser | `npx playwright install chromium` |
 | A voice isn't in my ElevenLabs account | Add it from the ElevenLabs Voice Library, or say "use the closest voice I have" |
 | I don't want to pay for voices | Say "use a free local voice (Kokoro)" or "no voice, text and music only" |
-| I have two products | Run Claude in each product's folder; each gets its own `video-brain/` |
+| I have two products | Make a kit for each (`/product-focus-kit`); each gets its own folder, cast, voices and command |
+| A reel link won't download | Save the reel in Instagram (Share → Download) or screen-record it, and give Claude the file |
+| My account can't use trending songs | Business accounts only get Instagram's royalty-free library. Switch to a Creator account, or use the composed music |
+| A new chat doesn't know my product | Make a kit once (`/product-focus-kit`), then start every chat with `/<product>-reels` or the kit's starter prompt |
 | I want to change an approved style | "Change the lock: [value] → [new value]" |
 | I want it to stop and ask me more | In the kickoff, choose "ask at every step", or say it any time |
 

@@ -46,13 +46,17 @@ Get ready to make videos for the product in this folder.
 1. Read the product-focus-videos skill and everything in its references (rules, workflow, cast, craft, pipeline, sound, voices, skill map, templates).
 2. Build the brand brain (video-brain/BRAND-BRAIN.md) from this repo and the live site [YOUR URL]: name and pronunciation, colours, fonts, logo, who it's for, what's LIVE today and what isn't. Never guess.
 3. Check for video-brain/CAST.md (characters/mascots) and video-brain/STYLE-LOCK.md (approved patterns) and load them if they exist.
-4. Find where the real product can be captured and test one screenshot.
+4. Work out what kind of product this is (website, mobile app or other; see PRODUCT-TYPES.md), find where the real product can be captured, and test one capture.
 5. Check the video tools and the voice options you can use (connector, API key or a free local voice).
 6. Ask me the kickoff questions you can't answer yourself — in one message, with a suggested answer for each — including characters (do I have any, or should you create one?), voice, how much you should do on your own, and my credit budget.
 Then reply "done" and ask which video to make first.
 ```
 
 In Codex or another tool without slash commands, drop the first line. It starts with "Use the product-focus-videos skill." instead.
+
+**A website or web app?** Add: "My product is a website: [live link], repo: [GitHub link]. Reels I like: [links or none]. Pick the voices and the format yourself and tell me why."
+
+**A mobile app?** Add: "My product is a mobile app: repo [link or this folder], store link [link]. Tell me which screens you can record in the Simulator and which ones I should record on my phone."
 
 ---
 
@@ -121,6 +125,27 @@ Every prompt for the image AI, step by step with examples: [AVATAR-AND-LIP-SYNC.
 Make a UGC-style video for [product] for [audience]. Ask me your questions first: which way (my cartoon avatar, an AI creator through my [provider] key, or me on camera), the hook, the voice and the budget. Write 40 hooks and pick the best 5. Keep it a demo, never a testimonial.
 ```
 
+### 🔁 A reel like one you saw (from a link)
+
+```
+/product-focus-replicate
+Make this reel for [product]: [link]. Presenter: [my mascot / my cartoon avatar / me / text only / two versions]. Voice: [name, or "pick one"]. Ask me your questions, then show me the breakdown and the beat table before you build.
+```
+
+### 🔎 Study a niche and plan reels
+
+```
+/product-focus-research
+Find what's working for [kind of product] on Instagram. Start from these accounts or reels: [handles or links]. Break down the top [10 / 50], and give me a playbook of reels for [product], cheapest and strongest first.
+```
+
+### 🗂️ A private kit for a product (so every new chat remembers it)
+
+```
+/product-focus-kit
+Set up a private reel kit for [product] in [folder]. My reels are in [folder], recordings in [folder], mascot in [folder]. Make it a private GitHub repo: [yes / no].
+```
+
 ### ⚡ One prompt for a fast animated reel
 
 ```
@@ -177,6 +202,8 @@ Change the lock: [value] → [new value], because [reason]. Apply it from the ne
 
 ## 5 · A video you like ("make one like this")
 
+To **remake** it for your product, use `/product-focus-replicate` (above). To only **learn** from it:
+
 ```
 Analyse this video for structure, pacing and sound only — not its footage, music or look: the hook (frame 0, first words, time of the first word), the beat sheet with timestamps, cuts a minute and the longest still stretch, the music and its level, every sound effect and what it marks, the voice, and the CTA. Then tell me the one or two techniques worth using for [product], write the brief, and wait for my OK. Keep the analysis private and delete any download afterwards.
 ```
@@ -200,6 +227,9 @@ You're my video producer for [product]. Read every attached file fully: PRODUCT-
 | Not sure, or start here | `/product-focus-videos` | "Use the product-focus-videos skill …" |
 | Ideas, hooks, scripts, a series | `/product-focus-strategy` | "Use product-focus-strategy …" |
 | Reel, Short, TikTok | `/product-focus-reel` | "Use product-focus-reel …" |
+| A reel like one I paste a link to | `/product-focus-replicate` | "Use product-focus-replicate …" |
+| What works in my niche, and a plan | `/product-focus-research` | "Use product-focus-research …" |
+| A private kit for my product | `/product-focus-kit` | "Use product-focus-kit …" |
 | Product or launch video | `/product-focus-product-video` | "Use product-focus-product-video …" |
 | Investor video | `/product-focus-pitch` | "Use product-focus-pitch …" |
 | LinkedIn / X founder video | `/product-focus-linkedin-x` | "Use product-focus-linkedin-x …" |
@@ -221,7 +251,7 @@ You're my video producer for [product]. Read every attached file fully: PRODUCT-
 
 ---
 name: product-focus-videos
-description: One combined video skill for any product. It asks a few kickoff questions, then makes the video itself and routes to the right format: strategy (hooks, scripts, series), Instagram reels (character skit, real moment, talking head, faceless, list), LinkedIn and X founder videos, investor videos sent by email, real-product videos, founder footage edits, and the character/mascot cast. It carries the shared rules (only the real product, no demo wording, a hook at frame 0, the dopamine loop, composed sound at −14 LUFS), the workflow (ask → build → self-review → founder rounds → style lock so approved videos set the pattern), the code pipeline with portable tools and the map of installed skills. Use for any video, reel, short, film or edit request for any product, or to get started with a new product.
+description: One combined video skill for any product. It asks a few kickoff questions, then makes the video itself and routes to the right format: strategy (hooks, scripts, series), Instagram reels (character skit, real moment, talking head, faceless, list), LinkedIn and X founder videos, investor videos sent by email, real-product videos, founder footage edits, the character/mascot cast, remaking a viral reel from a link, researching what works in a niche, and a private reel kit per product. It carries the shared rules (only the real product, no demo wording, a hook at frame 0, the dopamine loop, composed sound at −14 LUFS), the workflow (ask → build → self-review → founder rounds → style lock so approved videos set the pattern), the code pipeline with portable tools and the map of installed skills. Use for any video, reel, short, film or edit request for any product, when someone pastes a reel link, or to get started with a new product.
 ---
 
 # Video studio (any product, all formats)
@@ -229,7 +259,7 @@ description: One combined video skill for any product. It asks a few kickoff que
 ## Get ready (first message in a new chat)
 
 1. **Find or create the product's brand brain.** Look for `BRAND-BRAIN.md` (or a `video-brain/` folder) in the product repo. If none exists, copy `references/shared/BRAND-BRAIN-TEMPLATE.md`, fill in what the repo, the live site and the founder's files show, and **list every blank as a question for the founder**. Never guess a colour, a number, a role or a live feature.
-2. **Read** `references/shared/RULES.md`, `WORKFLOW.md` (how every video is made), `CAST.md` (characters), `MOTION-EFFECTS.md` (effects, sound events, pace check), `SHORT-FORM-CRAFT.md`, `PIPELINE.md`, `SOUND.md` and `SKILL-MAP.md`. Load the product's `video-brain/CAST.md` and `video-brain/STYLE-LOCK.md` if they exist.
+2. **Read** `references/shared/RULES.md`, `WORKFLOW.md` (how every video is made), `PRODUCT-TYPES.md` (how to get the real product for a website, a mobile app and the rest), `EDGE-CASES.md`, `CAST.md` (characters), `REEL-FORMATS.md`, `INSTAGRAM-POSTING.md`, `MOTION-EFFECTS.md` (effects, sound events, pace check), `SHORT-FORM-CRAFT.md`, `PIPELINE.md`, `SOUND.md` and `SKILL-MAP.md`. Load the product's `video-brain/CAST.md` and `video-brain/STYLE-LOCK.md` if they exist. **If the product has a kit** (`<product>-reels/START-HERE.md`, made by `product-focus-kit`), read it first: it holds the brain, cast, voices, accounts and the reels done and next.
 3. **Check the tools:** ffmpeg, Node + Playwright + Chrome, a Python venv (numpy, scipy, soundfile, Whisper), and TTS access. Ask before installing anything.
 4. **Always ask before making anything.** Every new request, in any tool (Claude, Codex or another), starts with a few questions, and the output follows the answers. **Ask the kickoff questions** (`WORKFLOW.md` §1A, plus §1B for the format once it's known) that the brain doesn't answer yet. Ask them in one message, with a suggested answer for each.
 5. **When ready, reply "done"** with what you found, then ask which video to make first. From the request on, follow `WORKFLOW.md`: build, self-review, founder rounds, then lock the approved pattern. Do the work yourself (captures, voice, music, render, checks); stop only at the gates the founder chose.
@@ -247,6 +277,9 @@ description: One combined video skill for any product. It asks a few kickoff que
 | Add, change, voice or retire a character or mascot | Cast | `references/formats/cast.md` |
 | "Make me a cartoon", use my photo or avatar, a talking presenter, an animated explainer with my character | Avatar | `references/formats/avatar.md` |
 | UGC, a creator-style video, an AI creator or actor ad, "a person talking about my product" | UGC | `references/formats/ugc.md` |
+| **A reel link** (Instagram, TikTok, Shorts): "make this for my product", "replicate this", "our version of this" | Replicate | `references/formats/replicate.md` |
+| "What's working in my niche", study competitors' reels, 5 or more links, a content playbook | Research | `references/formats/research.md` |
+| "Set up a kit / starter folder / private repo for my product's reels", a new product | Kit | `references/formats/kit.md` |
 
 **Cross-references:** where a playbook names another skill (`product-focus-founder-edit`, etc.), read the matching file in `references/formats/`. Every `references/shared/...` path is in this skill's own `references/shared/`.
 
@@ -288,7 +321,9 @@ description: Make an Instagram reel (also Shorts or TikTok) for any product. The
 
 The main format is a character-skit series: a recurring cast in the customer's own world, where one character shows the other something, and **the real product is the answer**.
 
-Read first: `references/shared/RULES.md`, `SHORT-FORM-CRAFT.md`, `PIPELINE.md`, `SOUND.md`, `SKILL-MAP.md`, and the product's filled **brand brain** (`BRAND-BRAIN-TEMPLATE.md`). With no brand brain, fill it with the founder first. For a new idea, write the script sheet with `product-focus-strategy` first.
+**Have a reel link to copy?** Use `product-focus-replicate` instead. **Want a proven format?** Pick one from `references/shared/REEL-FORMATS.md`.
+
+Read first: `references/shared/RULES.md`, `REEL-FORMATS.md`, `INSTAGRAM-POSTING.md`, `SHORT-FORM-CRAFT.md`, `PIPELINE.md`, `SOUND.md`, `SKILL-MAP.md`, and the product's filled **brand brain** (`BRAND-BRAIN-TEMPLATE.md`). With no brand brain, fill it with the founder first. For a new idea, write the script sheet with `product-focus-strategy` first.
 
 **How this skill works** (`references/shared/WORKFLOW.md`):
 
@@ -358,11 +393,11 @@ All families share the format spec, the safe zone, the sound targets and the che
 4. **Capture** the real product screens. Look at a contact sheet.
 5. **Build:** the spine (`speech.wav`, mouths, `timeline.json`, `.srt`) → the score at word times → the page → render → `references/shared/tools/mix.sh` with `MUSIC_DB=-20`.
 6. **Check:** `references/shared/tools/check.sh X.mp4 3`, look at the frame sheet, transcribe the final mix, grep for banned words, write the real-product source list.
-7. **Deliver privately:** `.mp4`, `-mobile.mp4`, `.srt`, `-cover.png`, plus the caption:
+7. **Deliver privately:** `.mp4`, `-mobile.mp4`, `.srt`, `-cover.png`, and a `POST.md` (accounts, slot, cover, sound note, caption: `INSTAGRAM-POSTING.md`). The caption:
    ```
    [hook restated] / [the pain, owner's words] / [the after-state] / Comment [WORD] and we'll send you [real thing]. / 3–5 hashtags
    ```
-8. **Log it** in the product's brain.
+8. **Log it** in the product's brain, or in the kit's `reels/REELS-LOG.md` if the product has a kit.
 
 
 ---
@@ -520,7 +555,7 @@ description: Make a product video for any product: an explainer, feature, launch
 
 **Strict rule:** every screen is the real product. No mockup generator, no faux UI, no unreleased feature shown working. Framing around a real capture (a device, browser chrome, a cursor, a zoom) is fine.
 
-Read first: `references/shared/RULES.md` (rule 0), `PIPELINE.md`, `SOUND.md`, `SKILL-MAP.md` and the **brand brain** ("LIVE today", "NOT live", the voice).
+Read first: `references/shared/RULES.md` (rule 0), `PRODUCT-TYPES.md` (how to capture a website, a mobile app and the rest), `EDGE-CASES.md` (sizes, App Store previews, failed renders), `PIPELINE.md`, `SOUND.md`, `SKILL-MAP.md` and the **brand brain** ("LIVE today", "NOT live", the voice).
 
 **How this skill works** (`references/shared/WORKFLOW.md`):
 
@@ -686,7 +721,7 @@ description: Plan and write short-form video for any product before anything is 
 
 This skill decides **what to make and what to say**. The format skills (`product-focus-reel`, `product-focus-linkedin-x`, `product-focus-pitch`, `product-focus-product-video`, `product-focus-founder-edit`) decide **how to build it**. Use this first for any new idea, then hand the script sheet to the format skill.
 
-Read first: `references/shared/SHORT-FORM-CRAFT.md` (the rules), `references/shared/RULES.md` (always wins) and the product's filled **brand brain** (`references/shared/BRAND-BRAIN-TEMPLATE.md`). With no brand brain, fill it with the founder first. **Never invent a feature, number, customer or result.**
+Read first: `references/shared/SHORT-FORM-CRAFT.md` (the rules), `references/shared/REEL-FORMATS.md` (ten formats that keep going viral), `references/shared/RULES.md` (always wins) and the product's filled **brand brain** (`references/shared/BRAND-BRAIN-TEMPLATE.md`). With no brand brain, fill it with the founder first. **Never invent a feature, number, customer or result.**
 
 **How this skill works** (`references/shared/WORKFLOW.md`):
 
@@ -968,6 +1003,262 @@ Works with any image + image-to-video provider the tool can call (Higgsfield is 
 
 ---
 
+---
+name: product-focus-replicate
+description: Remake a viral Instagram reel (or TikTok or YouTube Short) for your own product from a link. It fetches the reel, transcribes it, breaks it down frame by frame (hook, music, visuals, cuts, middle, CTA), names its format, then rebuilds the same structure with your real product screens, your mascot or avatar and your voices, never the creator's footage, words or audio. Gives you the breakdown and a beat table to approve before it builds, then the finished 9:16 file and a POST.md. Use when someone pastes a reel link and says "make this for my product", "replicate this reel", "remake this for my app", "make our version of this", or sends several links to turn into reels.
+---
+
+# Replicate a reel for your product (from a link)
+
+**What you get:** a new reel with the same format, hook style, pace, transitions and kind of CTA as the reel you sent, made only from **your** product, characters, voices and sounds.
+
+**Copy the structure, never the creative.** Never reuse the creator's footage, art, characters, exact lines, original audio or look. Never put their frames in a deliverable or a public repo.
+
+Read first: `references/shared/RULES.md`, `WORKFLOW.md`, `REEL-FORMATS.md`, `INSTAGRAM-POSTING.md`, `SOUND.md`, and the product's kit (`START-HERE.md`, `brain/`) if one exists. No kit yet? Offer `product-focus-kit` first; it takes two minutes and means you never ask the same questions twice.
+
+## 1 · Ask first (one message, a suggested answer for each)
+
+Skip every question the kit, the brain or the message already answers.
+
+1. **The link(s).** One reel, or several? (For 5 or more, run this skill once per reel after `product-focus-research` has ranked them.)
+2. **The product.** Which product, and where is its kit or repo? What should the viewer do after watching (download, comment, follow)?
+3. **Real screens.** Which moments of the product does this reel need, and do recordings exist? If not: can you record them on your phone (Control Centre → Screen Recording, Do Not Disturb on), or may I capture them (iOS Simulator, Android emulator, or a web app with Playwright)?
+4. **Who presents?** Your mascot (2D or 3D), your cartoon avatar, you on camera, text only, or two versions (for example mascot and avatar)? Suggest what the reference used.
+5. **Voices.** Which voice for each presenter (see `voices.json` and the kit), or no voice? Suggest the closest match to the reference's energy.
+6. **Where it posts.** Which account(s), Creator or Business (Business can't use trending songs), any Collab, and the CTA keyword. Who sends the link to commenters?
+7. **Anything to avoid.** Promises you can't keep (for example "new reel every day"), words, topics, features that aren't live.
+8. **Budget and gate.** Voice or render credits I may spend, and whether you want to approve the beat table before I build (recommended).
+
+## 2 · Fetch the reel (privately)
+
+- Keep everything in a private, git-ignored research folder (the kit's `research/refs/`, never a public repo).
+- **Ask before downloading** (say the file and the source). Then try, in order:
+  1. `yt-dlp -o "research/refs/%(id)s.%(ext)s" --write-info-json <link>` (public reels; needs ffmpeg).
+  2. If Instagram blocks it, the user's own signed-in browser, read-only, to save the video.
+  3. Ask the user to save it (Share → Download, or a screen recording) and drop the file in.
+- Save the facts from the `.info.json` or the page: creator, views, likes, comments, length, music credit, posted date. Like rate far below the account's usual = probably a paid boost (`REEL-FORMATS.md`).
+- **Delete the downloaded video when the remake ships.** Keep only your written breakdown.
+
+## 3 · Transcribe
+
+- `faster-whisper` (model `small`, English or the reel's language, `word_timestamps=True`), or `mlx_whisper` / `openai-whisper`. Save the segments and the words with their times.
+- **Music-only reels:** the transcript is usually made-up words. If the speech has no clear voice in the audio check below, mark the reel "text and music only" and read the on-screen text from the frames instead.
+
+## 4 · Break it down, frame by frame
+
+Run these, then **look at every image yourself**:
+
+```bash
+# first frame on its own (often a cover with its own text)
+ffmpeg -v error -ss 0 -i in.mp4 -frames:v 1 first.jpg
+# the hook up close: frames at 0.2 s, 1.0 s and 2.2 s
+for t in 0.2 1.0 2.2; do ffmpeg -v error -ss $t -i in.mp4 -frames:v 1 hook_$t.jpg; done
+# contact sheet: one frame every 1.5 s (24 frames cover 36 s; raise the tile count for longer reels)
+ffmpeg -v error -i in.mp4 -vf "fps=1/1.5,scale=270:-1,tile=6x4" -frames:v 1 sheet.jpg
+# cuts: count them per 10 s
+ffmpeg -i in.mp4 -vf "select=gt(scene\,0.30),showinfo" -f null - 2>&1 | grep -c pts_time
+# loudness
+ffmpeg -i in.mp4 -af ebur128 -f null - 2>&1 | tail -12
+```
+
+**Is there music under the voice?** Measure the quietest 50 ms windows of the audio (RMS). Below about −40 dB means voice only; higher means a music bed sits under it.
+
+Write the breakdown as one table row (template: `references/templates/reel-breakdown.md`):
+
+| Format | Hook (0–3 s, spoken and on screen) | Music and audio | Visuals and animation | Transitions and pace | Middle beats | CTA | Why it works |
+|---|---|---|---|---|---|---|---|
+
+Name the format from `REEL-FORMATS.md`.
+
+## 5 · Write your product's version
+
+- **Keep:** the format, the length (within 20%), the number and order of beats, where captions sit and how they look, when overlays appear, the kind of CTA.
+- **Replace:** every line with a new line about your product; every visual with your cast and **real** product screens.
+- Write a beat table: time range, the line, who says it, what's on screen (recording name + timestamp).
+- Write 3 hook options. Score them with `ig-reel`'s hook scorer if it's installed (aim for 60+), and say the score.
+- **Honesty check:** every claim must be true for the product today. No invented numbers, reviews, results or health claims. No "Day 1" or "see you tomorrow" unless the founder will really post daily.
+- Two versions (for example mascot and avatar)? Same beats and screens, a voice and a caption each.
+
+## 6 · Show it before building
+
+Post the breakdown, the beat table, the cast and voices, the real screens you will use, and the credit cost. **Build only after a yes** (or straight away if the founder chose full auto in the kit).
+
+## 7 · Build
+
+1. **Voice:** generate the lines (ElevenLabs or the brand's voice). Transcribe the result with word timings; captions come from these times.
+2. **Real screens:** cut the clips you need, crop status bars, check every frame for private details (names, notifications, other people's posts).
+3. **The presenter:**
+   - 2D mascot or cartoon avatar: `product-focus-avatar` (lip-sync from the voice).
+   - 3D mascot: the approved model only (`CAST.md`, "3D mascots"); render stills for approval first, then the full render in the background.
+   - Founder on camera: a shot list, then `product-focus-founder-edit`.
+4. **Compose:** captions, app cards, sounds and music in the pipeline (`PIPELINE.md`, `SOUND.md`), or Remotion if the founder uses it.
+5. **Export:** 1080×1920, 30 fps, H.264, AAC, −14 LUFS, true peak −1 dB.
+6. **Write `POST.md`** (`INSTAGRAM-POSTING.md`): caption, cover frame, sound note, accounts, Collab, slot, first comment.
+
+## 8 · Check, deliver, record
+
+- Run `tools/check.sh`, watch the export start to finish, look at the frame sheet, transcribe the final mix, grep for banned words.
+- Put it side by side with the reference: same shape, none of its content.
+- Deliver privately. Never post.
+- Add the reel to the kit's `reels/REELS-LOG.md` (done, file path, accounts, slot) and the breakdown to `research/BREAKDOWNS.md`. After posting, add the 48-hour numbers.
+
+## Several links at once
+
+Make a numbered list of the links, fetch and break down each one (steps 2–4), then write a playbook: each reel's format, its product version in two lines, and the order to make them (cheapest and strongest first). Use `product-focus-research` for this; it uses this skill for each reel.
+
+
+---
+
+---
+name: product-focus-research
+description: Find the reels that are working in your product's niche, study them frame by frame, and turn them into a playbook of reels for your own product. Ranks reels by how far each beat its own account (the outlier rule), breaks each one down (hook, music, visuals, cuts, middle, CTA, format), maps each onto your real product screens, and orders them cheapest and strongest first. Works from a list of links you paste, a list of competitor accounts, or a topic. Use when asked "what's working in my niche", "study these reels", "find viral reels for my app", "analyse my competitors' reels", "build a content playbook", or when someone pastes 5 or more reel links.
+---
+
+# Research the reels that work, then plan yours
+
+**What you get:** a private playbook (`research/PLAYBOOK.md` in the product kit): every reference reel broken down, its format named, a version for your product in two lines, and the order to make them. Then `product-focus-replicate` builds them one at a time.
+
+**Everything here stays private.** Other creators' videos, transcripts, breakdowns and handles never go in a public repo or a deliverable. Downloads are deleted when the study is done; only your written notes stay.
+
+Read first: `references/shared/REEL-FORMATS.md`, `RULES.md` (the reference-video rules), `INSTAGRAM-POSTING.md`, and the product's kit if it exists (`product-focus-kit`).
+
+## 1 · Ask first (one message, a suggested answer for each)
+
+1. **Where do the reels come from?** Links you paste (best), competitor accounts (6–8 handles), or a topic I search for? If none, I'll suggest accounts from the App Store and their websites and show you the list first.
+2. **How many?** 10 for a quick read, 50 for a full playbook. More reels means more downloads and time.
+3. **Your product and goal.** Which product (kit path), who it's for, and what a reel should make people do.
+4. **What you can film or record.** Real screens you already have; whether you can go on camera; whether you have a mascot or avatar.
+5. **Your accounts.** Which accounts will post, and are they Creator or Business?
+6. **Read-only browsing.** May I use your signed-in browser to read profiles and view counts? I never like, follow, comment or DM.
+
+## 2 · Find the outliers
+
+An **outlier** is a reel that beat its own account: views at least **5×** the account's median reel (or **3×** when you have fewer than 20 of its reels). A big account's normal post isn't worth copying; a small account's 20× hit is.
+
+For each account, list the recent reels with views, likes, comments, length and date. Ways to get them, in order:
+
+1. Links the user pastes.
+2. The user's signed-in browser, read-only (with their OK).
+3. A research skill, if installed: `ig-viral` (ranks by outlier, names the hook formula) or `viral-outliers` (5× rule, transcripts). See `SKILL-MAP.md`.
+
+Flag likely paid boosts (like rate far below the account's usual). Show the ranked table before going on.
+
+## 3 · Fetch and break down each reel
+
+For each reel, follow `product-focus-replicate` steps 2–4: fetch (ask first), save the facts, transcribe, contact sheets, cut rate, loudness, music check. Write one breakdown row per reel in `research/BREAKDOWNS.md` (template: `references/templates/reel-breakdown.md`).
+
+Batch tips:
+
+- Name files `NN_<id>.mp4` so the order is kept; keep an `INDEX.csv` (number, link, creator, views, length, format, has speech).
+- Expect about a third to be music or text only. Their transcripts are unreliable; read the on-screen text from frames.
+- Run the transcription once for all reels, then the frame sheets, then read everything.
+
+## 4 · Map them onto your product
+
+For each reel, two lines: the format, and your product's version (the hook line and the real screen that proves it). Drop any reel that needs a feature you don't have. Never fake it.
+
+Then write `research/PLAYBOOK.md`:
+
+- **Top formats for this niche** (from `REEL-FORMATS.md`), with the evidence (which reels, how far above their median).
+- **The reel list**, ordered by cost and strength: what's cheapest to make with what you have, first.
+- **What you need to record** (for example "a 20 s phone recording of the full unlock flow").
+- **Posting plan** from `INSTAGRAM-POSTING.md`: which account posts which format, and the rhythm the founder can keep.
+- **Open questions** for the founder, each with a suggested answer.
+
+## 5 · Hand off
+
+Ask which reel to make first. Build it with `product-focus-replicate`. After each reel posts, add its 48-hour numbers to `reels/REELS-LOG.md`, and after 10 posted reels, reread the playbook against what worked (`ig-audit` helps if installed).
+
+Delete the downloaded reference videos when the reels you need from them are made.
+
+
+---
+
+---
+name: product-focus-kit
+description: Set up a private reel kit for one product, so any new Claude session can pick up where the last one stopped and keep making the same reels. Creates a folder (and optionally a private GitHub repo) with START-HERE.md, a starter prompt, the brand brain, the voice and tone, the cast (mascot, avatar, voices), the reference-reel breakdowns and playbook, a log of reels done and next, a map of where every heavy file lives on the computer, and its own skill so one command starts a new reel. Heavy media (videos, recordings, voice audio) stays on the computer; the repo holds text and small images. Use when someone says "set up a kit for my product", "make a starter folder for my app's videos", "so a new chat knows my product", "private repo for my reels", or starts reels for a new product.
+---
+
+# A private reel kit for one product
+
+**What you get:** a folder like this, for one product, that a new session can read in two minutes and then keep making reels in the same style.
+
+```
+<product>-reels/                 private (a git repo if you want one)
+├── SKILL.md                     makes the kit a skill: /<product>-reels starts the next reel
+├── START-HERE.md                read first: the product, the rules, where everything is, how to make the next reel
+├── STARTER-PROMPT.md            paste this into a new Claude session
+├── brain/
+│   ├── BRAND-BRAIN.md           the product: name, what it does today, audience, colours, fonts, logo
+│   ├── VOICE.md                 how the product talks: tone, words to use and avoid, sample lines
+│   ├── CAST.md                  mascot, avatar, presenters and their voices
+│   ├── ACCOUNTS.md              which accounts post, Creator or Business, collabs, CTA keyword, who sends DMs
+│   ├── STYLE-LOCK.md            the approved look of each format
+│   ├── DECISION-LOG.md          dated decisions, in the founder's words
+│   └── OPEN-ITEMS.md            what's waiting, and on whom
+├── reels/
+│   ├── REELS-LOG.md             every reel: done, scheduled, next; files; 48-hour numbers
+│   └── <reel>/POST.md           one folder per reel: caption, cover, sound, accounts (+ build notes)
+├── research/
+│   ├── PLAYBOOK.md              formats that work in the niche and the reels to make next
+│   ├── BREAKDOWNS.md            one row per reference reel
+│   └── refs.csv                 reference links and facts (no video files)
+├── assets/
+│   ├── ASSETS.md                where every heavy file lives on the computer, and what it is
+│   └── small/                   small images worth keeping in the repo (mascot stills, avatar poses), if the founder agrees
+├── media/                       git-ignored: videos, recordings, voice audio, renders
+└── .gitignore
+```
+
+Templates for every file are in `references/templates/kit/`. Two are renamed so they don't load by accident: save `SKILL.template.md` as the kit's `SKILL.md` and `gitignore.template` as its `.gitignore`, replacing `PRODUCT` with the product's name (lowercase with hyphens in the skill name, for example `acme-reels`).
+
+## 1 · Ask first (one message, a suggested answer for each)
+
+1. **Product and folder.** The product's name and repo. Where should the kit live? (Suggest `~/Developer/<product>-reels`, next to the repo, not inside it.)
+2. **Private repo?** Push the kit's text to a private GitHub repo so any session can clone it? If yes, the founder creates the empty private repo (or allows `gh repo create --private`).
+3. **What exists already?** Finished reels, raw screen recordings, the mascot (files, 3D model), the founder's avatar art, voice samples, captions, earlier chats or docs. Where are they?
+4. **Small images in the repo?** Mascot stills and avatar poses are small and help a new session. Include them, or keep only paths? (Private repo: suggest include. Never put them in a public repo.)
+5. **Accounts.** Which accounts post, Creator or Business, the CTA keyword and who answers DMs.
+6. **Voices.** Which voice for each presenter (for example a female voice for the mascot and a male voice for the founder's avatar), and the voice account.
+7. **Rhythm and promises.** How often they can post, and anything a reel must never promise.
+
+## 2 · Build the kit
+
+1. **Copy the templates** from `references/templates/kit/` and fill them in from the product repo, its live site or App Store page, the founder's files and earlier notes. Every blank becomes a question, never a guess.
+2. **Inventory the assets.** Find every reel, recording, mascot file, avatar image and voice file the founder pointed to. For each, write one line in `assets/ASSETS.md`: path, what it is, length or size, where it came from. Don't move or delete originals.
+   - **Heavy files** (videos, recordings, audio, 3D models): leave them where they are, or copy them into `media/` (git-ignored) if the founder wants one place. The repo only holds the path.
+   - **Small images:** copy into `assets/small/` only if the founder said yes.
+3. **Log the reels.** Every finished or posted reel gets a row in `reels/REELS-LOG.md`: title, file, length, format, presenter, voice, accounts, link if posted, numbers if known. Planned reels go under "Next".
+4. **Bring in the research.** If there's a reel study, put the playbook in `research/PLAYBOOK.md` and the breakdowns in `research/BREAKDOWNS.md`. Never copy the reference videos.
+5. **Write `START-HERE.md`** so a new session knows, in two minutes: what the product is, the rules, the cast and voices, what's done and next, how to make the next reel (which skills, which tools), and where every file is.
+6. **Write `STARTER-PROMPT.md`:** the message to paste into a new session (template included).
+7. **Write `SKILL.md`** so the kit is a skill. Name it `<product>-reels`. Install it by linking the kit folder into the skills folder (ask first, it changes global config):
+
+   ```bash
+   ln -sfn ~/Developer/<product>-reels ~/.claude/skills/<product>-reels
+   ```
+
+   Then `/<product>-reels` in Claude Code starts the next reel with everything loaded.
+8. **Privacy check before any push:** no API keys, no `.env`, no video or audio files, no other creators' videos, no customer data. Run `git status` and read the list of files before the first commit.
+9. **Commit and push** (only to the private repo, only if the founder asked).
+
+## 3 · Keep it current
+
+After every reel, and in the same session:
+
+- add the reel to `reels/REELS-LOG.md` and its `POST.md` to `reels/<reel>/`;
+- add new files to `assets/ASSETS.md`;
+- add decisions to `brain/DECISION-LOG.md` and update `OPEN-ITEMS.md`;
+- update `STYLE-LOCK.md` when the founder approves a new look;
+- commit and push the kit if it has a repo.
+
+## Several products
+
+One kit per product, each in its own folder and repo, each with its own skill (`/acme-reels`, `/shop-reels`…). Never mix casts, voices or accounts between kits. Start each request with the product's name when more than one kit is installed.
+
+
+---
+
 <!-- file: shared/BRAND-BRAIN-TEMPLATE.md -->
 # Brand brain: fill this in once per product (the video skills read it before every video)
 
@@ -1036,9 +1327,6 @@ Save the filled copy in the product's repo, as `video-brain/BRAND-BRAIN.md` (the
 - **Commit policy:**
 - **Credit or budget limits** (TTS credits):
 - **Where decisions are logged:**
-
-
----
 
 <!-- file: shared/CAST.md -->
 # Characters and mascots (the cast)
@@ -1127,7 +1415,7 @@ When the founder says "add a character", ask these together, in one message, wit
 | **One character only** (a solo mascot) | Use a narrator-and-mascot structure, or the mascot talking to the camera. The open loops come from on-screen questions instead of a second character |
 | **Three or more characters** | At most two speak in any one beat. Each speaker gets a different screen side and a name tag in the first episode. Give the new one a clear job, or the scene gets crowded |
 | **A silent or non-speaking mascot** (a 3D logo, an object, an animal) | It communicates through expressions, gestures, sound cues and captions. A narrator or a second character does the talking. Never invent a voice for it |
-| **A 3D or animated mascot** | Use only renders or animation clips the founder supplies or approves (turntables, poses, loops). Light and place it to match the product's look; check the edges on both light and dark stages |
+| **A 3D or animated mascot** | Use only the approved model, renders or clips the founder supplies (turntables, poses, loops). Never redraw or recolour it. See "3D mascots" below |
 | **Characters in several languages** | The same voice_id with a multilingual model, or a second voice approved per language. The subtitle language follows the platform's audience. Re-audition the name's pronunciation in each language |
 | **A character added in the middle of a series** | Introduce them on screen, with a name tag and one line of "who I am" in their first episode. The existing cast reacts. Never assume viewers know them |
 | **Retiring or replacing a character** | Set `status: retired` with the date and reason. Never delete the entry. Don't show them again unless the founder says so, and never re-voice old episodes |
@@ -1148,6 +1436,16 @@ When the founder says "add a character", ask these together, in one message, wit
 | **The voice doesn't support the character's language** | Audition a multilingual model or a second voice for that language. Never ship a mispronounced line; check it with a transcript |
 | **A character conflicts with the product's brand look** | The brand wins. Place the character on the product's colours; don't recolour the product to suit the character |
 
+## 3D mascots (what worked)
+
+- **Only the approved model.** Open a copy of the approved file (for example a `.blend`), never the master, and never save over it. Pose it with the rigs and expression scripts that come with it. Don't change its shape, colours or materials.
+- **Build an original room around it** (a desk at night, a bedroom, a street). Never copy a reference reel's set.
+- **Light the mascot on its own.** Keep the mascot's studio lights linked to the mascot only (light linking), dimmed for night scenes, and light the room separately, so the mascot always looks the way the brand approved.
+- **Animate the character "on twos"** (12 poses a second) and move the camera at 30 fps. It reads as hand-made and renders faster.
+- **Real product inside the scene:** show real screen recordings as phone-screen shots or cut to them full-screen. Never model a fake app screen on the phone.
+- **Stills first.** Render 4–6 stills (hook, phone moment, payoff, end) for approval before the full animation. Full renders in Blender Cycles can take an hour or more; run them in the background and keep the frames, so a failed render resumes from the last frame.
+- **Lip-sync:** a 3D mascot with a mouth rig gets the same mouth track as a 2D avatar (`mouth_track.py`), mapped to its mouth shapes. A mascot with no mouth talks through bounces, blinks and captions.
+
 ## How each format uses the cast
 
 | Format | Characters |
@@ -1158,8 +1456,119 @@ When the founder says "add a character", ask these together, in one message, wit
 | LinkedIn / X | Usually none. Founders are the voice. A character may appear in a clip that's reused from a reel |
 | Founder edit | None, unless the edit inserts a reel clip |
 
+<!-- file: shared/EDGE-CASES.md -->
+# Edge cases: what to do when things aren't simple
 
----
+Every skill in the pack follows this file when a request doesn't fit the normal path. The rule behind all of it: **never fake the product, never guess silently, ask once, then keep going with the best honest option.**
+
+## The product
+
+| Situation | What to do |
+|---|---|
+| **Only an idea, no product yet** | Say plainly that a product video needs the real product. Offer what's honest: a founder talking-head reel about the problem and the plan ("I'm building…"), a text reel, or a waitlist reel with no app screens. Never draw app screens |
+| **Only a Figma file** | Figma frames are designs, not the product. Use them only in a reel that says they are designs ("Here's what I'm designing"), never as a working app. Offer to wait for a build |
+| **Product still in development** | Show only what runs today (a dev build, a TestFlight build, the local dev server). Label nothing as live that isn't. Build-in-public reels ("Day 12 of building…") fit best |
+| **Web app behind a login** | Ask for a test account with realistic test data. Never use a real customer's account. Never type the user's own password for them; they sign in once in the browser and Claude records after that |
+| **A live site but no repo** | Fine: read the site for the brand, capture it with Playwright. Ask for brand files (logo, colours) only if the site doesn't show them |
+| **A repo but no live site** | Run it locally with the repo's own dev command. If it won't start, say what failed and ask for the fix or a recording; never mock it up |
+| **Desktop app** | Record the app window (`screencapture -v` on macOS, OBS elsewhere) with a test account; crop to the window |
+| **Android as well as iOS** | Ask which platform the reel is for. Use the emulator (`adb shell screenrecord`) or the user's Android recordings. Don't show iOS screens in an Android reel |
+| **A feature needs a real device** (shields, notifications, camera, widgets, purchases) | Ask for a phone screen recording of that moment (`PRODUCT-TYPES.md`, Route B) |
+| **Several products** | One kit per product. Ask which product; load only its brain, cast and voices |
+
+## Reference reels
+
+| Situation | What to do |
+|---|---|
+| **No reference reel** | Pick a format from `REEL-FORMATS.md` that fits the product and the assets, and say why in one line. Or run `product-focus-research` to find references |
+| **Instagram link needs a login or won't download** | Try `yt-dlp` once. Then the user's signed-in browser, read-only, with their OK. Then ask the user to save it (Share → Download, or a screen recording) and drop the file in. Never ask for their password |
+| **Private account or deleted reel** | Ask for a screen recording, or a description of what they liked about it |
+| **TikTok or YouTube Shorts link** | Same steps; `yt-dlp` handles both. Note the platform's own text and sound conventions in the breakdown |
+| **The reference uses a song** | Never copy or rip the song. Note the mood and tempo. In `POST.md`, tell the user to add a song from Instagram's audio picker when posting (Creator accounts only), or use composed music |
+| **The reference is from a direct competitor** | Fine for structure. Never copy their words, their mascot, their look, or show their app |
+| **The reference breaks a rule** (swearing, fake stats, health claims, a fake customer) | Keep the structure, drop what breaks the rule, and say so |
+| **The reference needs something the user doesn't have** (a face on camera, two actors, a location) | Offer the closest honest swap: their avatar, their mascot, text on screen, or one person twice |
+
+## Voice and presenters
+
+| Situation | What to do |
+|---|---|
+| **No ElevenLabs key or connector** | Offer, in order: a free local voice (Kokoro), the founder's own recorded voice, or text and music only. Don't stall |
+| **Credits running out** | Estimate the cost before generating. If the job won't fit, say what's left and the cost to finish, and offer a shorter script or the free voice. Never retry a paid generation just to retry; re-take only the line that failed |
+| **ElevenLabs free plan** | It's non-commercial. Tell the founder to upgrade before a reel runs as an ad or paid post |
+| **A language other than English** | Ask for the language of the voice and of the captions (they can differ, for example Hindi voice with English captions). Use a voice that speaks it natively, transcribe with that language set, and have the founder check one line before the full render |
+| **No avatar or mascot yet** | Offer: no presenter (product and text), the founder's cartoon avatar from one photo (`product-focus-avatar`), an original mascot (`product-focus-cast`), or the founder on camera. Never borrow a famous or another brand's character |
+| **A 3D mascot** | Use only the approved model; never redraw or recolour it. Render stills for approval first; full renders can take an hour, so run them in the background |
+| **Avatar of someone else** | Only with that person's clear consent |
+
+## Output
+
+| Situation | What to do |
+|---|---|
+| **9:16 reel, Short or TikTok** | 1080×1920, 30 fps; keep text in the safe zone (x 60–1020, y 285–1635) |
+| **1:1 feed post** | 1080×1080; move captions up from the bottom; check the hook reads in the grid |
+| **4:5 feed post** | 1080×1350; same checks |
+| **16:9 product video** | 1920×1080; `product-focus-product-video`; make a 9:16 cut too if asked |
+| **App Store preview** | Use Apple's exact sizes for each device class (check Apple's current App Preview spec before rendering; for example 886×1920 portrait for 6.5" and 6.9" iPhones), 15–30 s, only footage captured from the app itself, no hands or devices around it. Google Play uses a YouTube link instead |
+| **Private data in a recording** (names, emails, notifications, other people's posts, contacts) | Crop or cut it. Never blur a product screen into something else, and never paint over UI text. If it can't be cut cleanly, ask for a new recording |
+| **A render fails halfway** | Frames are numbered by absolute frame (`f%05d.png`), so re-run `render-film.mjs` for only the missing range, then mix again. Check the frame count before mixing. For long renders, split into parallel ranges in the same folder |
+| **The mix fails the loudness or still check** | Fix and re-check (`check.sh`); never deliver a file that failed a check without saying which check and why |
+
+## New users
+
+| Situation | What to do |
+|---|---|
+| **First install, nothing set up** | Run the installer; it checks the tools and prints the exact install commands. Then the first prompt: Claude builds the brand brain and asks the kickoff questions |
+| **Missing tools** (ffmpeg, Node, Playwright, Python packages, yt-dlp, Whisper, Rhubarb, Blender) | Say exactly what's missing, what it's for, and the install command. Install only after a yes. Continue with what works (a script and plan need no tools) |
+| **Not a developer** | Explain each step in one plain line. Offer to run commands for them. Never assume they know git or a terminal |
+| **What Claude asks before it starts** | The kickoff questions in `WORKFLOW.md` §1, plus the product kind (`PRODUCT-TYPES.md`), in one message with a suggested answer for each. Never more than 8 at once |
+
+<!-- file: shared/INSTAGRAM-POSTING.md -->
+# Posting a reel on Instagram (any product)
+
+Claude never posts. It hands the founder a finished file and a `POST.md` with everything needed to post it in two minutes. This file says what goes in `POST.md` and what to check first.
+
+## Before the first post: the accounts
+
+Ask once and save the answers in the product kit (`brain/ACCOUNTS.md`):
+
+1. **Which accounts post?** The product's account, a second brand account, the founder's own account. Note each handle and who it's for.
+2. **Creator or Business account?** Business accounts can only use Instagram's royalty-free sound library, not trending songs. If a format needs a trending song, the account must be a Creator account (Settings → Account type and tools).
+3. **Collabs.** A Collab post shows on two accounts at once. Post from the account that fits the voice (the founder's avatar posts from the founder's account) and invite the other as a collaborator.
+4. **Who answers DMs?** A "Comment WORD" CTA only works if someone (or a DM tool) sends the link to every comment.
+5. **Posting rhythm.** Ask how often they can really post. Never promise "a new reel every day" in a reel unless they said they will.
+
+## What goes in `POST.md`
+
+```
+# [Reel title]
+File: [name].mp4 (length, 1080x1920, loudness)
+Post on: [account], Collab with [account]. Slot: [day, time, time zone]
+Cover: frame [n] or cover.jpg (the hook readable in the grid crop)
+Sound: [voice only, don't add a song] or [add this song in the audio picker: name, artist]
+Caption:
+  [line 1: the hook, under 125 characters so it survives "... more"]
+  [2-3 short lines: what the product does, true today]
+  [one CTA: Comment WORD and I'll send you the link]
+  [3-5 hashtags]
+First comment: [optional]
+After posting: reply to every WORD comment with the link; check Insights at 48 hours.
+Before an ad or paid post: [anything to clear first, e.g. the voice licence]
+```
+
+## Rules for the post
+
+- **Named songs are added in Instagram's audio picker when posting,** never baked into the file. A song baked into the file can get the reel muted or blocked. Keep your own composed music and sound effects in the file.
+- **Voice-only references stay voice-only.** If the reel copies a voice-only format, write "voice only, don't add a song".
+- **One CTA.** Comment a keyword, follow, or the link in bio. Not two.
+- **Two versions of the same reel** (for example a mascot version and an avatar version) go out a few days apart, from different accounts, so they don't compete.
+- **Hashtags:** 3–5 that describe the topic. No hashtag walls.
+- **Run the caption through `ig-human` (or `ig-caption`) if installed,** to remove AI-sounding words. See `SKILL-MAP.md`.
+- **Voice licences.** ElevenLabs' free plan is for non-commercial use. Tell the founder to upgrade before a reel runs as an ad or a paid post.
+
+## After posting
+
+At 48 hours, record in the kit's `reels/REELS-LOG.md`: views, average watch time, skip rate (if shown), shares, saves, follows, and comments with the keyword. Compare with the account's median. A reel at 3× or more of the median is a winner: make another in the same format with a new situation. Use `ig-audit` (if installed) when there are 10 or more posted reels to read.
 
 <!-- file: shared/MOTION-EFFECTS.md -->
 # Motion effects for animated explainer reels (any product)
@@ -1211,9 +1620,6 @@ MOTION: choose from MOTION-EFFECTS.md; something changes every second; first 2 s
 SOUND: [voice]; a ducked 120 bpm bed; one SFX per on-screen event; −14 LUFS.
 PIPELINE: ask me your questions first, show 6 stills before the full render, then render, mix, check and show me v1.
 ```
-
-
----
 
 <!-- file: shared/PIPELINE.md -->
 # The video pipeline (any product)
@@ -1301,8 +1707,109 @@ It reports loudness, the attention check (`distractatron.py`) and a frame sheet,
 - Never leave the stage empty while a line plays.
 - Write Whisper output to a file and read the file.
 
+<!-- file: shared/PRODUCT-TYPES.md -->
+# What to ask for, by kind of product (website, mobile app, and the rest)
 
----
+Every video needs the **real product** on screen. How Claude gets it depends on the kind of product. Find the kind first (from the repo, the link, or one question), then follow its row. Ask only for what's missing.
+
+## The short version
+
+| Kind of product | The user gives | Claude does | Real screens come from |
+|---|---|---|---|
+| **Website or web app** | The live link, the GitHub repo link (or the folder), reference reels if any, a test login if pages are behind sign-in | Reads the repo and the site for the brand, picks the voices and format, writes, captures, builds | Playwright recordings of the live site or local dev server |
+| **Mobile app (iOS, Android, Flutter, React Native)** | The repo or folder, the store link, and **one of two routes** (below) | Same, plus building or driving the app | Route A: the Simulator or emulator. Route B: the user's phone screen recordings. Often both |
+| **Desktop app** | The repo or the installed app, a clean test account | Drives the app and records the window | macOS `screencapture -v` or OBS, cropped to the window |
+| **Command-line tool or developer product** | The repo, the install command | Records a real terminal session | asciinema or a terminal recording, rendered to frames |
+| **Physical product or service** | Photos and videos the user owns, the website | Builds from their footage and site | Their own footage; Claude never generates the product |
+
+## Website or web app
+
+**The user gives:** the site link, the GitHub repo link (or the local folder), and any reference reels they like. That's enough to start.
+
+**Claude does, in order:**
+
+1. **Reads the repo and the live site** for the name, what's live today, colours, fonts, logo and tone, and fills the brand brain. Only real blanks become questions.
+2. **Picks the voices and the format itself** from the audience and the reference reels (`voices.json`, `REEL-FORMATS.md`), and says why in one line. The user can change them.
+3. **Captures the real product with Playwright:** the live site, or the local dev server (`npm run dev` or the repo's own command). Sign-in pages need a test account, never a real customer's. Record each step as its own short clip at the video's size (390×844 phone viewport for 9:16, 1920×1080 for 16:9).
+4. **Reference reels** go through `product-focus-replicate` (one) or `product-focus-research` (several).
+5. Builds, self-reviews and delivers, then asks for notes.
+
+**Ask only if missing:** a test login, which pages must not appear, the CTA (link, keyword).
+
+## Mobile app
+
+Offer both routes and recommend one. Many reels use both: the Simulator for the app's own screens, phone recordings for what the Simulator can't show.
+
+### Route A · Claude drives the Simulator or emulator (no work for the user)
+
+**Needs:** a Mac with Xcode (iOS) or Android Studio (Android), the app's repo, and a build that runs on the Simulator.
+
+- **iOS:** build for the Simulator (`xcodebuild … -sdk iphonesimulator`; Flutter: `flutter build ios --simulator`), boot a device, install, launch, set a clean status bar (`xcrun simctl status_bar booted override --time 9:41 --batteryLevel 100`), drive each flow, and record each step: `xcrun simctl io booted recordVideo --codec=h264 step.mp4`. The `ios-simulator-skill` (see `SKILL-MAP.md`) helps with taps and builds.
+- **Android:** run the emulator, `adb shell screenrecord /sdcard/step.mp4`, then `adb pull`.
+- Use a test account and test data, never real customer data.
+
+**The Simulator can't show** things that need a real device: Screen Time and Family Controls shields, other apps' notifications, the camera, widgets on a real home screen, Live Activities, purchases. For those, use Route B.
+
+### Route B · The user records their phone (most real, works for everything)
+
+**Needs:** the user's phone and 2 minutes per flow.
+
+Tell the user exactly what to record, as a numbered list, for example: "1. Open the app → start a task (10 s). 2. Open Instagram while it's blocked (10 s)." And how:
+
+- **iPhone:** Control Centre → Screen Recording. **Android:** Quick Settings → Screen record.
+- Turn on Do Not Disturb, clear notifications, hide personal names and photos.
+- Record each flow as its own clip, 10–30 s, slower than normal.
+- Send the files (AirDrop, a shared folder) and say which is which.
+
+Claude cuts the clips, crops the status bar, and checks every frame for private details.
+
+**Which to recommend:** Route A when the flows are the app's own screens and the app builds on this computer. Route B when the reel needs something only a real phone shows, when the app won't build here, or when the user wants it most real. Say which shots need Route B.
+
+## When the user gives only reference reels
+
+Ask for the product first (link, repo or store page). Without the real product there's nothing to show; never draw the UI instead.
+
+<!-- file: shared/REEL-FORMATS.md -->
+# Reel formats that keep going viral (any product)
+
+These ten formats come from a frame-by-frame study of 50 viral reels about one app category (from 335K to 97M views each, studied in December 2026). The creators and products are left out on purpose: you copy a **format**, never a creator.
+
+Use this file to:
+
+- name the format of any reel someone sends you (`product-focus-replicate`);
+- pick a format for a new reel (`product-focus-strategy`, `product-focus-reel`);
+- plan a mix of formats for a month (`product-focus-research`).
+
+## The ten formats
+
+| # | Format | How it goes | Length | What you need | Watch out |
+|---|---|---|---|---|---|
+| 1 | **Launch to camera** | One take of the founder (or the mascot, or your avatar) at a desk: "Today I launched…". The real app pops over the top half as cards. Ends on "Comment [WORD] and I'll send you the link" | 35–60 s | A presenter, 4–6 real screens | Promise a series ("see you tomorrow") only if you really will post every day |
+| 2 | **Fake-annoyed UGC + the real loop** | A deadpan face and a caption like "who made this 😭", then a phone screen recording of the product's full loop: blocked → do the task → unlocked | 7–14 s | One real phone recording of the full loop | The recording must be real and uncut where it matters |
+| 3 | **Two people, two outcomes** | Split screen, the same person twice: "Two guys have a different [problem]." One ignores the problem, one uses the product | 20–35 s | One actor (or two poses of a mascot or avatar), real screens | Don't make fun of a named competitor's app |
+| 4 | **Short text loop** | 2–10 s. One stat reframed ("3.5 hours a day" → "60 days a year"), or a meme template re-captioned. Built to be rewatched | 2–10 s | Text, one shot, a trending sound | No product shot needed; use it for reach, not downloads |
+| 5 | **Cinematic essay** | Dark, slow, an object or metaphor ("this isn't a phone, it's…"), a deep voice, an end line that lands | 20–60 s | Strong voice, a metaphor, grade | No swearing, no unsourced health or brain claims |
+| 6 | **Animated explainer** | 2D or 3D characters act out the problem; the real app appears inside the story. Includes the "split world" version (5 minutes used well vs the same 5 minutes lost) | 10–90 s | A cast (mascot, avatar) and real screens | The app screens inside the story stay real captures |
+| 7 | **Day-N experiment or challenge** | "Day 35 of…", or a challenge the viewer plays ("Can you stop the timer at exactly 5:00? Comment your time") | 8–50 s | A series name and a number, or a playable moment | Only start a numbered series you can keep up |
+| 8 | **Quick tip** | "How to stop [problem]" + one to three tips on screen, often "read caption" so the value lives in the caption | 6–40 s | Text slides or one talking shot | Each tip must be true and doable tonight |
+| 9 | **Brand film** | A short story with an emotional turn and a twist (the "other gift"), logo at the end | 45–90 s | Footage you own, a story | Expensive; test cheaper formats first |
+| 10 | **Product twist** | Setup ("I'm addicted to my phone…") → product → a joke twist at the end | 10–15 s | One actor, the product | The twist has to be quick and clean |
+
+## What the 50 hits had in common
+
+- **The idea is in the first sentence.** "We made an app where…", "Two guys have a different screen time", "Today I officially launched…". No logo intro, no slow build.
+- **A hook works on mute.** Most hooks were readable text plus a face or a phone in the first second.
+- **Cuts follow the format, not a rule.** Talking heads had 0–3 cuts in 45 s, with app cards doing the moving. Brand films cut on every word (about 10 cuts per 10 s). Loops had 0–1 cuts.
+- **The shortest reels got the most views.** Four of the top ten were under 13 s and built to loop.
+- **The real product is the proof.** The hits that drove downloads showed a real phone screen doing the real thing, not a feature tour. Most showed the app for under 10 s.
+- **Comment-a-keyword CTAs** ("Comment WORD and I'll send it") were the most common ending for product reels. They only work if someone really sends the link.
+- **Templates repeat.** The same script was viral for two different apps; one brand reposted its own fake-annoyed UGC template three times, and all three hit. A format that works can be used again with a new situation.
+- **Voice-only reels stay voice-only.** When the reference has no music under the voice, don't add a trending song when you post.
+- **Check for paid boosts.** A reel with millions of views and a like rate far below its account's usual (for example 0.3% against 6%) was probably an ad. Don't treat it as organic proof.
+
+## How to name a reel's format
+
+Watch the first 3 seconds and the ending, then pick the row that fits best. If two rows fit, name both ("Launch to camera with an animated explainer middle"). Write the format into the breakdown and the beat table.
 
 <!-- file: shared/RULES.md -->
 # Video rules for any product (every format, every time)
@@ -1385,12 +1892,13 @@ The full craft (hook shapes, story structures, retention diagnosis, series desig
 - **Ask before any download** (file, source, size), and **before spending TTS credits** beyond re-takes.
 - **Keep private data private;** never send personal details to outside services.
 - **Reference videos from other creators** are studied for principles only. Downloads stay private and are deleted after analysis; never reuse their footage, audio, scripts or look, and never put their frames in a deliverable or a public repo.
+- **Remaking a reel copies its structure only:** the format, beats, pace and kind of CTA. Never its footage, art, characters, exact lines, original audio or look (`product-focus-replicate`).
+- **Songs:** never bake a named song into the file. The founder adds it in the platform's audio picker when posting (`INSTAGRAM-POSTING.md`).
+- **No promises the founder can't keep** in a reel or caption ("new reel every day", "Day 1 of 30") unless they said they will.
+- **When a case isn't simple** (only an idea, a login wall, no voice key, a failed render…), follow `EDGE-CASES.md`; for how to get the real product by kind of product, `PRODUCT-TYPES.md`.
 - **No AI-sounding words** in scripts, captions or on screen (seamless, delve, game-changing, unlock, elevate, leverage…; see `SHORT-FORM-CRAFT.md` §7).
 - **Verify before claiming:** frame sheet, attention check, loudness, a transcript of the final mix, a banned-word grep, a real-product audit.
 - **Log every decision and every delivered video** in the product's brain.
-
-
----
 
 <!-- file: shared/SHORT-FORM-CRAFT.md -->
 # Short-form craft: hooks, story, retention, series (any product)
@@ -1531,9 +2039,6 @@ Change the situation and the hook each episode, not just the caption.
 9. −14 LUFS, voice clear over music, first word at 0 s?
 10. Which **one or two** techniques from this guide did this video use, and how did each change the edit? Don't stack every trick in one video.
 
-
----
-
 <!-- file: shared/SKILL-MAP.md -->
 # Which skill to use, for which job (any product)
 
@@ -1569,6 +2074,36 @@ The pipeline in `PIPELINE.md` (HTML page → Playwright frames → ffmpeg) is th
 | Data visuals (market size, numbers on screen) | `dataviz` (a built-in skill) | Investor charts, with every number sourced | Invent figures |
 | Brand identity | `brand-identity` | Only for deliberate brand work, never as a side effect of a video | |
 
+## Reels from links, research and kits
+
+| Need | Skill | How to use it here | Don't |
+|---|---|---|---|
+| Remake one reel from a link for your product | `product-focus-replicate` (this pack) | Fetch, transcribe, frame-by-frame breakdown, beat table, build with real screens | Reuse the creator's footage, words, audio or look |
+| Study many reels and plan what to make | `product-focus-research` (this pack) | Outlier rule, breakdowns, a playbook in order | Publish anything from the study |
+| A private kit per product, with its own command | `product-focus-kit` (this pack) | START-HERE, starter prompt, brain, cast, reels log, asset map | Put a kit in a public repo |
+| Find viral reels in a niche, hook formulas, a swipe file | `ig-viral` | Ranking by how far a reel beat its account | Copy a creator's content |
+| Hook options and a hook score | `ig-reel` | Score your hooks; aim for 60+ | Ship a hook only because it scored well; it must be true |
+| Captions and hashtags; removing AI-sounding words | `ig-caption`, `ig-human` | Run every caption and script through them before delivery | |
+| Read your own Instagram numbers | `ig-audit` | After 10 or more posted reels | |
+| Weekly plan, stories, carousels, comments, DMs | `ig-plan`, `ig-story`, `ig-carousel`, `ig-comment`, `ig-reply`, `ig-dm` | Around the reels, when the founder asks | Post or send anything yourself |
+| Outlier research from a signed-in browser, script cards | `viral-outliers` | The 5× rule, frame-by-frame, transcripts | Like, follow or comment |
+| Transcript, on-screen text and beat sheet from a saved reel | `instagram-reel-to-script` | Its `video-eyes.py` for local frames and cuts | Its publishing step; never post |
+| Build, drive and record an iOS app in the Simulator | `ios-simulator-skill` | Route A in `PRODUCT-TYPES.md` | Expect device-only features to run there |
+| Which video approach to use, social posts, launch plans, store listings | `video`, `social`, `launch`, `aso`, `copywriting` | Ideas and copy around the videos | Let them replace the real-product rule |
+
+## Where to get the skills that aren't in this pack
+
+These are other people's skills. Install them from their own repos; this pack links to them and never copies them.
+
+| Skills | Repo | Licence |
+|---|---|---|
+| `ig-viral`, `ig-reel`, `ig-caption`, `ig-human`, `ig-audit`, `ig-plan` and the other `ig-*` | [Jakeschincariol/instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) | MIT |
+| `viral-outliers` | [w-avw/instagram-viral-reels-research-claude-skill](https://github.com/w-avw/instagram-viral-reels-research-claude-skill) | MIT |
+| `instagram-reel-to-script` | [social-media-skills/instagram-reel-to-script](https://github.com/social-media-skills/instagram-reel-to-script) | MIT |
+| `ios-simulator-skill` | [conorluddy/ios-simulator-skill](https://github.com/conorluddy/ios-simulator-skill) | MIT |
+| `video`, `social`, `launch`, `aso`, `copywriting` | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | MIT |
+| `remotion-*` | [remotion-dev/skills](https://github.com/remotion-dev/skills) | See the repo; check `remotion-license` before a commercial render |
+
 ## Skills the founder named that are NOT installed
 
 | Name the founder used | What it actually is | Status | What to do instead |
@@ -1585,9 +2120,6 @@ The pipeline in `PIPELINE.md` (HTML page → Playwright frames → ffmpeg) is th
 ## Not for video
 
 Native iOS/Swift skills, product-code skills, `awwwards-*` (web references only; never copy a site), `token-mapping`, `migrate-design-system`, `build-design-system`.
-
-
----
 
 <!-- file: shared/SOUND.md -->
 # Sound (any product)
@@ -1654,9 +2186,6 @@ All of this is built into `tools/mix.sh`:
 - SFX at −7 dB;
 - the final file at −14 LUFS, true peak −1.5.
 
-
----
-
 <!-- file: shared/WORKFLOW.md -->
 # How every video gets made: ask, build, improve, lock
 
@@ -1691,7 +2220,7 @@ Every format skill follows these four stages. The founder answers questions once
    - **"Do you already have characters or a mascot?"** If yes: which ones, and where are the files (images, layered art, a 3D model, a link) or a description? Load or create the cast entry.
    - **If not: "Do you want one?"** Options: *no characters* (product, narrator and text only); *yes, Claude creates an original one*; *not sure, suggest some*.
    - **If Claude creates one:** what kind (person, animal, object or mascot, robot, something abstract), its job next to the product (sceptic, believer, guide, narrator), its personality in three words, and who it's for (kids, shop owners, developers…). Then follow `product-focus-cast`.
-6. **The real product.** Where to capture it (live URL, a test account, local dev command), and which features must or must not appear?
+6. **The real product.** What kind is it (website or web app, iOS or Android app, desktop app, command-line tool, physical product)? Where do I get the real screens: the live link and repo, a test account, the Simulator, or your phone screen recordings (`PRODUCT-TYPES.md` says what each needs)? Which features must or must not appear?
 7. **How much I do alone** (pick one; it applies until changed):
    - **Full auto:** I build, self-review and deliver. You review the finished video.
    - **Script gate (recommended):** you approve the script and the voice before I render; everything else is automatic.
@@ -1702,7 +2231,10 @@ Every format skill follows these four stages. The founder answers questions once
 
 | Format | Ask |
 |---|---|
-| **Instagram reel / Short** | Which reel family (character skit, real moment, founder talking head, faceless explainer, numbered list)? A one-off or a series (name, number, posting day)? The CTA keyword, and who sends the promised thing? |
+| **Instagram reel / Short** | Which reel family (character skit, real moment, founder talking head, faceless explainer, numbered list) or which format from `REEL-FORMATS.md`? A one-off or a series (name, number, posting day)? The CTA keyword, and who sends the promised thing? Which accounts post it, and are they Creator or Business (`INSTAGRAM-POSTING.md`)? |
+| **Replicate a reel from a link** | The link(s); who presents (mascot, avatar, you, text) and in how many versions; one voice per version; the real screens needed and whether recordings exist; the accounts; anything a reel must never promise (`product-focus-replicate` §1) |
+| **Research the reels that work** | Links, competitor accounts or a topic; how many reels; what you can record or film; whether I may read profiles in your signed-in browser, read-only (`product-focus-research` §1) |
+| **A private kit for a product** | Where the kit lives; a private repo or not; where the finished reels, recordings, mascot, avatar and voices are; whether small images go in the repo (`product-focus-kit` §1) |
 | **Product video** | Which feature or flow is the story? Which customer type is the hero? One cut or several (16:9 + 9:16, 30 s + 60 s)? Is a URL or QR in the end card? |
 | **Investor video** | Cold email cut (75–90 s) or full film (2–4 min)? The stage and the ask, if it's to be shown at all? Which numbers are confirmed, with their sources? Who presents, and is there raw founder footage? |
 | **Founder video (LinkedIn / X)** | Which story or lesson? Raw footage to use (path), or record new takes (I'll write a shot list)? Is it in a series ("Day N of …")? Who posts it, and when? |
@@ -1807,8 +2339,16 @@ In Claude Code, type the slash command, or just describe the video: `product-foc
 | Founder video for LinkedIn or X | `/product-focus-linkedin-x` | The founders' own voices, a "Day N" series, plus the post text |
 | Edit raw founder footage | `/product-focus-founder-edit` | Transcripts, cuts on word boundaries, levelled voice, captions |
 | Add, change or retire a character or mascot | `/product-focus-cast` | Interview, art check, voice audition, screen test |
+| A talking cartoon of you from one photo | `/product-focus-avatar` | Pose sheet → talking strips → lip-synced presenter |
+| A UGC or creator-style video | `/product-focus-ugc` | Your avatar, an AI creator, or you on camera; always a demo |
+| Remake a reel from a link for your product | `/product-focus-replicate` | Fetch, transcribe, frame-by-frame breakdown, your version with real screens |
+| Find what works in your niche and plan reels | `/product-focus-research` | Outliers, breakdowns, a playbook in order |
+| Set up a private kit so any session keeps making the same reels | `/product-focus-kit` | START-HERE, starter prompt, brain, cast, reels log, asset map, its own command |
 
 ## Edge cases for the whole workflow
+
+The full list, by product, reference, voice, output and new user, is in `EDGE-CASES.md`. The most common:
+
 
 | Situation | What to do |
 |---|---|
@@ -1823,9 +2363,6 @@ In Claude Code, type the slash command, or just describe the video: `product-foc
 | **A tool is missing** (ffmpeg, Playwright, Python packages) | Say exactly what's missing and the install command. Install only after the founder says yes |
 | **The founder goes quiet at a gate** | Wait. Never post, publish or spend past the gate |
 | **An approved series needs a fresh look** | Only on the founder's request. Start a new lock version (v2) and leave the old one in history |
-
-
----
 
 <!-- file: templates/episode-brief.md -->
 # Character-reel episode brief (fill in; founder's OK before recording voice)
@@ -1858,8 +2395,254 @@ In Claude Code, type the slash command, or just describe the video: `product-foc
 
 ## Voice credit estimate (lines × takes):
 
-
+<!-- file: templates/kit/SKILL.template.md -->
 ---
+name: PRODUCT-reels
+description: Make the next Instagram reel for PRODUCT in its approved style. Loads PRODUCT's kit (brand brain, voice, cast, accounts, style lock, reels log, playbook, asset map) and then uses the product-focus-videos skills to replicate a reel from a link, build the next reel in the playbook, or plan new ones. Use whenever the request mentions PRODUCT reels, videos, the PRODUCT mascot or avatar, or pastes a reel link for PRODUCT.
+---
+
+# PRODUCT reels
+
+1. Read `START-HERE.md` in this folder, then `brain/` (all files), `reels/REELS-LOG.md` and `research/PLAYBOOK.md`.
+2. Ask what to make, with a suggestion: the next reel in the playbook, or "paste a reel link".
+3. A reel link → `product-focus-replicate`. The next playbook reel → `product-focus-reel` (or `product-focus-replicate` if it has a reference). New ideas → `product-focus-strategy`. More research → `product-focus-research`.
+4. Follow the rules in `START-HERE.md` and `brain/`. Real product only.
+5. When the reel is done: update `reels/REELS-LOG.md`, add `reels/<reel>/POST.md`, add new files to `assets/ASSETS.md`, log decisions in `brain/DECISION-LOG.md`, and commit the kit if it has a repo.
+
+<!-- file: templates/kit/START-HERE.md -->
+# PRODUCT reels: start here
+
+Read this first. It tells a new session everything it needs to keep making PRODUCT's reels in the same style.
+
+## 1 · What PRODUCT is (one paragraph)
+
+[What it does today, for whom, on which platforms, the store link. Only what is live today.]
+
+## 2 · Rules for every PRODUCT reel
+
+- Only the real product on screen: real recordings or captures. Never mock up a screen.
+- [Product-specific rules: words to avoid, promises never to make, features not live yet.]
+- Copy the structure of reference reels, never their footage, words or audio.
+- Never post. Deliver the file and `POST.md`; the founder posts.
+- Ask before spending voice or render credits (say the cost first) and before downloads.
+
+## 3 · The cast and voices
+
+| Presenter | What it is | Files | Voice | Notes |
+|---|---|---|---|---|
+| [Mascot] | [2D / 3D, approved model] | [path] | [voice name and settings] | [never redraw or recolour] |
+| [Founder's avatar] | [cartoon from the founder's photo] | [path] | [voice] | [not for reuse outside PRODUCT] |
+
+Details: `brain/CAST.md`.
+
+## 4 · Where things are
+
+| What | Where |
+|---|---|
+| Product repo | [path] |
+| Real screen recordings | [path] (see `assets/ASSETS.md`) |
+| Finished reels | [path] |
+| Mascot files | [path] |
+| Avatar art | [path] |
+| Voice files | [path] |
+| Reference-reel study | `research/` (text only; videos stay local or are deleted) |
+
+## 5 · What's done and what's next
+
+See `reels/REELS-LOG.md`. In short: [N] reels done, [N] posted. Next: [the next reel and why].
+
+## 6 · How to make the next reel
+
+1. Paste a reel link and say "replicate this for PRODUCT" (`product-focus-replicate`), or say "make the next reel in the playbook".
+2. Claude asks a few questions, shows the beat table, and builds after your yes.
+3. Tools on this computer: [ffmpeg, Python venv path, Node and Playwright, Blender, Rhubarb, voice account].
+4. Output: 1080×1920, 30 fps, −14 LUFS, plus `POST.md`.
+
+## 7 · Accounts
+
+See `brain/ACCOUNTS.md`.
+
+<!-- file: templates/kit/STARTER-PROMPT.md -->
+# Starter prompt for PRODUCT reels
+
+Open Claude Code in this folder (or with the `PRODUCT-reels` skill installed) and paste:
+
+```
+We're making Instagram reels for PRODUCT. Use the PRODUCT-reels skill and the product-focus-videos skills.
+1. Read START-HERE.md, everything in brain/, reels/REELS-LOG.md and research/PLAYBOOK.md.
+2. Check the tools listed in START-HERE §6 without installing anything.
+3. Tell me in five lines where things stand: reels done, posted, next, and anything waiting on me.
+4. Then ask me what to make, with your suggestion: the next reel in the playbook, or a reel link I paste.
+Ask your questions before making anything. Don't spend credits, download or post without asking.
+```
+
+To replicate one reel straight away:
+
+```
+/PRODUCT-reels
+Replicate this reel for PRODUCT: [link]. Ask me your questions first, then show me the breakdown and the beat table before you build.
+```
+
+<!-- file: templates/kit/assets/ASSETS.md -->
+# Where PRODUCT's files are
+
+Heavy files stay on the computer. This file says where.
+
+| What | Path | Size / length | Notes |
+|---|---|---|---|
+
+<!-- file: templates/kit/brain/ACCOUNTS.md -->
+# Where PRODUCT reels are posted
+
+| Account | Whose | Creator or Business | Posts | Collab with |
+|---|---|---|---|---|
+| | | | | |
+
+- CTA keyword: [WORD]. Who sends the link: [person or DM tool].
+- Rhythm the founder can keep: [for example 3 a week]. Never promise more in a reel.
+
+<!-- file: templates/kit/brain/BRAND-BRAIN.md -->
+# PRODUCT brand brain
+
+| Field | Value | Source |
+|---|---|---|
+| Name and how to say it | | |
+| One line: what it does | | |
+| Who it's for | | |
+| Platforms and store link | | |
+| LIVE today (features you can show) | | |
+| NOT live (never show working) | | |
+| Colours (hex) | | |
+| Fonts | | |
+| Logo files | | |
+| Tagline | | |
+| Real numbers you may show (with source) | | |
+
+<!-- file: templates/kit/brain/CAST.md -->
+# PRODUCT cast
+
+## [Mascot name]
+- What: [2D / 3D; approved model or art file and path]
+- Rules: [never redraw or recolour; how it moves; expressions available]
+- Voice: [provider, voice name, settings]
+- Used in: [reels]
+
+## [Founder's avatar]
+- What: [cartoon from the founder's photo; poses and talking strips; path]
+- Voice: [provider, voice name, settings]
+- Rights: the founder's likeness. Use only for PRODUCT and the founder's own videos.
+
+<!-- file: templates/kit/brain/DECISION-LOG.md -->
+# PRODUCT decision log
+
+| Date | Decision | Founder's words | Where |
+|---|---|---|---|
+
+<!-- file: templates/kit/brain/OPEN-ITEMS.md -->
+# PRODUCT open items
+
+| # | Item | Waiting on | Since |
+|---|---|---|---|
+
+<!-- file: templates/kit/brain/STYLE-LOCK.md -->
+# PRODUCT style lock
+
+One section per approved format (see the pack's `templates/style-lock.md` for the full list of values). Change a value only when the founder asks; note the date and reason.
+
+<!-- file: templates/kit/brain/VOICE.md -->
+# How PRODUCT talks
+
+- **Tone:** [for example: playful, a little roasting, never mean]
+- **Say:** [words and phrases that fit]
+- **Never say:** [words, claims, promises to avoid]
+- **Sample lines that were approved:** [quote them, with the reel they came from]
+- **Captions:** [hook-first, length, emoji use, hashtags]
+
+<!-- file: templates/kit/gitignore.template -->
+# copy to .gitignore in the kit
+media/
+*.mp4
+*.mov
+*.m4a
+*.mp3
+*.wav
+*.blend
+*.zip
+.env
+.DS_Store
+
+<!-- file: templates/kit/reels/POST-TEMPLATE.md -->
+# [Reel title]
+
+File: [name].mp4 ([length], 1080x1920, [loudness])
+Post on: [account], Collab with [account]. Slot: [day, time, time zone]
+Cover: [frame or cover file]
+Sound: [voice only, don't add a song] or [add in the picker: song, artist]
+
+## Caption
+[hook line]
+
+[2-3 short lines, true today]
+
+[one CTA]
+
+[3-5 hashtags]
+
+## After posting
+- Reply to every [WORD] comment with the link.
+- Add the 48-hour numbers to reels/REELS-LOG.md.
+
+<!-- file: templates/kit/reels/REELS-LOG.md -->
+# PRODUCT reels log
+
+## Done
+
+| # | Reel | File | Length | Format | Presenter and voice | Posted on (link) | 48 h numbers |
+|---|---|---|---|---|---|---|---|
+
+## Next
+
+| # | Reel | Format | Reference | What it needs |
+|---|---|---|---|---|
+
+<!-- file: templates/kit/research/BREAKDOWNS.md -->
+# Reference reel breakdowns (private)
+
+| # | Link | Views | Length | Format | Hook (0-3 s) | Music and audio | Visuals and animation | Transitions and pace | Middle | CTA | Why it works |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+
+<!-- file: templates/kit/research/PLAYBOOK.md -->
+# PRODUCT reel playbook
+
+## Formats that work in this niche
+[From the study, with evidence.]
+
+## Reels to make, in order
+| # | Reference | Format | PRODUCT version (hook + real screen) | Needs |
+|---|---|---|---|---|
+
+## What to record
+## Posting plan
+## Open questions
+
+<!-- file: templates/kit/research/refs.csv -->
+number,link,creator,views,likes,comments,length_s,format,has_speech,posted
+
+<!-- file: templates/reel-breakdown.md -->
+# Reel breakdown (one per reference reel; private, never published)
+
+| Field | What to write |
+|---|---|
+| Link and facts | Link, creator, views, likes, comments, length, posted date, music credit. Like rate vs the account's usual (a far lower rate suggests a paid boost) |
+| Format | From `REEL-FORMATS.md` (name two if it mixes) |
+| Hook (0–3 s) | The first frame, the first words spoken, the text on screen. Why a thumb stops |
+| Music and audio | Voice only, voice over music, or music only; trending song or original; loudness (LUFS) |
+| Visuals and animation | Who or what is on screen; captions (font, colour, position, word-by-word or lines); overlays and how they move |
+| Transitions and pace | Cuts per 10 s; hard cuts, whips, zooms, split screens; the longest still moment |
+| Middle | Each beat with its time: setup, tension, reveal, proof, payoff |
+| CTA | The exact ending: comment a keyword, follow, link, a question, or none |
+| Why it works | The one or two things it couldn't lose without flopping |
+| Your product's version | The format, the new hook line, and the real screen that proves it (recording + time) |
 
 <!-- file: templates/script-sheet.md -->
 # Script sheet (one per episode; founder's OK before voice or credits)
@@ -1915,9 +2698,6 @@ Loops: opened at __ s → answered at __ s (every one answered before the CTA).
 
 What changes between A and B, the date and slot, and what decides the winner (3-s hold, completion, qualified replies).
 
-
----
-
 <!-- file: templates/series-plan.md -->
 # Series plan (one per series)
 
@@ -1952,9 +2732,6 @@ What changes between A and B, the date and slot, and what decides the winner (3-
 | 03 | | | | | |
 | 04 | | | | | |
 | 05 | | | | | |
-
-
----
 
 <!-- file: templates/style-lock.md -->
 # STYLE-LOCK: the approved pattern (save as `video-brain/STYLE-LOCK.md`)
@@ -2002,9 +2779,6 @@ Every new video in a locked format matches these values. Only the content change
 
 | Date | Value | From → To | Reason (founder's words) |
 |---|---|---|---|
-
-
----
 
 <!-- file: templates/video-brief.md -->
 # Video brief (fill in, get the founder's OK before recording voice or rendering)

@@ -1,0 +1,116 @@
+#!/usr/bin/env bash
+# Tests for the Product Focus Videos pack. Run from the repo root:  bash tests/run.sh
+# Needs bash, python3 and git. Node is used only if it is installed (to syntax-check the JS tools).
+set -u
+cd "$(dirname "$0")/.."
+ROOT="$PWD"
+PASS=0; FAIL=0
+ok()   { PASS=$((PASS+1)); printf '  ✓ %s\n' "$1"; }
+bad()  { FAIL=$((FAIL+1)); printf '  ✗ %s\n' "$1"; }
+check() { if eval "$2" >/dev/null 2>&1; then ok "$1"; else bad "$1"; fi; }
+
+echo "1. Skills"
+python3 - <<'PY' && ok "every skill: name matches its folder, description present and under 1024 characters" || bad "skill front matter"
+import re, pathlib, sys
+bad = []
+for s in sorted(pathlib.Path("skills").iterdir()):
+    t = (s / "SKILL.md").read_text()
+    m = re.match(r"^---\n(.*?)\n---\n", t, re.S)
+    if not m: bad.append(f"{s.name}: no front matter"); continue
+    fm = dict(l.split(":", 1) for l in m.group(1).splitlines() if ":" in l)
+    name = fm.get("name", "").strip(); desc = fm.get("description", "").strip()
+    if name != s.name: bad.append(f"{s.name}: name {name!r}")
+    if not desc or len(desc) > 1024: bad.append(f"{s.name}: description length {len(desc)}")
+for b in bad: print("    " + b)
+sys.exit(1 if bad else 0)
+PY
+python3 - <<'PY' && ok "every skill ships the same references/shared and references/templates" || bad "shared copies differ"
+import pathlib, sys, hashlib
+def tree(d):
+    return sorted((p.relative_to(d).as_posix(), hashlib.sha1(p.read_bytes()).hexdigest()) for p in d.rglob("*") if p.is_file())
+skills = sorted(pathlib.Path("skills").iterdir())
+for part in ("shared", "templates"):
+    ref = tree(skills[0] / "references" / part)
+    for s in skills[1:]:
+        if tree(s / "references" / part) != ref:
+            print(f"    {s.name}/references/{part} differs"); sys.exit(1)
+PY
+python3 - <<'PY' && ok "the router's format files match the format skills" || bad "router format files out of date"
+import pathlib, sys
+pairs = {"instagram-reel": "product-focus-reel", "linkedin-x": "product-focus-linkedin-x", "pitch": "product-focus-pitch",
+         "product": "product-focus-product-video", "founder-edit": "product-focus-founder-edit", "strategy": "product-focus-strategy",
+         "cast": "product-focus-cast", "avatar": "product-focus-avatar", "ugc": "product-focus-ugc",
+         "replicate": "product-focus-replicate", "research": "product-focus-research", "kit": "product-focus-kit"}
+fdir = pathlib.Path("skills/product-focus-videos/references/formats")
+errs = []
+for f, s in pairs.items():
+    body = pathlib.Path(f"skills/{s}/SKILL.md").read_text().split("---", 2)[2].lstrip("\n")
+    if not (fdir / f"{f}.md").exists() or (fdir / f"{f}.md").read_text() != body: errs.append(f)
+router = pathlib.Path("skills/product-focus-videos/SKILL.md").read_text()
+for f in pairs:
+    if f"references/formats/{f}.md" not in router: errs.append(f"route to {f}")
+for e in errs: print("    " + e)
+sys.exit(1 if errs else 0)
+PY
+python3 - <<'PY' && ok "every guide, template and tool the skills mention exists" || bad "a skill mentions a file that isn't there"
+import pathlib, re, sys
+base = pathlib.Path("skills/product-focus-videos/references")
+names = {p.name for p in base.rglob("*") if p.is_file()} | {p.relative_to(base).as_posix() for p in base.rglob("*")}
+missing = set()
+# files that belong to other skills (named in SKILL-MAP.md) or to the repo root
+OTHER_SKILLS = {"templates/brand-brain.md"}
+ROOT_FILES = {p.name for p in pathlib.Path(".").glob("*.md")}
+for md in pathlib.Path("skills").rglob("*.md"):
+    for ref in re.findall(r"`((?:references/)?(?:shared|templates)/[A-Za-z0-9_./-]+)`", md.read_text()):
+        r = ref.replace("references/", "", 1).rstrip("/")
+        if r.endswith("...") or r in OTHER_SKILLS: continue
+        if r not in names: missing.add(f"{md}: {ref}")
+    for ref in re.findall(r"`([A-Z][A-Z-]+\.md)`", md.read_text()):
+        if ref not in names and ref not in ROOT_FILES and not ref.startswith(("BRAND-BRAIN.md", "STYLE-LOCK.md", "START-HERE.md", "STARTER-PROMPT.md", "POST.md",
+            "PLAYBOOK.md", "BREAKDOWNS.md", "REELS-LOG.md", "ASSETS.md", "DECISION-LOG.md", "OPEN-ITEMS.md", "ACCOUNTS.md", "VOICE.md", "CAST.md", "SKILL.md")):
+            missing.add(f"{md}: {ref}")
+for m in sorted(missing): print("    " + m)
+sys.exit(1 if missing else 0)
+PY
+
+echo "2. Tools"
+T=skills/product-focus-videos/references/shared/tools
+for f in "$T"/*.py; do check "python compiles: $(basename "$f")" "python3 -m py_compile '$f'"; done
+for f in "$T"/*.sh install.sh tests/run.sh; do check "bash syntax: $(basename "$f")" "bash -n '$f'"; done
+if command -v node >/dev/null; then for f in "$T"/*.js "$T"/*.mjs; do check "node syntax: $(basename "$f")" "node --check '$f'"; done; fi
+check "voices.json is valid JSON" "python3 -c 'import json;json.load(open(\"$T/../voices.json\"))'"
+rm -rf "$T/__pycache__"
+
+echo "3. Installer"
+TMP="$(mktemp -d)"
+check "installer lists exactly the skills in skills/" "diff <(grep -o '^SKILLS=(.*)' install.sh | tr -d '()' | sed 's/SKILLS=//' | tr ' ' '\n' | sort) <(ls skills | sort)"
+check "installs into a project folder" "bash install.sh --project '$TMP' --yes --start none"
+check "all skills installed for Claude Code" "[ \$(ls '$TMP/.claude/skills' | wc -l) -eq \$(ls skills | wc -l) ]"
+check "all skills installed for Agent Skills tools" "[ \$(ls '$TMP/.agents/skills' | wc -l) -eq \$(ls skills | wc -l) ]"
+check "uninstall removes them" "bash install.sh --project '$TMP' --uninstall --yes && [ -z \"\$(ls '$TMP/.claude/skills' 2>/dev/null)\" ]"
+rm -rf "$TMP"
+
+echo "4. Docs"
+for s in $(ls skills); do
+  check "README names /$s" "grep -q '/$s' README.md"
+  check "START-PROMPT.md or README has a prompt for $s" "grep -q '$s' START-PROMPT.md || grep -q '$s' README.md"
+  check "all-in-one file includes $s" "grep -q 'name: $s' PRODUCT-FOCUS-VIDEOS-ALL-IN-ONE.md"
+done
+check "README has the one-line install" "grep -q 'install.sh | bash' README.md"
+check "README explains websites and mobile apps" "grep -qi 'website or web app' README.md && grep -qi 'mobile app' README.md"
+check "LICENSE keeps the likeness and voice exclusions" "grep -q \"author's likeness\" LICENSE && grep -q 'ElevenLabs' LICENSE"
+
+echo "5. Scenarios (each edge case is handled somewhere)"
+while IFS=$'\t' read -r name file phrase; do
+  case "$name" in ''|\#*) continue ;; esac
+  check "$name" "grep -qF -- \"$phrase\" 'skills/product-focus-videos/references/$file'"
+done < tests/scenarios.tsv
+
+echo "6. Privacy"
+check "no .env or key files" "[ -z \"\$(git ls-files 2>/dev/null | grep -E '(^|/)\\.env|credentials\\.json|\\.pem\$')\" ]"
+check "no API keys in tracked text" "! git grep -qE 'sk_[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY' -- . ':!tests/run.sh'"
+check "no file over 50 MB" "[ -z \"\$(find . -path ./.git -prune -o -type f -size +50M -print)\" ]"
+
+echo
+echo "$PASS passed, $FAIL failed"
+[ "$FAIL" -eq 0 ]

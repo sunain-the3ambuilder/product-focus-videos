@@ -2,7 +2,9 @@
 
 The main format is a character-skit series: a recurring cast in the customer's own world, where one character shows the other something, and **the real product is the answer**.
 
-Read first: `references/shared/RULES.md`, `SHORT-FORM-CRAFT.md`, `PIPELINE.md`, `SOUND.md`, `SKILL-MAP.md`, and the product's filled **brand brain** (`BRAND-BRAIN-TEMPLATE.md`). With no brand brain, fill it with the founder first. For a new idea, write the script sheet with `product-focus-strategy` first.
+**Have a reel link to copy?** Use `product-focus-replicate` instead. **Want a proven format?** Pick one from `references/shared/REEL-FORMATS.md`.
+
+Read first: `references/shared/RULES.md`, `REEL-FORMATS.md`, `INSTAGRAM-POSTING.md`, `SHORT-FORM-CRAFT.md`, `PIPELINE.md`, `SOUND.md`, `SKILL-MAP.md`, and the product's filled **brand brain** (`BRAND-BRAIN-TEMPLATE.md`). With no brand brain, fill it with the founder first. For a new idea, write the script sheet with `product-focus-strategy` first.
 
 **How this skill works** (`references/shared/WORKFLOW.md`):
 
@@ -72,8 +74,8 @@ All families share the format spec, the safe zone, the sound targets and the che
 4. **Capture** the real product screens. Look at a contact sheet.
 5. **Build:** the spine (`speech.wav`, mouths, `timeline.json`, `.srt`) → the score at word times → the page → render → `references/shared/tools/mix.sh` with `MUSIC_DB=-20`.
 6. **Check:** `references/shared/tools/check.sh X.mp4 3`, look at the frame sheet, transcribe the final mix, grep for banned words, write the real-product source list.
-7. **Deliver privately:** `.mp4`, `-mobile.mp4`, `.srt`, `-cover.png`, plus the caption:
+7. **Deliver privately:** `.mp4`, `-mobile.mp4`, `.srt`, `-cover.png`, and a `POST.md` (accounts, slot, cover, sound note, caption: `INSTAGRAM-POSTING.md`). The caption:
    ```
    [hook restated] / [the pain, owner's words] / [the after-state] / Comment [WORD] and we'll send you [real thing]. / 3–5 hashtags
    ```
-8. **Log it** in the product's brain.
+8. **Log it** in the product's brain, or in the kit's `reels/REELS-LOG.md` if the product has a kit.

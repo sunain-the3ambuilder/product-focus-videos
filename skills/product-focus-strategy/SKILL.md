@@ -7,7 +7,7 @@ description: Plan and write short-form video for any product before anything is 
 
 This skill decides **what to make and what to say**. The format skills (`product-focus-reel`, `product-focus-linkedin-x`, `product-focus-pitch`, `product-focus-product-video`, `product-focus-founder-edit`) decide **how to build it**. Use this first for any new idea, then hand the script sheet to the format skill.
 
-Read first: `references/shared/SHORT-FORM-CRAFT.md` (the rules), `references/shared/RULES.md` (always wins) and the product's filled **brand brain** (`references/shared/BRAND-BRAIN-TEMPLATE.md`). With no brand brain, fill it with the founder first. **Never invent a feature, number, customer or result.**
+Read first: `references/shared/SHORT-FORM-CRAFT.md` (the rules), `references/shared/REEL-FORMATS.md` (ten formats that keep going viral), `references/shared/RULES.md` (always wins) and the product's filled **brand brain** (`references/shared/BRAND-BRAIN-TEMPLATE.md`). With no brand brain, fill it with the founder first. **Never invent a feature, number, customer or result.**
 
 **How this skill works** (`references/shared/WORKFLOW.md`):
 

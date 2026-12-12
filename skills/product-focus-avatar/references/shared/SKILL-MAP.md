@@ -32,6 +32,36 @@ The pipeline in `PIPELINE.md` (HTML page → Playwright frames → ffmpeg) is th
 | Data visuals (market size, numbers on screen) | `dataviz` (a built-in skill) | Investor charts, with every number sourced | Invent figures |
 | Brand identity | `brand-identity` | Only for deliberate brand work, never as a side effect of a video | |
 
+## Reels from links, research and kits
+
+| Need | Skill | How to use it here | Don't |
+|---|---|---|---|
+| Remake one reel from a link for your product | `product-focus-replicate` (this pack) | Fetch, transcribe, frame-by-frame breakdown, beat table, build with real screens | Reuse the creator's footage, words, audio or look |
+| Study many reels and plan what to make | `product-focus-research` (this pack) | Outlier rule, breakdowns, a playbook in order | Publish anything from the study |
+| A private kit per product, with its own command | `product-focus-kit` (this pack) | START-HERE, starter prompt, brain, cast, reels log, asset map | Put a kit in a public repo |
+| Find viral reels in a niche, hook formulas, a swipe file | `ig-viral` | Ranking by how far a reel beat its account | Copy a creator's content |
+| Hook options and a hook score | `ig-reel` | Score your hooks; aim for 60+ | Ship a hook only because it scored well; it must be true |
+| Captions and hashtags; removing AI-sounding words | `ig-caption`, `ig-human` | Run every caption and script through them before delivery | |
+| Read your own Instagram numbers | `ig-audit` | After 10 or more posted reels | |
+| Weekly plan, stories, carousels, comments, DMs | `ig-plan`, `ig-story`, `ig-carousel`, `ig-comment`, `ig-reply`, `ig-dm` | Around the reels, when the founder asks | Post or send anything yourself |
+| Outlier research from a signed-in browser, script cards | `viral-outliers` | The 5× rule, frame-by-frame, transcripts | Like, follow or comment |
+| Transcript, on-screen text and beat sheet from a saved reel | `instagram-reel-to-script` | Its `video-eyes.py` for local frames and cuts | Its publishing step; never post |
+| Build, drive and record an iOS app in the Simulator | `ios-simulator-skill` | Route A in `PRODUCT-TYPES.md` | Expect device-only features to run there |
+| Which video approach to use, social posts, launch plans, store listings | `video`, `social`, `launch`, `aso`, `copywriting` | Ideas and copy around the videos | Let them replace the real-product rule |
+
+## Where to get the skills that aren't in this pack
+
+These are other people's skills. Install them from their own repos; this pack links to them and never copies them.
+
+| Skills | Repo | Licence |
+|---|---|---|
+| `ig-viral`, `ig-reel`, `ig-caption`, `ig-human`, `ig-audit`, `ig-plan` and the other `ig-*` | [Jakeschincariol/instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) | MIT |
+| `viral-outliers` | [w-avw/instagram-viral-reels-research-claude-skill](https://github.com/w-avw/instagram-viral-reels-research-claude-skill) | MIT |
+| `instagram-reel-to-script` | [social-media-skills/instagram-reel-to-script](https://github.com/social-media-skills/instagram-reel-to-script) | MIT |
+| `ios-simulator-skill` | [conorluddy/ios-simulator-skill](https://github.com/conorluddy/ios-simulator-skill) | MIT |
+| `video`, `social`, `launch`, `aso`, `copywriting` | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | MIT |
+| `remotion-*` | [remotion-dev/skills](https://github.com/remotion-dev/skills) | See the repo; check `remotion-license` before a commercial render |
+
 ## Skills the founder named that are NOT installed
 
 | Name the founder used | What it actually is | Status | What to do instead |

@@ -84,7 +84,7 @@ When the founder says "add a character", ask these together, in one message, wit
 | **One character only** (a solo mascot) | Use a narrator-and-mascot structure, or the mascot talking to the camera. The open loops come from on-screen questions instead of a second character |
 | **Three or more characters** | At most two speak in any one beat. Each speaker gets a different screen side and a name tag in the first episode. Give the new one a clear job, or the scene gets crowded |
 | **A silent or non-speaking mascot** (a 3D logo, an object, an animal) | It communicates through expressions, gestures, sound cues and captions. A narrator or a second character does the talking. Never invent a voice for it |
-| **A 3D or animated mascot** | Use only renders or animation clips the founder supplies or approves (turntables, poses, loops). Light and place it to match the product's look; check the edges on both light and dark stages |
+| **A 3D or animated mascot** | Use only the approved model, renders or clips the founder supplies (turntables, poses, loops). Never redraw or recolour it. See "3D mascots" below |
 | **Characters in several languages** | The same voice_id with a multilingual model, or a second voice approved per language. The subtitle language follows the platform's audience. Re-audition the name's pronunciation in each language |
 | **A character added in the middle of a series** | Introduce them on screen, with a name tag and one line of "who I am" in their first episode. The existing cast reacts. Never assume viewers know them |
 | **Retiring or replacing a character** | Set `status: retired` with the date and reason. Never delete the entry. Don't show them again unless the founder says so, and never re-voice old episodes |
@@ -104,6 +104,16 @@ When the founder says "add a character", ask these together, in one message, wit
 | **The founder changes their mind about a character mid-series** | Retire it (never delete it), introduce the replacement on screen, and update `STYLE-LOCK.md` |
 | **The voice doesn't support the character's language** | Audition a multilingual model or a second voice for that language. Never ship a mispronounced line; check it with a transcript |
 | **A character conflicts with the product's brand look** | The brand wins. Place the character on the product's colours; don't recolour the product to suit the character |
+
+## 3D mascots (what worked)
+
+- **Only the approved model.** Open a copy of the approved file (for example a `.blend`), never the master, and never save over it. Pose it with the rigs and expression scripts that come with it. Don't change its shape, colours or materials.
+- **Build an original room around it** (a desk at night, a bedroom, a street). Never copy a reference reel's set.
+- **Light the mascot on its own.** Keep the mascot's studio lights linked to the mascot only (light linking), dimmed for night scenes, and light the room separately, so the mascot always looks the way the brand approved.
+- **Animate the character "on twos"** (12 poses a second) and move the camera at 30 fps. It reads as hand-made and renders faster.
+- **Real product inside the scene:** show real screen recordings as phone-screen shots or cut to them full-screen. Never model a fake app screen on the phone.
+- **Stills first.** Render 4–6 stills (hook, phone moment, payoff, end) for approval before the full animation. Full renders in Blender Cycles can take an hour or more; run them in the background and keep the frames, so a failed render resumes from the last frame.
+- **Lip-sync:** a 3D mascot with a mouth rig gets the same mouth track as a 2D avatar (`mouth_track.py`), mapped to its mouth shapes. A mascot with no mouth talks through bounces, blinks and captions.
 
 ## How each format uses the cast
 

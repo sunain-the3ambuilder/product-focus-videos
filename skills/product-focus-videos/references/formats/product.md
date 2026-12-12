@@ -2,7 +2,7 @@
 
 **Strict rule:** every screen is the real product. No mockup generator, no faux UI, no unreleased feature shown working. Framing around a real capture (a device, browser chrome, a cursor, a zoom) is fine.
 
-Read first: `references/shared/RULES.md` (rule 0), `PIPELINE.md`, `SOUND.md`, `SKILL-MAP.md` and the **brand brain** ("LIVE today", "NOT live", the voice).
+Read first: `references/shared/RULES.md` (rule 0), `PRODUCT-TYPES.md` (how to capture a website, a mobile app and the rest), `EDGE-CASES.md` (sizes, App Store previews, failed renders), `PIPELINE.md`, `SOUND.md`, `SKILL-MAP.md` and the **brand brain** ("LIVE today", "NOT live", the voice).
 
 **How this skill works** (`references/shared/WORKFLOW.md`):
 

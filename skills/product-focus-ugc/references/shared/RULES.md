@@ -78,6 +78,10 @@ The full craft (hook shapes, story structures, retention diagnosis, series desig
 - **Ask before any download** (file, source, size), and **before spending TTS credits** beyond re-takes.
 - **Keep private data private;** never send personal details to outside services.
 - **Reference videos from other creators** are studied for principles only. Downloads stay private and are deleted after analysis; never reuse their footage, audio, scripts or look, and never put their frames in a deliverable or a public repo.
+- **Remaking a reel copies its structure only:** the format, beats, pace and kind of CTA. Never its footage, art, characters, exact lines, original audio or look (`product-focus-replicate`).
+- **Songs:** never bake a named song into the file. The founder adds it in the platform's audio picker when posting (`INSTAGRAM-POSTING.md`).
+- **No promises the founder can't keep** in a reel or caption ("new reel every day", "Day 1 of 30") unless they said they will.
+- **When a case isn't simple** (only an idea, a login wall, no voice key, a failed render…), follow `EDGE-CASES.md`; for how to get the real product by kind of product, `PRODUCT-TYPES.md`.
 - **No AI-sounding words** in scripts, captions or on screen (seamless, delve, game-changing, unlock, elevate, leverage…; see `SHORT-FORM-CRAFT.md` §7).
 - **Verify before claiming:** frame sheet, attention check, loudness, a transcript of the final mix, a banned-word grep, a real-product audit.
 - **Log every decision and every delivered video** in the product's brain.
