@@ -1,5 +1,5 @@
 {
-  "_note": "Starter voice roster (ElevenLabs, model eleven_v4). Listen to each one in the repo's voices/ folder (voices/<name>.mp3; the eleven 'hook' voices all read the same line, so voices/all-hook-voices.mp3 compares them side by side), then pick by name in the kickoff or in a brief's Voice: line. sarah, bella, brian, adam, liam, chris and eric are ElevenLabs default voices, so every account has them. The others are from the ElevenLabs Voice Library: if creative_list_voices doesn't show one, search its voice_id or label, or pick the closest voice the account has. pitch_hz is the measured median pitch of the sample (lower = deeper). Copy this file to video-brain/voices.json and change it freely: add your own voices, remove these, set a default.",
+  "_note": "Starter voice roster (ElevenLabs, model eleven_v4). Listen to each one in the repo's voices/ folder (voices/<name>.mp3; the eleven 'hook' voices all read the same line, so voices/all-hook-voices.mp3 compares them side by side), then pick by name in the kickoff or in a brief's Voice: line. sarah, bella, brian, adam, liam, chris and eric are ElevenLabs default voices, so every account has them. The others are from the ElevenLabs Voice Library: if creative_list_voices doesn't show one, search its voice_id or label, or pick the closest voice the account has. pitch_hz is the measured median pitch of the sample (lower = deeper). Copy this file to video-brain/voices.json and change it freely: add your own voices, remove these, set a default. The 'local' voices are free: twelve original Kokoro-82M blends that run on the user's computer (Apache 2.0, no account, no credits, fine for commercial use). Make a line with: python local-voices/say.py \"text\" <name> out.mp3 (setup in local-voices/README.md). Listen to voices/all-local-voices.mp3.",
   "default": null,
   "model_id": "eleven_v4",
   "voices": {
@@ -149,6 +149,134 @@
       "best_for": "Steady documentary narration",
       "sample": "voices/lokesh.mp3",
       "pitch_hz": 205
+    }
+  },
+  "local": {
+    "engine": "kokoro-82m",
+    "licence": "Apache-2.0",
+    "folder": "local-voices/",
+    "say": "python local-voices/say.py \"<text>\" <name> <out.mp3>",
+    "voices": {
+      "granite": {
+        "engine": "kokoro",
+        "role": "Deep, firm male hook voice (American)",
+        "gender": "male",
+        "accent": "American",
+        "best_for": "Bold reel hooks (deepest)",
+        "pitch_hz": 110,
+        "recipe": "local-voices/voices/granite.json",
+        "sample": "voices/local-granite.mp3"
+      },
+      "harbor": {
+        "engine": "kokoro",
+        "role": "Deep, warm male narrator (American)",
+        "gender": "male",
+        "accent": "American",
+        "best_for": "Deep narration, faceless reels, launch videos",
+        "pitch_hz": 118,
+        "recipe": "local-voices/voices/harbor.json",
+        "sample": "voices/local-harbor.mp3"
+      },
+      "flint": {
+        "engine": "kokoro",
+        "role": "Punchy male hook voice (American)",
+        "gender": "male",
+        "accent": "American",
+        "best_for": "Fast, punchy reel hooks",
+        "pitch_hz": 123,
+        "recipe": "local-voices/voices/flint.json",
+        "sample": "voices/local-flint.mp3"
+      },
+      "sprint": {
+        "engine": "kokoro",
+        "role": "Young, energetic male (American)",
+        "gender": "male",
+        "accent": "American",
+        "best_for": "Reels and Shorts with energy",
+        "pitch_hz": 124,
+        "recipe": "local-voices/voices/sprint.json",
+        "sample": "voices/local-sprint.mp3"
+      },
+      "porter": {
+        "engine": "kokoro",
+        "role": "Natural, conversational male (American)",
+        "gender": "male",
+        "accent": "American",
+        "best_for": "Conversational explainers",
+        "pitch_hz": 129,
+        "recipe": "local-voices/voices/porter.json",
+        "sample": "voices/local-porter.mp3"
+      },
+      "sable": {
+        "engine": "kokoro",
+        "role": "Smooth, calm male (American)",
+        "gender": "male",
+        "accent": "American",
+        "best_for": "Calm product videos",
+        "pitch_hz": 163,
+        "recipe": "local-voices/voices/sable.json",
+        "sample": "voices/local-sable.mp3"
+      },
+      "marigold": {
+        "engine": "kokoro",
+        "role": "Bright, warm female (American)",
+        "gender": "female",
+        "accent": "American",
+        "best_for": "Friendly product videos",
+        "pitch_hz": 193,
+        "recipe": "local-voices/voices/marigold.json",
+        "sample": "voices/local-marigold.mp3"
+      },
+      "juniper": {
+        "engine": "kokoro",
+        "role": "Mature, reassuring female (American)",
+        "gender": "female",
+        "accent": "American",
+        "best_for": "Trustworthy product films, investor videos",
+        "pitch_hz": 172,
+        "recipe": "local-voices/voices/juniper.json",
+        "sample": "voices/local-juniper.mp3"
+      },
+      "zinnia": {
+        "engine": "kokoro",
+        "role": "Energetic female (American)",
+        "gender": "female",
+        "accent": "American",
+        "best_for": "Upbeat reels and promos",
+        "pitch_hz": 184,
+        "recipe": "local-voices/voices/zinnia.json",
+        "sample": "voices/local-zinnia.mp3"
+      },
+      "tarang": {
+        "engine": "kokoro",
+        "role": "Indian English male narrator (English text, Indian timbre)",
+        "gender": "male",
+        "accent": "Indian English / Hindi",
+        "best_for": "Indian English narration",
+        "pitch_hz": 126,
+        "recipe": "local-voices/voices/tarang.json",
+        "sample": "voices/local-tarang.mp3"
+      },
+      "tarang-hi": {
+        "engine": "kokoro",
+        "role": "Hindi / Hinglish male narrator (Hindi G2P, write Hindi in Devanagari)",
+        "gender": "male",
+        "accent": "Indian English / Hindi",
+        "best_for": "Hindi and Hinglish lines",
+        "pitch_hz": 123,
+        "recipe": "local-voices/voices/tarang-hi.json",
+        "sample": "voices/local-tarang-hi.mp3"
+      },
+      "saanjh": {
+        "engine": "kokoro",
+        "role": "Indian English / Hinglish female (bright, friendly)",
+        "gender": "female",
+        "accent": "Indian English / Hindi",
+        "best_for": "Indian English and Hinglish reels",
+        "pitch_hz": 198,
+        "recipe": "local-voices/voices/saanjh.json",
+        "sample": "voices/local-saanjh.mp3"
+      }
     }
   }
 }

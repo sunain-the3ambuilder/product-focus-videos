@@ -1,0 +1,12 @@
+{
+  "name": "porter",
+  "role": "Natural, conversational male (American)",
+  "lang_code": "a",
+  "speed": 1.0,
+  "mix": {
+    "am_adam": 0.45,
+    "am_fenrir": 0.35,
+    "am_liam": 0.2
+  },
+  "pitch_hz": 129
+}

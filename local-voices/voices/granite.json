@@ -1,0 +1,12 @@
+{
+  "name": "granite",
+  "role": "Deep, firm male hook voice (American)",
+  "lang_code": "a",
+  "speed": 1.0,
+  "mix": {
+    "am_onyx": 0.35,
+    "am_michael": 0.4,
+    "am_fenrir": 0.25
+  },
+  "pitch_hz": 110
+}

@@ -44,7 +44,11 @@
 3. **The founder picks.** Record the voice_id, model and settings (pitch, speed) in the brain. Never pick silently, and never reuse another product's character voice.
 4. **One take per line.** Re-take only for a pronunciation error.
 
-Free option: Kokoro (local). A blend of two voices sounds less robotic (e.g. 55% `af_kore` + 45% `af_aoede` for a warm narrator).
+Free option: the pack's **local voices**: twelve original Kokoro-82M blends that run on the user's computer, with no account and no credits, and are fine for commercial use (Apache 2.0). They are listed in `voices.json` under `local`, with a role, pitch and sample for each (`voices/all-local-voices.mp3` plays them all). Pick by role: `granite` deep hook, `harbor` warm narrator, `flint` punchy hook, `sprint` young and energetic, `porter` conversational, `sable` smooth and calm, `marigold` bright female, `juniper` mature female, `zinnia` energetic female, `tarang` Indian English narrator, `tarang-hi` Hindi and Hinglish, `saanjh` Indian English female.
+
+- **Make a line:** `python local-voices/say.py "<line>" <voice> <out.mp3>` from the repo checkout (`--list` shows them; `--speed 0.9` slows one down).
+- **If `local-voices/` isn't on the computer** (the installer copies only the skills), ask before downloading, then fetch only that folder: `git clone --depth 1 --filter=blob:none --sparse https://github.com/sunainuxdesigner-web/product-focus-videos ~/product-focus-voices && git -C ~/product-focus-voices sparse-checkout set local-voices voices`. Setup (a Python 3.10–3.12 venv, about 1 GB, plus a 330 MB model on first use) is in `local-voices/README.md`; state the size and ask first.
+- A new voice is a new recipe in `local-voices/voices/`: a weighted mix of Kokoro voicepacks, a speed and a language.
 
 ### A roster of switchable voices
 

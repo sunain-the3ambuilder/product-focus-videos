@@ -34,7 +34,7 @@ Every skill in the pack follows this file when a request doesn't fit the normal 
 
 | Situation | What to do |
 |---|---|
-| **No ElevenLabs key or connector** | Offer, in order: a free local voice (Kokoro), the founder's own recorded voice, or text and music only. Don't stall |
+| **No ElevenLabs key or connector** | Offer, in order: a free local voice from the pack (`granite`, `harbor`, `marigold`… see `SOUND.md`), the founder's own recorded voice, or text and music only. Don't stall |
 | **Credits running out** | Estimate the cost before generating. If the job won't fit, say what's left and the cost to finish, and offer a shorter script or the free voice. Never retry a paid generation just to retry; re-take only the line that failed |
 | **ElevenLabs free plan** | It's non-commercial. Tell the founder to upgrade before a reel runs as an ad or paid post |
 | **A language other than English** | Ask for the language of the voice and of the captions (they can differ, for example Hindi voice with English captions). Use a voice that speaks it natively, transcribe with that language set, and have the founder check one line before the full render |

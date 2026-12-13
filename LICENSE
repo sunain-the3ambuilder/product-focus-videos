@@ -26,4 +26,10 @@ EXCLUSIONS (not covered by the MIT License above)
 
 1. The author's likeness. The author's face, cartoon avatar and likeness are not licensed for reuse. This covers every image, pose, talking strip, mouth and look in media/intro-reel/avatar/ and media/avatar-guide/, and the videos and GIFs that show the avatar. They are included only so you can see how the method works. All rights are reserved: do not copy, edit, retrain on, animate, or publish them, and do not use the avatar or the author's likeness in your own videos or present it as yours. Make your own avatar from your own photo, with the prompts in AVATAR-AND-LIP-SYNC.md.
 
-2. Voice audio. The voice samples in voices/, the narrations and the voice tracks of the videos were generated with ElevenLabs (https://elevenlabs.io) and follow ElevenLabs' terms. Make your own lines with your own account.
+2. Voice audio. The ElevenLabs voice samples in voices/ (every file except local-*.mp3 and all-local-voices.mp3), the narrations and the voice tracks of the videos were generated with ElevenLabs (https://elevenlabs.io) and follow ElevenLabs' terms. Make your own lines with your own account.
+
+---
+
+LOCAL VOICES (Apache License 2.0, not MIT)
+
+The local-voices/ folder and the samples voices/local-*.mp3 and voices/all-local-voices.mp3 are licensed under the Apache License, Version 2.0. See local-voices/LICENSE and local-voices/NOTICE. They are built on Kokoro-82M by hexgrad (Apache 2.0).

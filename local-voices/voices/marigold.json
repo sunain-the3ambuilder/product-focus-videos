@@ -1,0 +1,12 @@
+{
+  "name": "marigold",
+  "role": "Bright, warm female (American)",
+  "lang_code": "a",
+  "speed": 1.03,
+  "mix": {
+    "af_heart": 0.5,
+    "af_bella": 0.3,
+    "af_aoede": 0.2
+  },
+  "pitch_hz": 193
+}

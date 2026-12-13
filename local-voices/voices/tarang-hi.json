@@ -1,0 +1,11 @@
+{
+  "name": "tarang-hi",
+  "role": "Hindi / Hinglish male narrator (Hindi G2P, write Hindi in Devanagari)",
+  "lang_code": "h",
+  "speed": 0.95,
+  "mix": {
+    "hm_omega": 0.6,
+    "hm_psi": 0.4
+  },
+  "pitch_hz": 123
+}

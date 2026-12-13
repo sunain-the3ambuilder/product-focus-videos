@@ -1,0 +1,13 @@
+{
+  "name": "flint",
+  "role": "Punchy male hook voice (American)",
+  "lang_code": "a",
+  "speed": 1.08,
+  "mix": {
+    "am_fenrir": 0.5,
+    "am_puck": 0.3,
+    "am_michael": 0.15,
+    "am_onyx": 0.05
+  },
+  "pitch_hz": 123
+}

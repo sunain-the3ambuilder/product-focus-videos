@@ -80,6 +80,17 @@ for f in "$T"/*.sh install.sh tests/run.sh; do check "bash syntax: $(basename "$
 if command -v node >/dev/null; then for f in "$T"/*.js "$T"/*.mjs; do check "node syntax: $(basename "$f")" "node --check '$f'"; done; fi
 check "voices.json is valid JSON" "python3 -c 'import json;json.load(open(\"$T/../voices.json\"))'"
 rm -rf "$T/__pycache__"
+for f in local-voices/*.py; do check "python compiles: local-voices/$(basename "$f")" "python3 -m py_compile '$f'"; done
+rm -rf local-voices/__pycache__
+check "every local voice recipe is valid and has a sample" "python3 -c '
+import json,glob,os
+for f in glob.glob(\"local-voices/voices/*.json\"):
+    r=json.load(open(f)); assert r[\"mix\"] and r[\"lang_code\"] and r[\"speed\"], f
+    assert os.path.exists(\"voices/local-\"+r[\"name\"]+\".mp3\"), r[\"name\"]
+'"
+check "voices.json lists exactly the local voices" "[ \"\$(python3 -c 'import json;print(\" \".join(sorted(json.load(open(\"$T/../voices.json\"))[\"local\"][\"voices\"])))')\" = \"\$(ls local-voices/voices | sed 's/.json\$//' | sort | tr '\n' ' ' | sed 's/ \$//')\" ]"
+check "say.py --list works without the model" "python3 local-voices/say.py --list | grep -q granite"
+check "local-voices keeps its Apache licence and Kokoro notice" "grep -q 'Apache License' local-voices/LICENSE && grep -q 'Kokoro-82M' local-voices/NOTICE && grep -q 'Apache' LICENSE"
 
 echo "3. Installer"
 TMP="$(mktemp -d)"

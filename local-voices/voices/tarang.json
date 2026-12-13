@@ -1,0 +1,11 @@
+{
+  "name": "tarang",
+  "role": "Indian English male narrator (English text, Indian timbre)",
+  "lang_code": "a",
+  "speed": 0.95,
+  "mix": {
+    "hm_omega": 0.6,
+    "hm_psi": 0.4
+  },
+  "pitch_hz": 126
+}

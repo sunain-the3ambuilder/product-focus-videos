@@ -1,0 +1,12 @@
+{
+  "name": "sable",
+  "role": "Smooth, calm male (American)",
+  "lang_code": "a",
+  "speed": 0.95,
+  "pitch_semitones": 1.4,
+  "mix": {
+    "am_eric": 0.8,
+    "am_fenrir": 0.2
+  },
+  "pitch_hz": 163
+}

@@ -13,8 +13,8 @@ Every video is code: an HTML page draws any moment with `window.render(t)`, Play
 | ffmpeg | `ffmpeg -version` (with libx264 and the loudnorm, ebur128 and sidechaincompress filters) |
 | Node + Playwright + Chrome | In the product repo or a `video/` folder: `npm i -D playwright react react-dom qrcode.react` (react and qrcode only for `data-qr`). Chrome is used via `channel: 'chrome'`, or set `CHROME_PATH` |
 | Python 3.10+ venv | `numpy scipy soundfile`. Use `mlx_whisper` (Apple silicon) or `faster-whisper` for transcripts and word timings. Run scripts with `python -I` |
-| Optional | Rhubarb Lip Sync (character mouths), Demucs (voice clean-up), Kokoro ONNX (free narrator) |
-| TTS | ElevenLabs (connector `creative_*` tools; **costs credits**) or Kokoro (free, local) |
+| Optional | Rhubarb Lip Sync (character mouths), Demucs (voice clean-up), Kokoro-82M for the pack's free local voices (`local-voices/`) |
+| TTS | ElevenLabs (connector `creative_*` tools; **costs credits**) or the pack's local voices (Kokoro-82M; free, local, see `SOUND.md`) |
 
 **Every install is a download:** ask the founder first, and state the package, its source and its size.
 

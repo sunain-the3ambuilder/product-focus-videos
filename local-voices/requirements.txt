@@ -1,0 +1,10 @@
+# Tested set. Python 3.10-3.12.
+# These pins also work on Intel Macs, where PyTorch stops at 2.2.2; newer transformers (5.x)
+# needs PyTorch >= 2.6 and newer numpy (2.x) breaks PyTorch 2.2.2, so both are held back.
+# On Apple Silicon, Linux or Windows you can drop the pins and install the latest kokoro.
+kokoro==0.9.4
+misaki==0.9.4
+soundfile==0.14.0
+torch==2.2.2
+transformers==4.47.1
+numpy==1.26.4

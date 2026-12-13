@@ -520,7 +520,7 @@ Read first: `references/shared/RULES.md`, `PIPELINE.md`, `SOUND.md`, `SKILL-MAP.
 
 - **Never say "pitch", "pitch deck" or "pre-seed pitch".** No demo, sample or illustration wording.
 - **Every chapter opens with a spoken question** ("So how big is this?").
-- **A warm, human narrator** for the connecting lines (ask the founder which voice; a good free option is a Kokoro blend, 55% `af_kore` + 45% `af_aoede`); the founders' own voices for their parts.
+- **A warm, human narrator** for the connecting lines (ask the founder which voice; a good free option is the local voice `harbor` or `juniper`); the founders' own voices for their parts.
 - **Real human photos only;** no avatars or initials.
 - **No traction, customers or revenue the brain can't source.**
 - **Attention:** a new visual every 2–3 s. `distractatron.py X.mp4 5`; explain any longer stretch.
@@ -1583,7 +1583,7 @@ Every skill in the pack follows this file when a request doesn't fit the normal 
 
 | Situation | What to do |
 |---|---|
-| **No ElevenLabs key or connector** | Offer, in order: a free local voice (Kokoro), the founder's own recorded voice, or text and music only. Don't stall |
+| **No ElevenLabs key or connector** | Offer, in order: a free local voice from the pack (`granite`, `harbor`, `marigold`… see `SOUND.md`), the founder's own recorded voice, or text and music only. Don't stall |
 | **Credits running out** | Estimate the cost before generating. If the job won't fit, say what's left and the cost to finish, and offer a shorter script or the free voice. Never retry a paid generation just to retry; re-take only the line that failed |
 | **ElevenLabs free plan** | It's non-commercial. Tell the founder to upgrade before a reel runs as an ad or paid post |
 | **A language other than English** | Ask for the language of the voice and of the captions (they can differ, for example Hindi voice with English captions). Use a voice that speaks it natively, transcribe with that language set, and have the founder check one line before the full render |
@@ -1728,8 +1728,8 @@ Every video is code: an HTML page draws any moment with `window.render(t)`, Play
 | ffmpeg | `ffmpeg -version` (with libx264 and the loudnorm, ebur128 and sidechaincompress filters) |
 | Node + Playwright + Chrome | In the product repo or a `video/` folder: `npm i -D playwright react react-dom qrcode.react` (react and qrcode only for `data-qr`). Chrome is used via `channel: 'chrome'`, or set `CHROME_PATH` |
 | Python 3.10+ venv | `numpy scipy soundfile`. Use `mlx_whisper` (Apple silicon) or `faster-whisper` for transcripts and word timings. Run scripts with `python -I` |
-| Optional | Rhubarb Lip Sync (character mouths), Demucs (voice clean-up), Kokoro ONNX (free narrator) |
-| TTS | ElevenLabs (connector `creative_*` tools; **costs credits**) or Kokoro (free, local) |
+| Optional | Rhubarb Lip Sync (character mouths), Demucs (voice clean-up), Kokoro-82M for the pack's free local voices (`local-voices/`) |
+| TTS | ElevenLabs (connector `creative_*` tools; **costs credits**) or the pack's local voices (Kokoro-82M; free, local, see `SOUND.md`) |
 
 **Every install is a download:** ask the founder first, and state the package, its source and its size.
 
@@ -2261,7 +2261,11 @@ Native iOS/Swift skills, product-code skills, `awwwards-*` (web references only;
 3. **The founder picks.** Record the voice_id, model and settings (pitch, speed) in the brain. Never pick silently, and never reuse another product's character voice.
 4. **One take per line.** Re-take only for a pronunciation error.
 
-Free option: Kokoro (local). A blend of two voices sounds less robotic (e.g. 55% `af_kore` + 45% `af_aoede` for a warm narrator).
+Free option: the pack's **local voices**: twelve original Kokoro-82M blends that run on the user's computer, with no account and no credits, and are fine for commercial use (Apache 2.0). They are listed in `voices.json` under `local`, with a role, pitch and sample for each (`voices/all-local-voices.mp3` plays them all). Pick by role: `granite` deep hook, `harbor` warm narrator, `flint` punchy hook, `sprint` young and energetic, `porter` conversational, `sable` smooth and calm, `marigold` bright female, `juniper` mature female, `zinnia` energetic female, `tarang` Indian English narrator, `tarang-hi` Hindi and Hinglish, `saanjh` Indian English female.
+
+- **Make a line:** `python local-voices/say.py "<line>" <voice> <out.mp3>` from the repo checkout (`--list` shows them; `--speed 0.9` slows one down).
+- **If `local-voices/` isn't on the computer** (the installer copies only the skills), ask before downloading, then fetch only that folder: `git clone --depth 1 --filter=blob:none --sparse https://github.com/sunainuxdesigner-web/product-focus-videos ~/product-focus-voices && git -C ~/product-focus-voices sparse-checkout set local-voices voices`. Setup (a Python 3.10–3.12 venv, about 1 GB, plus a 330 MB model on first use) is in `local-voices/README.md`; state the size and ask first.
+- A new voice is a new recipe in `local-voices/voices/`: a weighted mix of Kokoro voicepacks, a speed and a language.
 
 ### A roster of switchable voices
 
@@ -2405,7 +2409,7 @@ Claude generates every voice line itself, using the first of these that's availa
 
 1. **A voice connector** in the tool (for example ElevenLabs).
 2. **An API key** in the environment (`ELEVENLABS_API_KEY`, `OPENAI_API_KEY`).
-3. **A local free voice** (Kokoro).
+3. **A local free voice:** the pack's local voices (`granite`, `harbor`, `marigold`, `tarang` and eight more; see `voices.json` → `local`), made with `local-voices/say.py`.
 
 **The voice comes from:**
 

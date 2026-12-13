@@ -1,0 +1,12 @@
+{
+  "name": "zinnia",
+  "role": "Energetic female (American)",
+  "lang_code": "a",
+  "speed": 1.12,
+  "mix": {
+    "af_bella": 0.45,
+    "af_nova": 0.35,
+    "af_heart": 0.2
+  },
+  "pitch_hz": 184
+}

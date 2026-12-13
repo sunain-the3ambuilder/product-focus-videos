@@ -566,7 +566,7 @@ Make a UGC-style video for [product] for [audience]. Ask me your questions first
 
 ## 12 · Voices (listen here)
 
-Claude can generate every voice line itself. There are 17 starter voices. Click to listen:
+Claude can generate every voice line itself. There are 17 starter ElevenLabs voices, and [12 free local voices](#free-local-voices-no-account-no-credits) that run on your own computer. Click to listen:
 
 | Voice | Listen | Sounds like | Good for |
 |---|---|---|---|
@@ -595,12 +595,38 @@ Claude can generate every voice line itself. There are 17 starter voices. Click 
 
 🎧 **[The first six, one after another](voices/all-six.mp3)** · 🎧 **[The eleven hook voices, one after another](voices/all-hook-voices.mp3)** · voice IDs and setup: [voices/README.md](voices/README.md)
 
-**To switch voices,** just say so: "Use mayur for this one." Claude regenerates the lines and re-mixes.
+### Free local voices (no account, no credits)
+
+Twelve original voices built on [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M). They run on your own computer, cost nothing, and you can use them in commercial videos (Apache 2.0). Each one is a blend of Kokoro's own voicepacks, tuned for one job. All twelve read the same reel hook:
+
+| Voice | Listen | Sounds like | Good for | Pitch |
+|---|---|---|---|---|
+| **granite** | [▶︎ local-granite.mp3](voices/local-granite.mp3) | Deep, firm male hook voice (American) | Bold reel hooks (deepest) | 110 Hz |
+| **harbor** | [▶︎ local-harbor.mp3](voices/local-harbor.mp3) | Deep, warm male narrator (American) | Deep narration, faceless reels, launch videos | 118 Hz |
+| **flint** | [▶︎ local-flint.mp3](voices/local-flint.mp3) | Punchy male hook voice (American) | Fast, punchy reel hooks | 123 Hz |
+| **sprint** | [▶︎ local-sprint.mp3](voices/local-sprint.mp3) | Young, energetic male (American) | Reels and Shorts with energy | 124 Hz |
+| **porter** | [▶︎ local-porter.mp3](voices/local-porter.mp3) | Natural, conversational male (American) | Conversational explainers | 129 Hz |
+| **sable** | [▶︎ local-sable.mp3](voices/local-sable.mp3) | Smooth, calm male (American) | Calm product videos | 163 Hz |
+| **marigold** | [▶︎ local-marigold.mp3](voices/local-marigold.mp3) | Bright, warm female (American) | Friendly product videos | 193 Hz |
+| **juniper** | [▶︎ local-juniper.mp3](voices/local-juniper.mp3) | Mature, reassuring female (American) | Trustworthy product films, investor videos | 172 Hz |
+| **zinnia** | [▶︎ local-zinnia.mp3](voices/local-zinnia.mp3) | Energetic female (American) | Upbeat reels and promos | 184 Hz |
+| **tarang** | [▶︎ local-tarang.mp3](voices/local-tarang.mp3) | Indian English male narrator (English text, Indian timbre) | Indian English narration | 126 Hz |
+| **tarang-hi** | [▶︎ local-tarang-hi.mp3](voices/local-tarang-hi.mp3) | Hindi / Hinglish male narrator (Hindi G2P, write Hindi in Devanagari) | Hindi and Hinglish lines | 123 Hz |
+| **saanjh** | [▶︎ local-saanjh.mp3](voices/local-saanjh.mp3) | Indian English / Hinglish female (bright, friendly) | Indian English and Hinglish reels | 198 Hz |
+
+🎧 **[All twelve, one after another](voices/all-local-voices.mp3)** · setup, recipes and licence: [local-voices/README.md](local-voices/README.md)
+
+```bash
+cd local-voices && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python say.py "I typed one line, and Claude made all of it." granite hook.mp3
+```
+
+**To switch voices,** just say so: "Use mayur for this one" or "use granite". Claude regenerates the lines and re-mixes.
 
 **Where the voice comes from:**
 
 - **ElevenLabs:** through its Claude connector or an `ELEVENLABS_API_KEY`. The free plan gives 10,000 credits a month; about 13 credits make one second of speech, so a 30 s reel costs roughly 400. Claude tells you the cost first and stays inside your budget.
-- **Kokoro:** a free voice that runs on your own computer.
+- **The local voices** above: free, on your own computer, through `local-voices/say.py`.
 - **Your own recording.**
 
 ---
@@ -674,7 +700,7 @@ Claude does all the work with its own tools; there are no extra agents to set up
 | Recording an iPhone app (route A) | A Mac with **Xcode** | `xcrun simctl list devices` |
 | Recording an Android app (route A) | **Android Studio** (emulator and `adb`) | `adb version` |
 | A 3D mascot (only if you have one) | **Blender** | `blender --version` |
-| Voices | ElevenLabs (the free plan works, but it's non-commercial), or Kokoro locally, or your own voice | |
+| Voices | ElevenLabs (the free plan works, but it's non-commercial), or the free local voices (`local-voices/`, Python 3.10–3.12), or your own voice | |
 
 The installer checks all of this and prints the exact install command for anything missing.
 
@@ -691,7 +717,8 @@ product-focus-videos/
 ├── PRODUCT-FOCUS-VIDEOS-ALL-IN-ONE.md everything in one file, for chat-only AIs
 ├── AVATAR-AND-LIP-SYNC.md             the talking-avatar guide: every prompt, every step, fixes
 ├── skills/                            the 13 skills (this is what gets installed)
-├── voices/                            the 17 voice samples + README
+├── voices/                            the 17 ElevenLabs voice samples, the 12 local voice samples, README
+├── local-voices/                      the 12 free local voices: recipes, say.py, setup (Apache 2.0)
 ├── tests/                             run.sh (the tests) and scenarios.tsv (every edge case and where it's handled)
 ├── .github/workflows/tests.yml        runs the tests on every push
 ├── media/
@@ -699,10 +726,10 @@ product-focus-videos/
 │   ├── intro-reel/                    the 47 s avatar reel, its GIF, narration, captions, the poses, the talking mouths and the source
 │   ├── avatar-guide/                  the guide's example images: pose sheet, mouth reference, all 8 talking strips, a mouth check
 │   └── steps/                         still frames used in this README
-└── LICENSE                            MIT
+└── LICENSE                            MIT (local-voices/ is Apache 2.0)
 ```
 
-**The installer copies only `skills/`.** The voices and media stay on GitHub, so the install stays small.
+**The installer copies only `skills/`.** The voices, local voices and media stay on GitHub, so the install stays small. For the free local voices, clone the repo (or ask Claude to fetch just `local-voices/`).
 
 **The tests.** From the repo folder, run:
 
@@ -762,7 +789,7 @@ Claude follows [`EDGE-CASES.md`](skills/product-focus-videos/references/shared/E
 | "ffmpeg not found" / "no loudnorm" | Install ffmpeg (`brew install ffmpeg` on Mac, `sudo apt install ffmpeg` on Linux) |
 | Playwright can't find a browser | `npx playwright install chromium` |
 | A voice isn't in my ElevenLabs account | Add it from the ElevenLabs Voice Library, or say "use the closest voice I have" |
-| I don't want to pay for voices | Say "use a free local voice (Kokoro)" or "no voice, text and music only" |
+| I don't want to pay for voices | Say "use a free local voice" (or name one, like `granite`) or "no voice, text and music only" |
 | I have two products | Make a kit for each (`/product-focus-kit`); each gets its own folder, cast, voices and command |
 | A reel link won't download | Save the reel in Instagram (Share → Download) or screen-record it, and give Claude the file |
 | My account can't use trending songs | Business accounts only get Instagram's royalty-free library. Switch to a Creator account, or use the composed music |

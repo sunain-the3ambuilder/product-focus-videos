@@ -42,7 +42,7 @@ Read first: `references/shared/RULES.md`, `PIPELINE.md`, `SOUND.md`, `SKILL-MAP.
 
 - **Never say "pitch", "pitch deck" or "pre-seed pitch".** No demo, sample or illustration wording.
 - **Every chapter opens with a spoken question** ("So how big is this?").
-- **A warm, human narrator** for the connecting lines (ask the founder which voice; a good free option is a Kokoro blend, 55% `af_kore` + 45% `af_aoede`); the founders' own voices for their parts.
+- **A warm, human narrator** for the connecting lines (ask the founder which voice; a good free option is the local voice `harbor` or `juniper`); the founders' own voices for their parts.
 - **Real human photos only;** no avatars or initials.
 - **No traction, customers or revenue the brain can't source.**
 - **Attention:** a new visual every 2–3 s. `distractatron.py X.mp4 5`; explain any longer stretch.

@@ -1,0 +1,11 @@
+{
+  "name": "saanjh",
+  "role": "Indian English / Hinglish female (bright, friendly)",
+  "lang_code": "h",
+  "speed": 1.0,
+  "mix": {
+    "hf_alpha": 0.6,
+    "hf_beta": 0.4
+  },
+  "pitch_hz": 198
+}

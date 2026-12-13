@@ -1,0 +1,12 @@
+{
+  "name": "harbor",
+  "role": "Deep, warm male narrator (American)",
+  "lang_code": "a",
+  "speed": 0.95,
+  "mix": {
+    "am_michael": 0.6,
+    "am_adam": 0.25,
+    "am_echo": 0.15
+  },
+  "pitch_hz": 118
+}
