@@ -4,6 +4,8 @@ Every video is code: an HTML page draws any moment with `window.render(t)`, Play
 
 **Alternative:** Remotion (React video). Use the installed `remotion-*` skills if the founder asks for Remotion or the product team already uses it. Don't mix both pipelines in one video, and check `remotion-license` before a commercial render.
 
+**Make heavy assets once.** 3D clips, plates, voice takes, avatar talking poses and cut screen recordings live in the product's asset library and are reused by every video (`ASSET-LIBRARY.md`, `tools/asset_lib.py`). Check the library before making anything, and save what you make. A reel built from library clips is assembled by `tools/clip_reel.py` in under a minute.
+
 ## Setup (once per machine or product)
 
 | Need | Install / check |
@@ -32,7 +34,7 @@ Render long videos in 3 parallel parts by passing `[from] [to]`.
 
 ## The voice spine
 
-1. **One TTS take per line.** Save `<id>.mp3` and the word timings (ElevenLabs returns them; otherwise run Whisper with word timestamps).
+1. **One TTS take per line.** First `asset_lib.py get … voice` with the voice, model, settings and exact text; reuse a match. Otherwise generate it, then `put` `<id>.mp3` and the word timings (ElevenLabs returns them; otherwise run Whisper with word timestamps) in the library.
 2. **Build `speech.wav`.** Place lines with natural gaps (0.15–0.35 s), apply per-character pitch and speed when one voice plays two characters (e.g. pitch 0.94 for the elder, 1.035 with 1.09 speed for the younger), and level each line.
 3. **Write `timeline.json`**: duration, and per line the start, end, words with times, and subtitle phrases. Export `<name>-data.js` for the page, and the `.srt`.
 4. **For characters:** run Rhubarb (`-r phonetic` for non-English) per line, and draw the mouth shape over the approved character art at its mouth point every frame. Never redraw the characters.

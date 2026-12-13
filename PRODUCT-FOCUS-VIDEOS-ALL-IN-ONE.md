@@ -927,7 +927,7 @@ The order of what the person makes and what Claude does (the full walk-through f
 6. **Sound:** a ducked 120 bpm bed and one SFX per on-screen event (`SOUND.md`, `MOTION-EFFECTS.md` → "Sound events").
 7. **Stills first:** render 6–12 stills at key moments and look at them before the full render (overlaps, safe zones, faces cut off).
 8. **Render, mix, check:** `render-film.mjs`, `mix.sh` (MUSIC_DB=-20), `check.sh video.mp4 1` (an animated explainer must never sit still for more than 1 s; first 2 s never still).
-9. **Approve and lock:** the approved avatar joins the cast (`CAST.md` entry with art, mouths, voice) and the style goes into `STYLE-LOCK.md`, so every next video keeps it.
+9. **Approve and lock:** save the talking poses in the asset library (`asset_lib.py put … avatar-talk`, `ASSET-LIBRARY.md`) so no later video cuts them again. The approved avatar joins the cast (`CAST.md` entry with art, mouths, voice) and the style goes into `STYLE-LOCK.md`, so every next video keeps it.
 
 ## Swapping the art later
 
@@ -1085,11 +1085,12 @@ Post the breakdown, the beat table, the cast and voices, the real screens you wi
 
 ## 7 · Build
 
-1. **Voice:** generate the lines (ElevenLabs or the brand's voice). Transcribe the result with word timings; captions come from these times.
+0. **Library first:** list the assets the beats need and run `asset_lib.py plan` (`ASSET-LIBRARY.md`). Reuse what's saved; make only what's missing, and save it.
+1. **Voice:** reuse saved takes, or generate the lines (ElevenLabs or the brand's voice). Transcribe the result with word timings; captions come from these times.
 2. **Real screens:** cut the clips you need, crop status bars, check every frame for private details (names, notifications, other people's posts).
 3. **The presenter:**
    - 2D mascot or cartoon avatar: `product-focus-avatar` (lip-sync from the voice).
-   - 3D mascot: the approved model only (`CAST.md`, "3D mascots"); render stills for approval first, then the full render in the background.
+   - 3D mascot: the approved model only (`CAST.md`, "3D mascots"). Use clips from the library and assemble with `tools/clip_reel.py`; render only a missing clip (about 5 min), never the whole reel.
    - Founder on camera: a shot list, then `product-focus-founder-edit`.
 4. **Compose:** captions, app cards, sounds and music in the pipeline (`PIPELINE.md`, `SOUND.md`), or Remotion if the founder uses it.
 5. **Export:** 1080×1920, 30 fps, H.264, AAC, −14 LUFS, true peak −1 dB.
@@ -1207,6 +1208,7 @@ description: Set up a private reel kit for one product, so any new Claude sessio
 │   ├── ASSETS.md                where every heavy file lives on the computer, and what it is
 │   └── small/                   small images worth keeping in the repo (mascot stills, avatar poses), if the founder agrees
 ├── media/                       git-ignored: videos, recordings, voice audio, renders
+│   └── library/                 the asset library: 3D clips, plates, voice takes, avatar poses, cut screens (ASSET-LIBRARY.md)
 └── .gitignore
 ```
 
@@ -1227,6 +1229,7 @@ Templates for every file are in `references/templates/kit/`. Two are renamed so 
 1. **Copy the templates** from `references/templates/kit/` and fill them in from the product repo, its live site or App Store page, the founder's files and earlier notes. Every blank becomes a question, never a guess.
 2. **Inventory the assets.** Find every reel, recording, mascot file, avatar image and voice file the founder pointed to. For each, write one line in `assets/ASSETS.md`: path, what it is, length or size, where it came from. Don't move or delete originals.
    - **Heavy files** (videos, recordings, audio, 3D models): leave them where they are, or copy them into `media/` (git-ignored) if the founder wants one place. The repo only holds the path.
+   - **Asset library:** `asset_lib.py init media/library`, then save what's already made (approved 3D clips and plates, voice takes, avatar talking poses, cut screens) so no reel makes them again (`ASSET-LIBRARY.md`).
    - **Small images:** copy into `assets/small/` only if the founder said yes.
 3. **Log the reels.** Every finished or posted reel gets a row in `reels/REELS-LOG.md`: title, file, length, format, presenter, voice, accounts, link if posted, numbers if known. Planned reels go under "Next".
 4. **Bring in the research.** If there's a reel study, put the playbook in `research/PLAYBOOK.md` and the breakdowns in `research/BREAKDOWNS.md`. Never copy the reference videos.
@@ -1258,6 +1261,92 @@ One kit per product, each in its own folder and repo, each with its own skill (`
 
 
 ---
+
+<!-- file: shared/ASSET-LIBRARY.md -->
+# The asset library: make it once, reuse it in every video
+
+**The rule:** a heavy asset is made once, saved in the product's library, and reused. A new video only makes what the library doesn't have yet. Nothing heavy is ever rendered or generated again because a folder was wiped or a new chat started.
+
+## Why: where a 3D reel's time went
+
+Measured on a real 20.6 s mascot reel and a 36.6 s one, made the old way (every asset made fresh for each reel, in a temporary folder):
+
+| Step | Old way | With the library |
+|---|---|---|
+| 3D character frames (Blender Cycles, CPU, about 13 s a frame) | 157 frames ≈ 35 min (20.6 s reel); 293 frames ≈ 64 min (36.6 s reel). Made again for every reel, and lost when `/tmp` was wiped | **0 frames.** Clips come from the library; a missing clip is 24 frames ≈ 5 min, once |
+| Voice takes | Generated again for each version (time and credits) | Reused when the line, voice and settings match |
+| Screen recordings | Downloaded and cut again for each reel | Cut once into short, colour-fixed clips per screen |
+| Assembly (frames + text + encode) | One process writing a PNG per frame, then encoding: 130 s for 20.6 s | `clip_reel.py`: frames go straight into ffmpeg in parallel: 18 s for the same reel |
+| **Total machine time** | **~40–70 min** | **~1–2 min** (plus the review) |
+
+Talk-bob, push-in zoom and entry pops used to be baked into every 3D frame, which is why every reel needed its own render. Now they're done in 2D at assembly time, on top of a loop that never changes.
+
+## Where the library lives
+
+In the product's kit (`product-focus-kit`), at `media/library/` (git-ignored; on macOS the tool uses APFS clones, so copies cost almost no disk). **Never in `/tmp` or a cloud container's scratch folder:** those are wiped, and the next reel starts from zero.
+
+```
+media/library/
+├── library.json                manifest: every asset, its inputs, size, and the minutes or credits it cost
+├── mascot-clip/<camera>-<clip>__<key>/0000.png …    3D character on transparent background, 12 fps loops
+├── plate/<camera>__<key>/plate.png                  the room without the character, one per camera
+├── voice/<line>__<key>/take.mp3 + words.json        a TTS take and its word timings
+├── avatar-talk/<set>__<key>/<pose>/…                the avatar's talking poses (talk_pose.py output)
+├── capture/<screen>__<key>/clip.mp4                 a real screen, cut, cropped, bt709, 1080 wide
+└── sfx/, music/, still/
+```
+
+## The tool: `tools/asset_lib.py`
+
+Every asset is saved under a **key made from its inputs**: for a voice, the voice, model, settings and exact text; for a 3D clip, the `.blend` file's content, the camera, the clip and the size. Change any input and the key changes, so a stale asset is never reused by mistake.
+
+```bash
+L=<kit>/media/library
+python tools/asset_lib.py init $L
+# before making anything: is it already there? (exit 0 + path, or exit 3 + key)
+python tools/asset_lib.py get $L voice voice=<id> model=<model> stability=50 similarity=75 text="One more reel."
+# after making it: save it, with what it cost
+python tools/asset_lib.py put $L voice line-03 take.mp3 words.json -- voice=<id> model=<model> stability=50 similarity=75 text="One more reel." --credits 20
+python tools/asset_lib.py put $L mascot-clip wide-phone frames/ -- model=C1 camera=wide clip=phone size=1080x1920 fps=12 --file mascot.blend --cost 312
+python tools/asset_lib.py list $L
+python tools/asset_lib.py plan $L needs.json     # before a video: what's reused, what's missing, minutes and credits
+python tools/asset_lib.py stats $L               # minutes and credits saved so far
+```
+
+## The fast assembler: `tools/clip_reel.py`
+
+One JSON file describes the video: shots (a library clip over a plate, with zoom, talk-bob from the voice, and a pop), text and captions, the audio. It loads and scales each clip once, renders in parallel parts straight into ffmpeg, joins them and muxes the audio. The full spec is at the top of the file.
+
+```bash
+python tools/clip_reel.py work/reel.json     # 20.6 s reel: 18 s on a 4-core laptop
+```
+
+Then mix and check as usual (`mix.sh`, `check.sh`). For HTML pages (`render-film.mjs`) the same rule holds: avatar poses, captures and voices come from the library; only the page is drawn.
+
+## Building the library (once per product)
+
+Do this when the cast is approved, before the first series, and add to it as reels need new things:
+
+1. **3D character:** for each camera you use (wide, medium, close), render the room once as a plate, then the character alone on a transparent background: a 2 s loop (24 frames at 12 fps) per expression, and each action (wave, phone, reading) at its own length. Render the clips the next reels need first; the rest can run overnight. Resume skips finished frames.
+2. **Voices:** save every approved take with its word timings. Two versions of a reel with the same line share one take.
+3. **Avatar:** save the `talk_pose.py` output for each pose once the strips are approved.
+4. **Screens:** cut each usable screen (S1, S2…) once from the recordings: crop the status bar, fix iPhone HDR, scale to 1080 wide. Keep a list of which recording and time each came from.
+5. **Sound:** keep the SFX and music beds the series uses.
+
+## How a new video uses it
+
+1. Write the beat table. For each beat, list the assets it needs (`needs.json`).
+2. `asset_lib.py plan`: everything found is reused. Tell the founder the minutes and credits only for what's missing, and ask before spending credits.
+3. Make only the missing assets, and `put` each one as it's made.
+4. Assemble with `clip_reel.py` (or the HTML page), mix, check.
+
+**Target:** a reel whose assets are all in the library takes about 5 minutes from approved script to checked file.
+
+## Rules
+
+- Library assets follow every other rule: approved character art only, real product screens only, the founder's avatar and voice stay in the private kit, never in a public repo.
+- Never put another creator's footage, audio or art in the library.
+- When an approved asset changes (a new outfit, a new `.blend`), its key changes. Make the new one; keep the old one until no live series needs it.
 
 <!-- file: shared/BRAND-BRAIN-TEMPLATE.md -->
 # Brand brain: fill this in once per product (the video skills read it before every video)
@@ -1443,7 +1532,8 @@ When the founder says "add a character", ask these together, in one message, wit
 - **Light the mascot on its own.** Keep the mascot's studio lights linked to the mascot only (light linking), dimmed for night scenes, and light the room separately, so the mascot always looks the way the brand approved.
 - **Animate the character "on twos"** (12 poses a second) and move the camera at 30 fps. It reads as hand-made and renders faster.
 - **Real product inside the scene:** show real screen recordings as phone-screen shots or cut to them full-screen. Never model a fake app screen on the phone.
-- **Stills first.** Render 4–6 stills (hook, phone moment, payoff, end) for approval before the full animation. Full renders in Blender Cycles can take an hour or more; run them in the background and keep the frames, so a failed render resumes from the last frame.
+- **Stills first.** Render 4–6 stills (hook, phone moment, payoff, end) for approval before building the clip library.
+- **Render a clip library once, never a whole reel.** Rendering every frame of every reel in Blender Cycles took 35–64 minutes a reel. Instead, render a plate per camera and the character alone on a transparent background (a 2 s loop per expression, each action once), save them with `tools/asset_lib.py`, and assemble each reel from them with `tools/clip_reel.py` in under a minute. Talk-bob, zoom and pops are added there, not rendered. See `ASSET-LIBRARY.md`. Keep the library in the kit's `media/library/`, never in `/tmp`.
 - **Lip-sync:** a 3D mascot with a mouth rig gets the same mouth track as a 2D avatar (`mouth_track.py`), mapped to its mouth shapes. A mascot with no mouth talks through bounces, blinks and captions.
 
 ## How each format uses the cast
@@ -1498,7 +1588,8 @@ Every skill in the pack follows this file when a request doesn't fit the normal 
 | **ElevenLabs free plan** | It's non-commercial. Tell the founder to upgrade before a reel runs as an ad or paid post |
 | **A language other than English** | Ask for the language of the voice and of the captions (they can differ, for example Hindi voice with English captions). Use a voice that speaks it natively, transcribe with that language set, and have the founder check one line before the full render |
 | **No avatar or mascot yet** | Offer: no presenter (product and text), the founder's cartoon avatar from one photo (`product-focus-avatar`), an original mascot (`product-focus-cast`), or the founder on camera. Never borrow a famous or another brand's character |
-| **A 3D mascot** | Use only the approved model; never redraw or recolour it. Render stills for approval first; full renders can take an hour, so run them in the background |
+| **A 3D mascot** | Use only the approved model; never redraw or recolour it. Render stills for approval first, then a clip library once (`ASSET-LIBRARY.md`); reels are assembled from it, never rendered whole |
+| **A video would render or generate something again** (3D frames, a voice line, avatar poses, a screen cut) | Check the asset library first (`asset_lib.py get` or `plan`) and reuse a match. Make only what's missing, save it there, and never keep heavy assets in `/tmp` |
 | **Avatar of someone else** | Only with that person's clear consent |
 
 ## Output
@@ -1628,6 +1719,8 @@ Every video is code: an HTML page draws any moment with `window.render(t)`, Play
 
 **Alternative:** Remotion (React video). Use the installed `remotion-*` skills if the founder asks for Remotion or the product team already uses it. Don't mix both pipelines in one video, and check `remotion-license` before a commercial render.
 
+**Make heavy assets once.** 3D clips, plates, voice takes, avatar talking poses and cut screen recordings live in the product's asset library and are reused by every video (`ASSET-LIBRARY.md`, `tools/asset_lib.py`). Check the library before making anything, and save what you make. A reel built from library clips is assembled by `tools/clip_reel.py` in under a minute.
+
 ## Setup (once per machine or product)
 
 | Need | Install / check |
@@ -1656,7 +1749,7 @@ Render long videos in 3 parallel parts by passing `[from] [to]`.
 
 ## The voice spine
 
-1. **One TTS take per line.** Save `<id>.mp3` and the word timings (ElevenLabs returns them; otherwise run Whisper with word timestamps).
+1. **One TTS take per line.** First `asset_lib.py get … voice` with the voice, model, settings and exact text; reuse a match. Otherwise generate it, then `put` `<id>.mp3` and the word timings (ElevenLabs returns them; otherwise run Whisper with word timestamps) in the library.
 2. **Build `speech.wav`.** Place lines with natural gaps (0.15–0.35 s), apply per-character pitch and speed when one voice plays two characters (e.g. pitch 0.94 for the elder, 1.035 with 1.09 speed for the younger), and level each line.
 3. **Write `timeline.json`**: duration, and per line the start, end, words with times, and subtitle phrases. Export `<name>-data.js` for the page, and the `.srt`.
 4. **For characters:** run Rhubarb (`-r phonetic` for non-English) per line, and draw the mouth shape over the approved character art at its mouth point every frame. Never redraw the characters.
@@ -2246,11 +2339,12 @@ Every format skill follows these four stages. The founder answers questions once
 
 1. **Plan.** Use `product-focus-strategy` to write hooks, the script sheet, the claims list and the techniques chosen (one or two).
 2. **Gate (if the founder chose script gate or every step).** Show the script sheet, the hook options and the voice plan, then wait.
-3. **Capture** the real product (`PIPELINE.md`) and look at every capture.
-4. **Voice.** Generate it yourself (see "Voices without the founder" below). Check the pronunciation of the product and character names with a transcript.
-5. **Sound.** Compose music and SFX in code (`tools/synth_kit.py`, `tools/sfx_kit.py`).
-6. **Render and mix** with `tools/render-film.mjs` and `tools/mix.sh`.
-7. **Version.** Name the file `v1`.
+3. **Check the asset library** (`ASSET-LIBRARY.md`): list what the video needs and run `asset_lib.py plan`. Reuse everything found; make only what's missing, and save each new asset as it's made.
+4. **Capture** the real product (`PIPELINE.md`) and look at every capture.
+5. **Voice.** Reuse a saved take or generate it yourself (see "Voices without the founder" below). Check the pronunciation of the product and character names with a transcript.
+6. **Sound.** Compose music and SFX in code (`tools/synth_kit.py`, `tools/sfx_kit.py`).
+7. **Render and mix** with `tools/render-film.mjs` (or `tools/clip_reel.py` for library clips) and `tools/mix.sh`.
+8. **Version.** Name the file `v1`.
 
 ## 3 · Improve: the loop
 
@@ -2445,6 +2539,7 @@ Details: `brain/CAST.md`.
 | Mascot files | [path] |
 | Avatar art | [path] |
 | Voice files | [path] |
+| Asset library (3D clips, plates, voice takes, avatar poses, cut screens) | `media/library/` (`asset_lib.py list media/library`) |
 | Reference-reel study | `research/` (text only; videos stay local or are deleted) |
 
 ## 5 · What's done and what's next
@@ -2454,7 +2549,7 @@ See `reels/REELS-LOG.md`. In short: [N] reels done, [N] posted. Next: [the next 
 ## 6 · How to make the next reel
 
 1. Paste a reel link and say "replicate this for PRODUCT" (`product-focus-replicate`), or say "make the next reel in the playbook".
-2. Claude asks a few questions, shows the beat table, and builds after your yes.
+2. Claude asks a few questions, shows the beat table, and builds after your yes. It reuses everything in `media/library/` and makes only what's missing (`ASSET-LIBRARY.md`), so a reel takes minutes, not an hour.
 3. Tools on this computer: [ffmpeg, Python venv path, Node and Playwright, Blender, Rhubarb, voice account].
 4. Output: 1080×1920, 30 fps, −14 LUFS, plus `POST.md`.
 

@@ -112,7 +112,8 @@ When the founder says "add a character", ask these together, in one message, wit
 - **Light the mascot on its own.** Keep the mascot's studio lights linked to the mascot only (light linking), dimmed for night scenes, and light the room separately, so the mascot always looks the way the brand approved.
 - **Animate the character "on twos"** (12 poses a second) and move the camera at 30 fps. It reads as hand-made and renders faster.
 - **Real product inside the scene:** show real screen recordings as phone-screen shots or cut to them full-screen. Never model a fake app screen on the phone.
-- **Stills first.** Render 4–6 stills (hook, phone moment, payoff, end) for approval before the full animation. Full renders in Blender Cycles can take an hour or more; run them in the background and keep the frames, so a failed render resumes from the last frame.
+- **Stills first.** Render 4–6 stills (hook, phone moment, payoff, end) for approval before building the clip library.
+- **Render a clip library once, never a whole reel.** Rendering every frame of every reel in Blender Cycles took 35–64 minutes a reel. Instead, render a plate per camera and the character alone on a transparent background (a 2 s loop per expression, each action once), save them with `tools/asset_lib.py`, and assemble each reel from them with `tools/clip_reel.py` in under a minute. Talk-bob, zoom and pops are added there, not rendered. See `ASSET-LIBRARY.md`. Keep the library in the kit's `media/library/`, never in `/tmp`.
 - **Lip-sync:** a 3D mascot with a mouth rig gets the same mouth track as a 2D avatar (`mouth_track.py`), mapped to its mouth shapes. A mascot with no mouth talks through bounces, blinks and captions.
 
 ## How each format uses the cast

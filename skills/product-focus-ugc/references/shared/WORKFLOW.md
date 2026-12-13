@@ -57,11 +57,12 @@ Every format skill follows these four stages. The founder answers questions once
 
 1. **Plan.** Use `product-focus-strategy` to write hooks, the script sheet, the claims list and the techniques chosen (one or two).
 2. **Gate (if the founder chose script gate or every step).** Show the script sheet, the hook options and the voice plan, then wait.
-3. **Capture** the real product (`PIPELINE.md`) and look at every capture.
-4. **Voice.** Generate it yourself (see "Voices without the founder" below). Check the pronunciation of the product and character names with a transcript.
-5. **Sound.** Compose music and SFX in code (`tools/synth_kit.py`, `tools/sfx_kit.py`).
-6. **Render and mix** with `tools/render-film.mjs` and `tools/mix.sh`.
-7. **Version.** Name the file `v1`.
+3. **Check the asset library** (`ASSET-LIBRARY.md`): list what the video needs and run `asset_lib.py plan`. Reuse everything found; make only what's missing, and save each new asset as it's made.
+4. **Capture** the real product (`PIPELINE.md`) and look at every capture.
+5. **Voice.** Reuse a saved take or generate it yourself (see "Voices without the founder" below). Check the pronunciation of the product and character names with a transcript.
+6. **Sound.** Compose music and SFX in code (`tools/synth_kit.py`, `tools/sfx_kit.py`).
+7. **Render and mix** with `tools/render-film.mjs` (or `tools/clip_reel.py` for library clips) and `tools/mix.sh`.
+8. **Version.** Name the file `v1`.
 
 ## 3 · Improve: the loop
 

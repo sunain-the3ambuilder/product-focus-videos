@@ -75,11 +75,12 @@ Post the breakdown, the beat table, the cast and voices, the real screens you wi
 
 ## 7 · Build
 
-1. **Voice:** generate the lines (ElevenLabs or the brand's voice). Transcribe the result with word timings; captions come from these times.
+0. **Library first:** list the assets the beats need and run `asset_lib.py plan` (`ASSET-LIBRARY.md`). Reuse what's saved; make only what's missing, and save it.
+1. **Voice:** reuse saved takes, or generate the lines (ElevenLabs or the brand's voice). Transcribe the result with word timings; captions come from these times.
 2. **Real screens:** cut the clips you need, crop status bars, check every frame for private details (names, notifications, other people's posts).
 3. **The presenter:**
    - 2D mascot or cartoon avatar: `product-focus-avatar` (lip-sync from the voice).
-   - 3D mascot: the approved model only (`CAST.md`, "3D mascots"); render stills for approval first, then the full render in the background.
+   - 3D mascot: the approved model only (`CAST.md`, "3D mascots"). Use clips from the library and assemble with `tools/clip_reel.py`; render only a missing clip (about 5 min), never the whole reel.
    - Founder on camera: a shot list, then `product-focus-founder-edit`.
 4. **Compose:** captions, app cards, sounds and music in the pipeline (`PIPELINE.md`, `SOUND.md`), or Remotion if the founder uses it.
 5. **Export:** 1080×1920, 30 fps, H.264, AAC, −14 LUFS, true peak −1 dB.

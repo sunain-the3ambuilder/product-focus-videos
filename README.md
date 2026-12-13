@@ -194,6 +194,7 @@ Thirteen folders, one per skill. Each has a `SKILL.md` (the instructions) and a 
 | `shared/INSTAGRAM-POSTING.md` | What goes in `POST.md`, Creator vs Business accounts, songs, and reading your numbers |
 | `shared/WORKFLOW.md` | How every video is made: ask → build → self-review → your notes → lock |
 | `shared/CAST.md` | How characters and mascots work, with every edge case |
+| `shared/ASSET-LIBRARY.md` | Make heavy assets once (3D clips, voices, avatar poses, screen cuts) and reuse them, so a reel takes minutes, not an hour |
 | `shared/MOTION-EFFECTS.md` | 18 motion effects, the sound for each event, the 1-second pace check and a one-prompt reel template |
 | `shared/SHORT-FORM-CRAFT.md` | The craft of short videos: hooks, structure, retention, editing, sound, series, a 10-point quality gate |
 | `shared/PIPELINE.md` | The video pipeline, step by step |
@@ -201,7 +202,7 @@ Thirteen folders, one per skill. Each has a `SKILL.md` (the instructions) and a 
 | `shared/voices.json` | The starter voices (section 12) |
 | `shared/SKILL-MAP.md` | Other skills that can help, if you have them installed |
 | `shared/BRAND-BRAIN-TEMPLATE.md` | The form Claude fills in about your product |
-| `shared/tools/` | `render-film.mjs` (draws frames), `mix.sh` (mixes and encodes), `check.sh` (checks the video), `synth_kit.py` (music), `sfx_kit.py` (sound effects), `distractatron.py` (finds boring still moments), `avatar_cut.py` (pose sheet or strip → transparent poses), `pose_canvas.py` (a pose on magenta, to upload), `talk_pose.py` (a talking strip → base pose, mouth patches, eyes, check image), `talk_strip.py` (the patch maker), `mouth_track.py` (Rhubarb + loudness → 30 fps mouth track), `avatar_data.py` (poses + track → `data.js`), `talking-avatar.js` (drop-in talking avatar for a page), `mouth_fit.py` (older fallback) |
+| `shared/tools/` | `render-film.mjs` (draws frames), `mix.sh` (mixes and encodes), `check.sh` (checks the video), `synth_kit.py` (music), `sfx_kit.py` (sound effects), `distractatron.py` (finds boring still moments), `avatar_cut.py` (pose sheet or strip → transparent poses), `pose_canvas.py` (a pose on magenta, to upload), `talk_pose.py` (a talking strip → base pose, mouth patches, eyes, check image), `talk_strip.py` (the patch maker), `mouth_track.py` (Rhubarb + loudness → 30 fps mouth track), `avatar_data.py` (poses + track → `data.js`), `talking-avatar.js` (drop-in talking avatar for a page), `mouth_fit.py` (older fallback), `asset_lib.py` (the asset library: save a 3D clip, voice take, avatar pose or screen cut once, reuse it everywhere), `clip_reel.py` (assembles a reel from library clips in under a minute) |
 | `templates/` | `script-sheet.md`, `series-plan.md`, `episode-brief.md`, `video-brief.md`, `style-lock.md`, `reel-breakdown.md`, and `kit/` (every file of a product kit) |
 
 **What Claude creates in your product's folder** (nothing is created outside it):
@@ -748,6 +749,7 @@ Claude follows [`EDGE-CASES.md`](skills/product-focus-videos/references/shared/E
 | 9:16, 1:1, 4:5, 16:9 or an App Store preview | Renders to the right size and safe zone; App Store previews use Apple's sizes and only footage from the app |
 | Private details in a recording | Crops or cuts them, or asks for a new recording. Never paints over the app |
 | A render fails halfway | Re-renders only the missing frames, then mixes again |
+| A reel would render 3D or make a voice again | Reuses the clip or take from the asset library and makes only what's missing. A 3D reel goes from about an hour to a few minutes |
 | First install, nothing set up | The installer lists what's missing and the command for each; nothing is installed without you |
 
 ---

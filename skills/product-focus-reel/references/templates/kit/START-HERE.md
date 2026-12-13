@@ -33,6 +33,7 @@ Details: `brain/CAST.md`.
 | Mascot files | [path] |
 | Avatar art | [path] |
 | Voice files | [path] |
+| Asset library (3D clips, plates, voice takes, avatar poses, cut screens) | `media/library/` (`asset_lib.py list media/library`) |
 | Reference-reel study | `research/` (text only; videos stay local or are deleted) |
 
 ## 5 · What's done and what's next
@@ -42,7 +43,7 @@ See `reels/REELS-LOG.md`. In short: [N] reels done, [N] posted. Next: [the next 
 ## 6 · How to make the next reel
 
 1. Paste a reel link and say "replicate this for PRODUCT" (`product-focus-replicate`), or say "make the next reel in the playbook".
-2. Claude asks a few questions, shows the beat table, and builds after your yes.
+2. Claude asks a few questions, shows the beat table, and builds after your yes. It reuses everything in `media/library/` and makes only what's missing (`ASSET-LIBRARY.md`), so a reel takes minutes, not an hour.
 3. Tools on this computer: [ffmpeg, Python venv path, Node and Playwright, Blender, Rhubarb, voice account].
 4. Output: 1080×1920, 30 fps, −14 LUFS, plus `POST.md`.
 

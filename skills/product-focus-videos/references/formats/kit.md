@@ -26,6 +26,7 @@
 │   ├── ASSETS.md                where every heavy file lives on the computer, and what it is
 │   └── small/                   small images worth keeping in the repo (mascot stills, avatar poses), if the founder agrees
 ├── media/                       git-ignored: videos, recordings, voice audio, renders
+│   └── library/                 the asset library: 3D clips, plates, voice takes, avatar poses, cut screens (ASSET-LIBRARY.md)
 └── .gitignore
 ```
 
@@ -46,6 +47,7 @@ Templates for every file are in `references/templates/kit/`. Two are renamed so 
 1. **Copy the templates** from `references/templates/kit/` and fill them in from the product repo, its live site or App Store page, the founder's files and earlier notes. Every blank becomes a question, never a guess.
 2. **Inventory the assets.** Find every reel, recording, mascot file, avatar image and voice file the founder pointed to. For each, write one line in `assets/ASSETS.md`: path, what it is, length or size, where it came from. Don't move or delete originals.
    - **Heavy files** (videos, recordings, audio, 3D models): leave them where they are, or copy them into `media/` (git-ignored) if the founder wants one place. The repo only holds the path.
+   - **Asset library:** `asset_lib.py init media/library`, then save what's already made (approved 3D clips and plates, voice takes, avatar talking poses, cut screens) so no reel makes them again (`ASSET-LIBRARY.md`).
    - **Small images:** copy into `assets/small/` only if the founder said yes.
 3. **Log the reels.** Every finished or posted reel gets a row in `reels/REELS-LOG.md`: title, file, length, format, presenter, voice, accounts, link if posted, numbers if known. Planned reels go under "Next".
 4. **Bring in the research.** If there's a reel study, put the playbook in `research/PLAYBOOK.md` and the breakdowns in `research/BREAKDOWNS.md`. Never copy the reference videos.
