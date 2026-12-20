@@ -51,6 +51,7 @@ Every format skill follows these four stages. The founder answers questions once
 | **Founder video (LinkedIn / X)** | Which story or lesson? Raw footage to use (path), or record new takes (I'll write a shot list)? Is it in a series ("Day N of …")? Who posts it, and when? |
 | **Founder edit** | Where is the raw footage? What's the final piece (reel, LinkedIn episode, insert for another video)? Any lines that must stay in or must go? |
 | **Avatar or UGC video** | Whose face (own photo or with consent), where the pose sheet comes from (free image AI, a connected API, or drawn in code), the outfit, the on-screen handle, and for an AI creator the provider and spend limit |
+| **Slideshow or carousel** | The topic and who it's for; TikTok, Instagram or both, and also as a video?; who posts it (founder or product account); which real screens go on the slides; the last slide's one action; a folder to post from your phone, or your Appeeky or Postiz account (`product-focus-slideshow`) |
 | **Character video** | Which characters from the cast? The situation and setting? Is anything new needed (a pose, a voice line, a prop)? |
 
 ## 2 · Build v1
@@ -153,6 +154,7 @@ In Claude Code, type the slash command, or just describe the video: `product-foc
 | Add, change or retire a character or mascot | `/product-focus-cast` | Interview, art check, voice audition, screen test |
 | A talking cartoon of you from one photo | `/product-focus-avatar` | Pose sheet → talking strips → lip-synced presenter |
 | A UGC or creator-style video | `/product-focus-ugc` | Your avatar, an AI creator, or you on camera; always a demo |
+| A TikTok slideshow or Instagram carousel | `/product-focus-slideshow` | Slides with your real screens, checked against TikTok's buttons; also as a 9:16 video |
 | Remake a reel from a link for your product | `/product-focus-replicate` | Fetch, transcribe, frame-by-frame breakdown, your version with real screens |
 | Find what works in your niche and plan reels | `/product-focus-research` | Outliers, breakdowns, a playbook in order |
 | Set up a private kit so any session keeps making the same reels | `/product-focus-kit` | START-HERE, starter prompt, brain, cast, reels log, asset map, its own command |

@@ -77,7 +77,7 @@ Claude watches it frame by frame, tells you why it works, and shows you a plan f
 
 ## 1 · What is this? (the simple version)
 
-- **A "skill" is a set of instructions an AI assistant can learn.** This repo has **13 skills** that teach Claude (or Codex) to make videos.
+- **A "skill" is a set of instructions an AI assistant can learn.** This repo has **14 skills** that teach Claude (or Codex) to make videos.
 - **You install them once** with one command.
 - **Then you talk to Claude** in your product's folder: "Make an Instagram reel about my app." Or paste a reel link: "Make this for my app."
 - **Claude asks you a few questions,** like "Which voice do you like?" or "Do you want a character?"
@@ -106,6 +106,7 @@ That's it. You don't need to know video editing.
 | ✂️ | **Founder footage edit** | Your phone recordings turned into a clean edit: cut on words, levelled voice, name cards, captions |
 | 🧑‍🎨 | **Your own cartoon avatar** | Upload one photo, get an 8-pose cartoon of you that talks, lip-synced to every word, presenting fast animated reels |
 | 🤳 | **UGC videos** | Creator-style videos three ways: your cartoon avatar (free), an AI creator through a connected API (budgeted), or you on camera with a shot list |
+| 🖼️ | **TikTok slideshows and Instagram carousels** | 5–8 slides with a hook, your real screens and a caption, checked so no words sit under TikTok's buttons. Also as a 9:16 video. [See one](#make-a-slideshow-or-carousel) |
 | 🎭 | **Characters and mascots** | Your own characters, or brand-new ones Claude designs, kept the same in every video |
 | 🔁 | **A reel from a link** | Paste any Instagram reel, TikTok or Short. Claude breaks it down frame by frame and makes your version: same structure, your real product, your voice and characters |
 | 🔎 | **Research and a playbook** | Finds the reels that beat their own accounts in your niche, breaks each one down, and gives you an ordered list of reels to make |
@@ -130,7 +131,7 @@ git clone https://github.com/sunainuxdesigner-web/product-focus-videos.git && cd
 
 **What the installer does:**
 
-1. It finds the AI tools on your computer and installs the 13 skills for each one:
+1. It finds the AI tools on your computer and installs the 14 skills for each one:
    - **Claude Code:** `~/.claude/skills`;
    - **Codex:** `~/.codex/skills`;
    - **other Agent Skills tools:** `~/.agents/skills`.
@@ -165,7 +166,7 @@ Pass options through curl like this: `curl -fsSL …/install.sh | bash -s -- --c
 
 ## 4 · What gets installed
 
-Thirteen folders, one per skill. Each has a `SKILL.md` (the instructions) and a `references/` folder (guides, templates and tools).
+Fourteen folders, one per skill. Each has a `SKILL.md` (the instructions) and a `references/` folder (guides, templates and tools).
 
 | Skill | Slash command | What it does |
 |---|---|---|
@@ -182,6 +183,7 @@ Thirteen folders, one per skill. Each has a `SKILL.md` (the instructions) and a 
 | **product-focus-cast** | `/product-focus-cast` | Characters and mascots: add, create, voice, test, retire |
 | **product-focus-avatar** | `/product-focus-avatar` | Your photo → an 8-pose cartoon → a lip-synced presenter in animated explainer reels |
 | **product-focus-ugc** | `/product-focus-ugc` | UGC-style videos: your avatar, an AI creator (Higgsfield or another connected API), or you on camera |
+| **product-focus-slideshow** | `/product-focus-slideshow` | TikTok slideshows and Instagram carousels, made with the open-source [open-slideshow](https://github.com/appeeky/open-slideshow) |
 
 **Inside every skill's `references/`:**
 
@@ -202,7 +204,7 @@ Thirteen folders, one per skill. Each has a `SKILL.md` (the instructions) and a 
 | `shared/voices.json` | The starter voices (section 12) |
 | `shared/SKILL-MAP.md` | Other skills that can help, if you have them installed |
 | `shared/BRAND-BRAIN-TEMPLATE.md` | The form Claude fills in about your product |
-| `shared/tools/` | `render-film.mjs` (draws frames), `mix.sh` (mixes and encodes), `check.sh` (checks the video), `synth_kit.py` (music), `sfx_kit.py` (sound effects), `distractatron.py` (finds boring still moments), `avatar_cut.py` (pose sheet or strip → transparent poses), `pose_canvas.py` (a pose on magenta, to upload), `talk_pose.py` (a talking strip → base pose, mouth patches, eyes, check image), `talk_strip.py` (the patch maker), `mouth_track.py` (Rhubarb + loudness → 30 fps mouth track), `avatar_data.py` (poses + track → `data.js`), `talking-avatar.js` (drop-in talking avatar for a page), `mouth_fit.py` (older fallback), `asset_lib.py` (the asset library: save a 3D clip, voice take, avatar pose or screen cut once, reuse it everywhere), `clip_reel.py` (assembles a reel from library clips in under a minute) |
+| `shared/tools/` | `render-film.mjs` (draws frames), `mix.sh` (mixes and encodes), `check.sh` (checks the video), `synth_kit.py` (music), `sfx_kit.py` (sound effects), `distractatron.py` (finds boring still moments), `slide_card.sh` (fits a screen to a slide without cutting it), `avatar_cut.py` (pose sheet or strip → transparent poses), `pose_canvas.py` (a pose on magenta, to upload), `talk_pose.py` (a talking strip → base pose, mouth patches, eyes, check image), `talk_strip.py` (the patch maker), `mouth_track.py` (Rhubarb + loudness → 30 fps mouth track), `avatar_data.py` (poses + track → `data.js`), `talking-avatar.js` (drop-in talking avatar for a page), `mouth_fit.py` (older fallback), `asset_lib.py` (the asset library: save a 3D clip, voice take, avatar pose or screen cut once, reuse it everywhere), `clip_reel.py` (assembles a reel from library clips in under a minute) |
 | `templates/` | `script-sheet.md`, `series-plan.md`, `episode-brief.md`, `video-brief.md`, `style-lock.md`, `reel-breakdown.md`, and `kit/` (every file of a product kit) |
 
 **What Claude creates in your product's folder** (nothing is created outside it):
@@ -485,6 +487,31 @@ Set up a private reel kit for [product] in [folder]. My reels are in [folder], r
 Analyse this video for structure, pacing and sound only — not its footage, music or look: the hook, the beat sheet with timestamps, cuts a minute, the music level, every sound effect, the voice and the CTA. Tell me the one or two techniques worth using for [product], write the brief, and wait for my OK. Keep the analysis private and delete any download afterwards.
 ```
 
+### Make a slideshow or carousel
+
+Slideshows are the photo posts people swipe through on TikTok and Instagram. You need no camera, no voice and no editing. Claude made this one about this repo, with its real screens:
+
+![Six slides made with product-focus-slideshow: "I make product videos by typing", say what you want, answer its questions, pick a voice, let it check itself, free and open source](media/slideshow/slideshow.jpg)
+
+**How to make yours:**
+
+1. **Paste the prompt** in Claude Code or Codex, in your product's folder:
+
+   ```
+   /product-focus-slideshow
+   Make a slideshow about [topic] for [who], for [TikTok / Instagram / both]. It's posted by [me / the product's account]. Use these real screens: [folder, or "capture them"]. Last slide: [search our name / follow / comment WORD]. Ask me your questions first, show me the looks to pick from, then the slides. Save them to a folder I can post from my phone.
+   ```
+2. **Say yes to the download,** the first time. Claude uses [open-slideshow](https://github.com/appeeky/open-slideshow), a free tool by Appeeky (MIT). It needs Node 20 or newer and about 110 MB, and runs on your own computer with no account.
+3. **Pick a look.** Claude shows all 10 in one picture and uses your brand's colours.
+4. **Check the slides.** Claude writes them, adds your real screens, and checks that the words fit. Say what to change.
+5. **Post it.** You get a folder with the pictures and the caption. Send them to your phone, add a sound in the app, and post.
+
+**Want Claude to post it for you?** It can post or schedule through your own [Appeeky](https://appeeky.com) or [Postiz](https://postiz.com) account. Those are separate services that receive your pictures and caption, and they may charge. Claude shows you the slides, the caption, the account and the time, and posts only after you say yes to that slideshow. Your key stays in your computer's environment; never paste it in the chat.
+
+**Want it as a Reel or Short too?** Ask for the video. It's a 9:16 MP4 with no sound, so add a sound in the app, or ask Claude for a voice and music.
+
+The file behind the slides above: [`media/slideshow/deck.yaml`](media/slideshow/deck.yaml).
+
 ---
 
 ## 11 · Characters and mascots
@@ -692,6 +719,7 @@ Only clone your own voice, or the voice of someone who clearly agreed. Never clo
 | Add, create or change a character | `/product-focus-cast` | "Use product-focus-cast …" |
 | Make me a cartoon presenter from my photo | `/product-focus-avatar` | "Use product-focus-avatar …" |
 | A UGC or creator-style video | `/product-focus-ugc` | "Use product-focus-ugc …" |
+| A TikTok slideshow or Instagram carousel | `/product-focus-slideshow` | "Use product-focus-slideshow …" |
 
 **You don't have to remember these.** `/product-focus-videos` picks the right one for you. Even without a slash command, Claude Code loads the right skill on its own when you ask for a video.
 
@@ -723,6 +751,7 @@ Only clone your own voice, or the voice of someone who clearly agreed. Never clo
 | `instagram-reel-to-script` | Transcript, on-screen text and beat sheet from a saved reel | [social-media-skills/instagram-reel-to-script](https://github.com/social-media-skills/instagram-reel-to-script) |
 | `ios-simulator-skill` | Building and driving an iPhone app in the Simulator (route A) | [conorluddy/ios-simulator-skill](https://github.com/conorluddy/ios-simulator-skill) |
 | `video`, `social`, `launch`, `aso`, `copywriting` | Choosing a video approach, social posts, launches, store listings | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |
+| open-slideshow | The tool behind `product-focus-slideshow`: draws, checks, and can post slideshows | [appeeky/open-slideshow](https://github.com/appeeky/open-slideshow) |
 | `remotion-*` | Building videos in Remotion instead of the HTML pipeline | [remotion-dev/skills](https://github.com/remotion-dev/skills) |
 
 [`SKILL-MAP.md`](skills/product-focus-videos/references/shared/SKILL-MAP.md) says what each skill is for and when not to use it.
@@ -760,7 +789,7 @@ product-focus-videos/
 ├── AGENTS.md                          notes for AI tools working on this repo
 ├── PRODUCT-FOCUS-VIDEOS-ALL-IN-ONE.md everything in one file, for chat-only AIs
 ├── AVATAR-AND-LIP-SYNC.md             the talking-avatar guide: every prompt, every step, fixes
-├── skills/                            the 13 skills (this is what gets installed)
+├── skills/                            the 14 skills (this is what gets installed)
 ├── voices/                            17 ElevenLabs and 20 open-source samples (local-*), listen.html
 ├── local-voices/                      the 20 open-source voices: recipes, say.py, and clone/ for your own voice
 ├── tests/                             run.sh (the tests) and scenarios.tsv (every edge case and where it's handled)
@@ -768,6 +797,7 @@ product-focus-videos/
 ├── media/
 │   ├── video/                         the 76 s launch video at the top, its preview GIF, captions, narration, notes and source
 │   ├── intro-reel/                    the 47 s avatar reel, its GIF, narration, captions, the poses, the talking mouths and the source
+│   ├── slideshow/                     the slideshow shown in section 10, and the file it was made from
 │   ├── avatar-guide/                  the guide's example images: pose sheet, mouth reference, all 8 talking strips, a mouth check
 │   └── steps/                         still frames used in this README
 └── LICENSE                            MIT (local-voices/ is Apache 2.0)
@@ -781,7 +811,7 @@ product-focus-videos/
 bash tests/run.sh
 ```
 
-They check that every skill loads (its name and description), every skill ships the same guides, every guide, template and tool a skill mentions exists, the tools compile, the installer installs and uninstalls all 13 skills, the README and prompts cover every skill, every edge case in `tests/scenarios.tsv` is handled in a guide, and no key or oversized file is in the repo. They run on GitHub on every push.
+They check that every skill loads (its name and description), every skill ships the same guides, every guide, template and tool a skill mentions exists, the tools compile, the installer installs and uninstalls all 14 skills, the README and prompts cover every skill, every edge case in `tests/scenarios.tsv` is handled in a guide, and no key or oversized file is in the repo. They run on GitHub on every push.
 
 ---
 
@@ -793,7 +823,7 @@ They check that every skill loads (its name and description), every skill ships 
 4. **Sound is part of the story:** composed music, sound effects that mark something on screen, and a final mix at −14 LUFS.
 5. **Characters are clearly characters,** never fake customers or fake reviews.
 6. **Your approval sets the style:** approved videos are locked in `STYLE-LOCK.md` and followed every time.
-7. **Never posts, commits, downloads or spends credits** beyond what you said.
+7. **Never posts, commits, downloads or spends credits** beyond what you said. Only the slideshow skill can post, through your own account, after you say yes to that exact slideshow.
 8. **A reel from a link copies the structure, never the creative:** no footage, words, music or look from the original. Downloads stay private and are deleted.
 9. **No promises you can't keep:** no "new reel every day" unless you said you'll post every day. Named songs are added in Instagram's audio picker when you post, never baked into the file.
 
@@ -829,7 +859,7 @@ Claude follows [`EDGE-CASES.md`](skills/product-focus-videos/references/shared/E
 
 | Problem | Fix |
 |---|---|
-| `/product-focus-videos` isn't found | Restart Claude Code after installing. Check `ls ~/.claude/skills` shows the 13 folders, or re-run the installer |
+| `/product-focus-videos` isn't found | Restart Claude Code after installing. Check `ls ~/.claude/skills` shows the 14 folders, or re-run the installer |
 | "ffmpeg not found" / "no loudnorm" | Install ffmpeg (`brew install ffmpeg` on Mac, `sudo apt install ffmpeg` on Linux) |
 | Playwright can't find a browser | `npx playwright install chromium` |
 | A voice isn't in my ElevenLabs account | Add it from the ElevenLabs Voice Library, or say "use the closest voice I have" |

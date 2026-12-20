@@ -39,7 +39,7 @@ python3 - <<'PY' && ok "the router's format files match the format skills" || ba
 import pathlib, sys
 pairs = {"instagram-reel": "product-focus-reel", "linkedin-x": "product-focus-linkedin-x", "pitch": "product-focus-pitch",
          "product": "product-focus-product-video", "founder-edit": "product-focus-founder-edit", "strategy": "product-focus-strategy",
-         "cast": "product-focus-cast", "avatar": "product-focus-avatar", "ugc": "product-focus-ugc",
+         "cast": "product-focus-cast", "avatar": "product-focus-avatar", "ugc": "product-focus-ugc", "slideshow": "product-focus-slideshow",
          "replicate": "product-focus-replicate", "research": "product-focus-research", "kit": "product-focus-kit"}
 fdir = pathlib.Path("skills/product-focus-videos/references/formats")
 errs = []
@@ -100,8 +100,13 @@ check "no cloned voice or recording is included" "[ -z \"\$(find local-voices -n
 check "say.py --list works without the model" "python3 local-voices/say.py --list | grep -q granite"
 check "local-voices keeps its Apache licence and Kokoro notice" "grep -q 'Apache License' local-voices/LICENSE && grep -q 'Kokoro-82M' local-voices/NOTICE && grep -q 'Apache' LICENSE"
 
+check "the slideshow skill pins its tool's version everywhere" "grep -q 'open-slideshow@0.2.0' skills/product-focus-slideshow/SKILL.md && ! grep -rhoE '@appeeky/open-slideshow(@[a-z0-9.]+)?' skills README.md START-PROMPT.md | grep -qv '@0.2.0\$'"
+check "the slideshow skill posts only after a clear yes" "grep -q 'Run it \*\*without\*\* .--yes' skills/product-focus-slideshow/SKILL.md && grep -q 'Only after a clear yes' skills/product-focus-slideshow/SKILL.md"
+check "slide_card.sh refuses a bad colour" "! bash '$T/slide_card.sh' README.md x.png notacolour"
 if command -v ffmpeg >/dev/null; then
   TMP="$(mktemp -d)"
+  ffmpeg -v error -y -f lavfi -i color=c=red:s=1600x200 -frames:v 1 "$TMP/wide.png" 2>/dev/null
+  check "slide_card.sh fits a wide screen to 5:3 without cutting it" "bash '$T/slide_card.sh' '$TMP/wide.png' '$TMP/card.png' F8F1E4 && [ \"\$(ffprobe -v error -show_entries stream=width,height -of csv=p=0 '$TMP/card.png')\" = 1500,900 ]"
   ffmpeg -v error -y -f lavfi -i color=c=red:s=270x480:d=4 -f lavfi -i sine=d=4 -shortest "$TMP/still.mp4" 2>/dev/null
   check "check.sh fails a still, quiet video" "[ -f '$TMP/still.mp4' ] && ! bash '$T/check.sh' '$TMP/still.mp4' 1"
   rm -rf "$TMP"

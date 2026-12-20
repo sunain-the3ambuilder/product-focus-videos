@@ -1,6 +1,6 @@
 # Posting a reel on Instagram (any product)
 
-Claude never posts. It hands the founder a finished file and a `POST.md` with everything needed to post it in two minutes. This file says what goes in `POST.md` and what to check first.
+Claude never posts a reel. (A slideshow is the one exception, and only after a clear yes: `product-focus-slideshow`.) It hands the founder a finished file and a `POST.md` with everything needed to post it in two minutes. This file says what goes in `POST.md` and what to check first.
 
 ## Before the first post: the accounts
 

@@ -125,6 +125,13 @@ Every prompt for the image AI, step by step with examples: [AVATAR-AND-LIP-SYNC.
 Make a UGC-style video for [product] for [audience]. Ask me your questions first: which way (my cartoon avatar, an AI creator through my [provider] key, or me on camera), the hook, the voice and the budget. Write 40 hooks and pick the best 5. Keep it a demo, never a testimonial.
 ```
 
+### 🖼️ TikTok slideshow or Instagram carousel
+
+```
+/product-focus-slideshow
+Make a slideshow about [topic] for [who], for [TikTok / Instagram / both]. It's posted by [me / the product's account]. Use these real screens: [folder, or "capture them"]. Last slide: [search our name / follow / comment WORD]. Ask me your questions first, show me the looks to pick from, then the slides. Save them to a folder I can post from my phone.
+```
+
 ### 🔁 A reel like one you saw (from a link)
 
 ```
@@ -237,12 +244,13 @@ You're my video producer for [product]. Read every attached file fully: PRODUCT-
 | Add or change a character | `/product-focus-cast` | "Use product-focus-cast …" |
 | My cartoon avatar from a photo | `/product-focus-avatar` | "Use product-focus-avatar …" |
 | A UGC / creator-style video | `/product-focus-ugc` | "Use product-focus-ugc …" |
+| A TikTok slideshow or Instagram carousel | `/product-focus-slideshow` | "Use product-focus-slideshow …" |
 
 **Always true:**
 
 - only your real product on screen;
 - no "demo / example" labels;
-- nothing is posted or committed unless you ask;
+- nothing is posted or committed unless you ask (only the slideshow skill can post, after your yes to that slideshow);
 - credits are spent only within your budget;
 - **it always asks you a few questions before making anything,** in Claude, Codex or any other tool, and makes what your answers say.
 
@@ -251,7 +259,7 @@ You're my video producer for [product]. Read every attached file fully: PRODUCT-
 
 ---
 name: product-focus-videos
-description: One combined video skill for any product. It asks a few kickoff questions, then makes the video itself and routes to the right format: strategy (hooks, scripts, series), Instagram reels (character skit, real moment, talking head, faceless, list), LinkedIn and X founder videos, investor videos sent by email, real-product videos, founder footage edits, the character/mascot cast, remaking a viral reel from a link, researching what works in a niche, and a private reel kit per product. It carries the shared rules (only the real product, no demo wording, a hook at frame 0, the dopamine loop, composed sound at −14 LUFS), the workflow (ask → build → self-review → founder rounds → style lock so approved videos set the pattern), the code pipeline with portable tools and the map of installed skills. Use for any video, reel, short, film or edit request for any product, when someone pastes a reel link, or to get started with a new product.
+description: One combined video skill for any product. It asks a few kickoff questions, then makes the video itself and routes to the right format: strategy (hooks, scripts, series), Instagram reels (character skit, real moment, talking head, faceless, list), LinkedIn and X founder videos, investor videos sent by email, real-product videos, founder footage edits, the character/mascot cast, remaking a viral reel from a link, researching what works in a niche, a private reel kit per product, and TikTok slideshows and Instagram carousels. It carries the shared rules (only the real product, no demo wording, a hook at frame 0, the dopamine loop, composed sound at −14 LUFS), the workflow (ask → build → self-review → founder rounds → style lock so approved videos set the pattern), the code pipeline with portable tools and the map of installed skills. Use for any video, reel, short, film or edit request for any product, when someone pastes a reel link, or to get started with a new product.
 ---
 
 # Video studio (any product, all formats)
@@ -277,6 +285,7 @@ description: One combined video skill for any product. It asks a few kickoff que
 | Add, change, voice or retire a character or mascot | Cast | `references/formats/cast.md` |
 | "Make me a cartoon", use my photo or avatar, a talking presenter, an animated explainer with my character | Avatar | `references/formats/avatar.md` |
 | UGC, a creator-style video, an AI creator or actor ad, "a person talking about my product" | UGC | `references/formats/ugc.md` |
+| A TikTok slideshow, an Instagram carousel, a photo or swipe post | Slideshow | `references/formats/slideshow.md` |
 | **A reel link** (Instagram, TikTok, Shorts): "make this for my product", "replicate this", "our version of this" | Replicate | `references/formats/replicate.md` |
 | "What's working in my niche", study competitors' reels, 5 or more links, a content playbook | Research | `references/formats/research.md` |
 | "Set up a kit / starter folder / private repo for my product's reels", a new product | Kit | `references/formats/kit.md` |
@@ -305,7 +314,7 @@ If it's unclear, ask **which platform and who will watch it**.
 - **The brand from the brain only.**
 - **Composed music and SFX;** −14 LUFS.
 - **Checks:** `references/shared/tools/check.sh`, a transcript, banned words, the real-product list.
-- **Never post or commit** unless asked; ask before downloads or spending credits; keep private data private; log every video in the brain.
+- **Never post or commit** unless asked (only `product-focus-slideshow` can post, after a clear yes to that slideshow); ask before downloads or spending credits; keep private data private; log every video in the brain.
 
 **Templates** (`references/templates/`): `script-sheet.md`, `series-plan.md`, `episode-brief.md`, `video-brief.md`, `style-lock.md`. **Tools** (`references/shared/tools/`): `render-film.mjs`, `mix.sh`, `check.sh`, `synth_kit.py`, `sfx_kit.py`, `distractatron.py`, `avatar_cut.py` (pose sheet or strip → transparent poses), `pose_canvas.py` (a pose on magenta, to upload), `talk_pose.py` (a talking strip → base pose, mouth patches, eyes, check image), `talk_strip.py` (the patch maker), `mouth_track.py` (Rhubarb + loudness → 30 fps mouth track), `avatar_data.py` (poses + track → `data.js`), `talking-avatar.js` (drop-in talking avatar for a page), `mouth_fit.py` (older fallback: one mouth strip fitted onto many poses).
 
@@ -1004,6 +1013,138 @@ Works with any image + image-to-video provider the tool can call (Higgsfield is 
 ---
 
 ---
+name: product-focus-slideshow
+description: Make a TikTok photo slideshow or an Instagram carousel for any product, and the same slides as a 9:16 video for Reels and Shorts. It writes the hook and the slides in your voice, puts your real product screens on them, renders them on your computer with the free, open-source open-slideshow tool, checks that the words fit and stay clear of TikTok's buttons, and saves the pictures and caption ready to post. It can also post or schedule through your own Appeeky or Postiz account, only after you say yes to that exact slideshow. Use when asked for a slideshow, carousel, photo post, swipe post, slides for TikTok or Instagram, a week of slideshows, or to turn a script, reel or blog post into slides, for any product.
+---
+
+# Slideshows and carousels (any product)
+
+Read `references/shared/RULES.md`, `WORKFLOW.md`, `SHORT-FORM-CRAFT.md` and `INSTAGRAM-POSTING.md` first, and the product's brand brain.
+
+**What does what:** you write the words and choose the pictures. [open-slideshow](https://github.com/appeeky/open-slideshow) (by Appeeky, MIT) draws the slides on the user's computer and checks them. It calls no AI model and needs no account. This pack runs it and doesn't copy it.
+
+## Ask first (always, before any output)
+
+One message, a suggested answer for each, skipping what the brain already answers:
+
+1. **What is it about, and for whom?** One topic per slideshow. Offer three hooks if they have no idea yet.
+2. **Where does it go:** TikTok, Instagram, or both? Also as a video for Reels and Shorts?
+3. **Who posts it:** the founder's own account or the product's? This decides the voice: "I" or "we".
+4. **Which real screens** can go on the slides?
+5. **The last slide:** what should people do (search the name, follow, comment a word)?
+6. **How do you want to post it:** a folder you post from your phone (suggested), or through your Appeeky or Postiz account?
+
+## Set up (once)
+
+It needs Node 20 or newer. The first run downloads the tool and its packages from npm (about 110 MB), so **ask before the first run**. Keep the version pinned, so a later release can't change the slides:
+
+```bash
+export OPEN_SLIDESHOW_DIR="$PWD/slideshows" && mkdir -p "$OPEN_SLIDESHOW_DIR"
+npx -y @appeeky/open-slideshow@0.2.0 init --name "PRODUCT"
+npx -y @appeeky/open-slideshow@0.2.0 themes
+```
+
+Below, `oss` stands for `npx -y @appeeky/open-slideshow@0.2.0`. Set `OPEN_SLIDESHOW_DIR` again in every new terminal. No Node? Say so, and offer to install it, or write the slides as text for now.
+
+`themes` draws one picture with all 10 looks. Show it and let the user pick once. Then write the brand's facts into `slideshows/open-slideshow.yaml` under `brand:` (`one_liner`, `audience`, `tone`, `claims_never`, `words_to_avoid`, `cta`), from the brand brain only.
+
+## Write the slides
+
+**5 to 8 slides. One idea each. Under about 25 words a slide.**
+
+1. **Cover: the hook.** Under 10 words, and specific. Say something a person would say ("I make product videos by typing"), not a headline about the product.
+2. **Middle slides: pay it off.** If the cover promises 3 things, there are 3. The title is the point; the body is how or why.
+3. **The product comes near the end,** where it answers the problem, not on the cover.
+4. **Last slide: one action.**
+
+**Shapes that work:** tips, mistakes and fixes, a story, before and after, a ranking that counts down, a checklist, myth and fact, how-to, a fair comparison. Run `oss templates` to see them drawn. A story or a before-and-after needs the user's real details; ask, never invent.
+
+**Things to test, not promises.** People who grow apps with slideshows often say three things: post as a person, not as the app; keep the app to the last slides; and post often, because most slideshows get few views and a small number carry the account. Try them and read your own numbers. Never promise views, and never quote someone else's numbers as a fact.
+
+Save it as a file, for example `slideshows/first.yaml`:
+
+```yaml
+id: typing-product-videos        # lowercase, digits and dashes
+theme: pastel-pop                # the look they picked
+colors: {bg: "#F8F1E4", fg: "#141414", accent: "#FFB547", muted: "#3D382F"}   # the brand's own colours
+size: "4:5"                      # fits TikTok and Instagram
+full_cover: false                # false when the cover picture is a screen, not a photo
+slides:
+  - {kind: cover, title: "I make product videos by *typing*", image: REF}
+  - {kind: tip, title: "Say what you *want*", body: "Open Claude in your product's folder.", image: REF}
+  - {kind: screenshot, title: "Pick a voice", image: REF}
+  - {kind: text, title: "Free and *open source*", body: "Search Product Focus Videos on GitHub."}
+caption: "Which would you make first?"
+hashtags: [buildinpublic, productvideo]
+accounts: [instagram, tiktok]
+```
+
+- **Kinds:** `cover`, `tip` (numbers itself), `list` (`items:`), `quote` (`author:`), `bridge`, `screenshot` (inside a phone), `app` (needs an icon), `text`.
+- **`*stars*`** give 1–3 words the accent colour.
+- **Colours** from the brand brain work on the page looks (`magazine-cream`, `editorial-ink`, `clean-note`, `pastel-pop`, `navy-study`, `terracotta-warm`). On the photo looks only the accent changes.
+- **Caption:** one or two lines that add something, not a summary. 3–5 hashtags, in `hashtags` only.
+
+## Pictures
+
+- **Product screens are real captures** (`PRODUCT-TYPES.md`), re-checked against what is live today. A phone screen goes on a `screenshot` slide.
+- **Fit wide screens to the card first.** The tool crops a picture card to about 5:3 (3:2 on the cover) and cuts words off the sides, and its check doesn't notice:
+
+  ```bash
+  bash references/shared/tools/slide_card.sh capture.png card.png F8F1E4 tip          # or: cover
+  bash references/shared/tools/slide_card.sh capture.png card.png F8F1E4 tip 800:480:120:60   # crop w:h:x:y first
+  ```
+- **Bring each one in** with `oss image import card.png`. It prints the name to use as `image:`.
+- **Photos:** `oss image search "desk lamp at night"` finds free ones. Use only `cc0`, `pdm` or `by-*` licences, and credit the author in the caption for `by-*`. Record a licence (`oss license REF own`) only when the user told you it's theirs. No faces that seem to recommend the product, no children, no other brands' logos.
+
+## Make it and look at it
+
+```bash
+oss new slideshows/first.yaml
+oss render typing-product-videos
+```
+
+Later changes go in `slideshows/decks/<id>/deck.yaml`; then render again.
+
+**Open `renders/sheet-safe.jpg` yourself, every time.** The red areas are TikTok's buttons and caption. The written check passing is not enough. Go slide by slide:
+
+- the hook reads at thumbnail size;
+- no word is cut off, inside the pictures too;
+- no important word sits under red;
+- each picture fits its slide, and no slide is half empty;
+- every claim is true today, and the banned words in `RULES.md` are gone.
+
+Fix, render, look again. Then show the user `renders/sheet.jpg` and ask for changes. `oss preview <id>` makes a page where they can swipe it like a phone.
+
+**Also as a video:** `oss video <id> --seconds 3` writes `renders/video.mp4` (9:16). It has **no sound**. Either the user adds a sound in the app when posting, or you add a voice and composed music (`SOUND.md`, `tools/mix.sh`) and run `check.sh`. Slides hold still longer than a reel should, so for a real reel use `product-focus-reel`.
+
+## Give it to them, or post it
+
+**A folder (the default).** `oss publish <id> --to export --yes` saves the pictures, `caption.txt` and any photo credits in `slideshows/exports/<id>/`. If you exported before and now have fewer slides, export to a new folder (`--out`), because old pictures stay in the old one. Posting from the phone lets them add a trending sound, which can only be picked in the app. On a Mac, `--to photos` puts them in a Photos album instead; ask first.
+
+**Posting for them.** This is the one skill in the pack that can post, and only like this:
+
+1. The user asked for it, and has their own [Appeeky](https://appeeky.com) or [Postiz](https://postiz.com) account with TikTok or Instagram connected. These are other companies' services: the pictures and caption are sent to them, and they may charge. Say so once.
+2. The key is already in the environment (`APPEEKY_API_KEY`, or `POSTIZ_API_KEY`). **Never ask for a key in chat, print it or write it to a file.** If it's missing, tell the user how to set it in their own terminal.
+3. Run it **without** `--yes`. That posts nothing and shows what would happen:
+   `oss publish <id> --to appeeky --when 2026-12-21T18:30:00+05:30`
+4. Show the sheet, the caption, the account and the time with its time zone, and ask: "Post this?"
+5. Only after a clear yes **to this slideshow**, run the same command with `--yes`. "Looks good" about the slides is not a yes to posting. One yes covers one slideshow. For a week's plan, list every slideshow with its account and time, and get a yes to that list.
+6. Report what was sent and when it goes out. If it fails, say so and don't try another route.
+
+For the user's own product on TikTok, suggest `tiktok: {disclosure: own_brand}`. `tiktok: {inbox_draft: true}` sends it to their TikTok inbox, so they can add a sound and post it themselves. Never use `--again` (posts a second copy) or `--scheduled` (posts every waiting slideshow) unless the user asked for exactly that.
+
+## After posting
+
+- Posted from the folder? Set `status: published` in its `deck.yaml` once they say it's up. Version 0.2.0 doesn't do this after an export, and refuses the numbers until it's set.
+- A day or more later, ask for the numbers: `oss results record <id> --platform tiktok --views N --likes N --saves N`. `oss insights` compares the slideshows once there are a few.
+- Change one thing at a time: the same slides with a new cover tells you about the hook.
+- Log it in the brain: the topic, the hook, where it went, the numbers.
+- Once the user approves a look, save the theme, colours and slide order in `video-brain/STYLE-LOCK.md`.
+
+
+---
+
+---
 name: product-focus-replicate
 description: Remake a viral Instagram reel (or TikTok or YouTube Short) for your own product from a link. It fetches the reel, transcribes it, breaks it down frame by frame (hook, music, visuals, cuts, middle, CTA), names its format, then rebuilds the same structure with your real product screens, your mascot or avatar and your voices, never the creator's footage, words or audio. Gives you the breakdown and a beat table to approve before it builds, then the finished 9:16 file and a POST.md. Use when someone pastes a reel link and says "make this for my product", "replicate this reel", "remake this for my app", "make our version of this", or sends several links to turn into reels.
 ---
@@ -1609,6 +1750,16 @@ Every skill in the pack follows this file when a request doesn't fit the normal 
 | **A render fails halfway** | Frames are numbered by absolute frame (`f%05d.png`), so re-run `render-film.mjs` for only the missing range, then mix again. Check the frame count before mixing. For long renders, split into parallel ranges in the same folder |
 | **The mix fails the loudness or still check** | Fix and re-check (`check.sh`); never deliver a file that failed a check without saying which check and why |
 
+## Slideshows
+
+| Situation | What to do |
+|---|---|
+| **"Post this slideshow for me"** | Only through the user's own Appeeky or Postiz account. Show the slides, caption, account and time, and post after a clear yes to that exact slideshow (`product-focus-slideshow`) |
+| **No Appeeky or Postiz key** | Save the pictures and caption to a folder; they post from their phone and add a sound there. Never ask for a key in chat |
+| **Words cut off inside a picture on a slide** | The tool crops pictures to about 5:3. Fit the capture first with `tools/slide_card.sh` |
+| **A slideshow as a Reel or Short** | `video` makes a silent 9:16 MP4. They add a sound in the app, or add a voice and composed music and run `check.sh` |
+| **"Make it go viral" or a promised number of views** | Never promise views. Make the hook specific, post, read the numbers, change one thing at a time |
+
 ## New users
 
 | Situation | What to do |
@@ -1621,7 +1772,7 @@ Every skill in the pack follows this file when a request doesn't fit the normal 
 <!-- file: shared/INSTAGRAM-POSTING.md -->
 # Posting a reel on Instagram (any product)
 
-Claude never posts. It hands the founder a finished file and a `POST.md` with everything needed to post it in two minutes. This file says what goes in `POST.md` and what to check first.
+Claude never posts a reel. (A slideshow is the one exception, and only after a clear yes: `product-focus-slideshow`.) It hands the founder a finished file and a `POST.md` with everything needed to post it in two minutes. This file says what goes in `POST.md` and what to check first.
 
 ## Before the first post: the accounts
 
@@ -1986,7 +2137,7 @@ The full craft (hook shapes, story structures, retention diagnosis, series desig
 
 ## 6 · Working rules
 
-- **Never post.** Deliver the files privately; the founders post.
+- **Never post.** Deliver the files privately; the founders post. The one exception is a slideshow: `product-focus-slideshow` may post it through the user's own Appeeky or Postiz account, after a clear yes to that exact slideshow, account and time.
 - **Don't commit** unless asked.
 - **Ask before any download** (file, source, size), and **before spending TTS credits** beyond re-takes.
 - **Keep private data private;** never send personal details to outside services.
@@ -2155,6 +2306,7 @@ The pipeline in `PIPELINE.md` (HTML page → Playwright frames → ffmpeg) is th
 | Strategy, hooks, scripts, captions, posting plan, quality gate for any short video | `short-form-video-engine` | Its `templates/brand-brain.md` and `video-brief.md`, and its references: hooks, scripts, formats, sound, platforms, quality-gate. Run its quality gate on every reel | Let its generic advice override the founder's rules |
 | Your own cartoon avatar from a photo, lip-synced presenter, animated explainer reel | `product-focus-avatar` (this pack) + `MOTION-EFFECTS.md` | Consent first; pose sheet → `avatar_cut.py` → a talking strip per pose → `talk_pose.py` → Rhubarb + `mouth_track.py` → `talking-avatar.js` | Make an avatar of someone who hasn't agreed |
 | UGC: cartoon avatar, AI creator via a connected API, or you on camera | `product-focus-ugc` (this pack) | Ask the route, write 40 hooks, budget before any paid call | Fake testimonials; printing an API key |
+| TikTok slideshow, Instagram carousel, photo post | `product-focus-slideshow` (this pack) | Runs the open-source open-slideshow tool at a pinned version; real screens fitted with `slide_card.sh`; look at `sheet-safe.jpg` every time | Post without a clear yes to that exact slideshow |
 | Motion for one element (entrances, pops, a button press, a card landing) | `animate` | Decide purpose, property, curve, duration. Use the brand brain's motion tokens (a good default: 140/220/420 ms, `cubic-bezier(.2,.7,.2,1)`), transform/opacity only | Animate layout properties |
 | Several elements moving together (lists landing one by one, a phone and its caption, the CTA group) | `choreograph` | Stagger, overlap and what stays still | Move everything at once |
 | "Framer Motion / Motion" style springs and gestures ("free motion") | `animate` + `choreograph` + `gestures` | These cover the Motion (Framer Motion) library's way of thinking: springs, interruptible motion, drag. **There is no separate "free motion" or "framer motion" skill installed** | Claim a skill by that name |
@@ -2199,6 +2351,7 @@ These are other people's skills. Install them from their own repos; this pack li
 | `ig-viral`, `ig-reel`, `ig-caption`, `ig-human`, `ig-audit`, `ig-plan` and the other `ig-*` | [Jakeschincariol/instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) | MIT |
 | `viral-outliers` | [w-avw/instagram-viral-reels-research-claude-skill](https://github.com/w-avw/instagram-viral-reels-research-claude-skill) | MIT |
 | `instagram-reel-to-script` | [social-media-skills/instagram-reel-to-script](https://github.com/social-media-skills/instagram-reel-to-script) | MIT |
+| open-slideshow (the tool behind `product-focus-slideshow`) | [appeeky/open-slideshow](https://github.com/appeeky/open-slideshow) | MIT |
 | `ios-simulator-skill` | [conorluddy/ios-simulator-skill](https://github.com/conorluddy/ios-simulator-skill) | MIT |
 | `video`, `social`, `launch`, `aso`, `copywriting` | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | MIT |
 | `remotion-*` | [remotion-dev/skills](https://github.com/remotion-dev/skills) | See the repo; check `remotion-license` before a commercial render |
@@ -2356,6 +2509,7 @@ Every format skill follows these four stages. The founder answers questions once
 | **Founder video (LinkedIn / X)** | Which story or lesson? Raw footage to use (path), or record new takes (I'll write a shot list)? Is it in a series ("Day N of …")? Who posts it, and when? |
 | **Founder edit** | Where is the raw footage? What's the final piece (reel, LinkedIn episode, insert for another video)? Any lines that must stay in or must go? |
 | **Avatar or UGC video** | Whose face (own photo or with consent), where the pose sheet comes from (free image AI, a connected API, or drawn in code), the outfit, the on-screen handle, and for an AI creator the provider and spend limit |
+| **Slideshow or carousel** | The topic and who it's for; TikTok, Instagram or both, and also as a video?; who posts it (founder or product account); which real screens go on the slides; the last slide's one action; a folder to post from your phone, or your Appeeky or Postiz account (`product-focus-slideshow`) |
 | **Character video** | Which characters from the cast? The situation and setting? Is anything new needed (a pose, a voice line, a prop)? |
 
 ## 2 · Build v1
@@ -2458,6 +2612,7 @@ In Claude Code, type the slash command, or just describe the video: `product-foc
 | Add, change or retire a character or mascot | `/product-focus-cast` | Interview, art check, voice audition, screen test |
 | A talking cartoon of you from one photo | `/product-focus-avatar` | Pose sheet → talking strips → lip-synced presenter |
 | A UGC or creator-style video | `/product-focus-ugc` | Your avatar, an AI creator, or you on camera; always a demo |
+| A TikTok slideshow or Instagram carousel | `/product-focus-slideshow` | Slides with your real screens, checked against TikTok's buttons; also as a 9:16 video |
 | Remake a reel from a link for your product | `/product-focus-replicate` | Fetch, transcribe, frame-by-frame breakdown, your version with real screens |
 | Find what works in your niche and plan reels | `/product-focus-research` | Outliers, breakdowns, a playbook in order |
 | Set up a private kit so any session keeps making the same reels | `/product-focus-kit` | START-HERE, starter prompt, brain, cast, reels log, asset map, its own command |

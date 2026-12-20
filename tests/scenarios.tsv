@@ -48,3 +48,7 @@ render-film.mjs is run from the folder where Playwright is installed	shared/PIPE
 check.sh exits 1 on a failed or skipped check	shared/PIPELINE.md	exits 1 on a failed or skipped check
 A voice to clone that isn't the user's own	shared/EDGE-CASES.md	A voice to clone that isn't clearly the user's own
 The user's own voice, from one recording	shared/SOUND.md	local-voices/clone/say_clone.py
+Post a slideshow only after a clear yes	shared/EDGE-CASES.md	after a clear yes to that exact slideshow
+No posting key: a folder to post from the phone	shared/EDGE-CASES.md	No Appeeky or Postiz key
+Words cut off inside a slide's picture	shared/EDGE-CASES.md	tools/slide_card.sh
+Nobody is promised views	shared/EDGE-CASES.md	Never promise views

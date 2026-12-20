@@ -1,6 +1,6 @@
 ---
 name: product-focus-videos
-description: One combined video skill for any product. It asks a few kickoff questions, then makes the video itself and routes to the right format: strategy (hooks, scripts, series), Instagram reels (character skit, real moment, talking head, faceless, list), LinkedIn and X founder videos, investor videos sent by email, real-product videos, founder footage edits, the character/mascot cast, remaking a viral reel from a link, researching what works in a niche, and a private reel kit per product. It carries the shared rules (only the real product, no demo wording, a hook at frame 0, the dopamine loop, composed sound at −14 LUFS), the workflow (ask → build → self-review → founder rounds → style lock so approved videos set the pattern), the code pipeline with portable tools and the map of installed skills. Use for any video, reel, short, film or edit request for any product, when someone pastes a reel link, or to get started with a new product.
+description: One combined video skill for any product. It asks a few kickoff questions, then makes the video itself and routes to the right format: strategy (hooks, scripts, series), Instagram reels (character skit, real moment, talking head, faceless, list), LinkedIn and X founder videos, investor videos sent by email, real-product videos, founder footage edits, the character/mascot cast, remaking a viral reel from a link, researching what works in a niche, a private reel kit per product, and TikTok slideshows and Instagram carousels. It carries the shared rules (only the real product, no demo wording, a hook at frame 0, the dopamine loop, composed sound at −14 LUFS), the workflow (ask → build → self-review → founder rounds → style lock so approved videos set the pattern), the code pipeline with portable tools and the map of installed skills. Use for any video, reel, short, film or edit request for any product, when someone pastes a reel link, or to get started with a new product.
 ---
 
 # Video studio (any product, all formats)
@@ -26,6 +26,7 @@ description: One combined video skill for any product. It asks a few kickoff que
 | Add, change, voice or retire a character or mascot | Cast | `references/formats/cast.md` |
 | "Make me a cartoon", use my photo or avatar, a talking presenter, an animated explainer with my character | Avatar | `references/formats/avatar.md` |
 | UGC, a creator-style video, an AI creator or actor ad, "a person talking about my product" | UGC | `references/formats/ugc.md` |
+| A TikTok slideshow, an Instagram carousel, a photo or swipe post | Slideshow | `references/formats/slideshow.md` |
 | **A reel link** (Instagram, TikTok, Shorts): "make this for my product", "replicate this", "our version of this" | Replicate | `references/formats/replicate.md` |
 | "What's working in my niche", study competitors' reels, 5 or more links, a content playbook | Research | `references/formats/research.md` |
 | "Set up a kit / starter folder / private repo for my product's reels", a new product | Kit | `references/formats/kit.md` |
@@ -54,6 +55,6 @@ If it's unclear, ask **which platform and who will watch it**.
 - **The brand from the brain only.**
 - **Composed music and SFX;** −14 LUFS.
 - **Checks:** `references/shared/tools/check.sh`, a transcript, banned words, the real-product list.
-- **Never post or commit** unless asked; ask before downloads or spending credits; keep private data private; log every video in the brain.
+- **Never post or commit** unless asked (only `product-focus-slideshow` can post, after a clear yes to that slideshow); ask before downloads or spending credits; keep private data private; log every video in the brain.
 
 **Templates** (`references/templates/`): `script-sheet.md`, `series-plan.md`, `episode-brief.md`, `video-brief.md`, `style-lock.md`. **Tools** (`references/shared/tools/`): `render-film.mjs`, `mix.sh`, `check.sh`, `synth_kit.py`, `sfx_kit.py`, `distractatron.py`, `avatar_cut.py` (pose sheet or strip → transparent poses), `pose_canvas.py` (a pose on magenta, to upload), `talk_pose.py` (a talking strip → base pose, mouth patches, eyes, check image), `talk_strip.py` (the patch maker), `mouth_track.py` (Rhubarb + loudness → 30 fps mouth track), `avatar_data.py` (poses + track → `data.js`), `talking-avatar.js` (drop-in talking avatar for a page), `mouth_fit.py` (older fallback: one mouth strip fitted onto many poses).

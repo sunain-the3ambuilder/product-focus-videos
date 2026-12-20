@@ -1,0 +1,17 @@
+# The file behind slideshow.jpg. Your own pictures get their names from: open-slideshow image import <file>
+id: typing-product-videos
+theme: pastel-pop
+colors: {bg: "#F8F1E4", fg: "#141414", accent: "#FFB547", muted: "#3D382F"}
+size: "4:5"
+full_cover: false
+topic: making product videos by asking Claude
+slides:
+  - {kind: cover, title: "I make product videos by *typing*", image: 19ddc95a2720d486.jpg}
+  - {kind: tip, title: "Say what you *want*", body: "Open Claude in your product's folder. It reads your app first.", image: 0db501a5f46af5dd.jpg}
+  - {kind: tip, title: "Answer its *questions*", body: "It asks once, with a suggested answer for each.", image: 01215f9f13192c8b.jpg}
+  - {kind: screenshot, title: "Pick a voice. *20 are free*", image: 4ec99b6c69c72c89.jpg}
+  - {kind: tip, title: "Let it *check itself*", body: "Sound level, pace and banned words, before you see it.", image: 3065ccbd725961ab.jpg}
+  - {kind: text, title: "Free and *open source*", body: "Product Focus Videos. Search it on GitHub.", image: 310dde1f46845ff3.jpg}
+caption: "Which would you make first: a reel, a launch video or an investor video?"
+hashtags: [claudecode, buildinpublic, productvideo, opensource]
+accounts: [instagram, tiktok]

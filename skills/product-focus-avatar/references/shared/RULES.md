@@ -73,7 +73,7 @@ The full craft (hook shapes, story structures, retention diagnosis, series desig
 
 ## 6 · Working rules
 
-- **Never post.** Deliver the files privately; the founders post.
+- **Never post.** Deliver the files privately; the founders post. The one exception is a slideshow: `product-focus-slideshow` may post it through the user's own Appeeky or Postiz account, after a clear yes to that exact slideshow, account and time.
 - **Don't commit** unless asked.
 - **Ask before any download** (file, source, size), and **before spending TTS credits** beyond re-takes.
 - **Keep private data private;** never send personal details to outside services.

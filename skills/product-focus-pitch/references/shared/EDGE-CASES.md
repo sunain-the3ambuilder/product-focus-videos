@@ -59,6 +59,16 @@ Every skill in the pack follows this file when a request doesn't fit the normal 
 | **A render fails halfway** | Frames are numbered by absolute frame (`f%05d.png`), so re-run `render-film.mjs` for only the missing range, then mix again. Check the frame count before mixing. For long renders, split into parallel ranges in the same folder |
 | **The mix fails the loudness or still check** | Fix and re-check (`check.sh`); never deliver a file that failed a check without saying which check and why |
 
+## Slideshows
+
+| Situation | What to do |
+|---|---|
+| **"Post this slideshow for me"** | Only through the user's own Appeeky or Postiz account. Show the slides, caption, account and time, and post after a clear yes to that exact slideshow (`product-focus-slideshow`) |
+| **No Appeeky or Postiz key** | Save the pictures and caption to a folder; they post from their phone and add a sound there. Never ask for a key in chat |
+| **Words cut off inside a picture on a slide** | The tool crops pictures to about 5:3. Fit the capture first with `tools/slide_card.sh` |
+| **A slideshow as a Reel or Short** | `video` makes a silent 9:16 MP4. They add a sound in the app, or add a voice and composed music and run `check.sh` |
+| **"Make it go viral" or a promised number of views** | Never promise views. Make the hook specific, post, read the numbers, change one thing at a time |
+
 ## New users
 
 | Situation | What to do |

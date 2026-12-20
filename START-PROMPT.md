@@ -118,6 +118,13 @@ Every prompt for the image AI, step by step with examples: [AVATAR-AND-LIP-SYNC.
 Make a UGC-style video for [product] for [audience]. Ask me your questions first: which way (my cartoon avatar, an AI creator through my [provider] key, or me on camera), the hook, the voice and the budget. Write 40 hooks and pick the best 5. Keep it a demo, never a testimonial.
 ```
 
+### 🖼️ TikTok slideshow or Instagram carousel
+
+```
+/product-focus-slideshow
+Make a slideshow about [topic] for [who], for [TikTok / Instagram / both]. It's posted by [me / the product's account]. Use these real screens: [folder, or "capture them"]. Last slide: [search our name / follow / comment WORD]. Ask me your questions first, show me the looks to pick from, then the slides. Save them to a folder I can post from my phone.
+```
+
 ### 🔁 A reel like one you saw (from a link)
 
 ```
@@ -230,11 +237,12 @@ You're my video producer for [product]. Read every attached file fully: PRODUCT-
 | Add or change a character | `/product-focus-cast` | "Use product-focus-cast …" |
 | My cartoon avatar from a photo | `/product-focus-avatar` | "Use product-focus-avatar …" |
 | A UGC / creator-style video | `/product-focus-ugc` | "Use product-focus-ugc …" |
+| A TikTok slideshow or Instagram carousel | `/product-focus-slideshow` | "Use product-focus-slideshow …" |
 
 **Always true:**
 
 - only your real product on screen;
 - no "demo / example" labels;
-- nothing is posted or committed unless you ask;
+- nothing is posted or committed unless you ask (only the slideshow skill can post, after your yes to that slideshow);
 - credits are spent only within your budget;
 - **it always asks you a few questions before making anything,** in Claude, Codex or any other tool, and makes what your answers say.
