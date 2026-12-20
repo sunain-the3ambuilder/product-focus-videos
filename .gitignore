@@ -20,6 +20,7 @@ node_modules/
 !media/video/*.gif
 !media/video/source/shots/*.png
 !media/video/source/thumbs/*.jpg
+!media/video/source/slides/*.jpg
 !media/intro-reel/*.mp4
 !media/intro-reel/*.mp3
 !media/intro-reel/*.gif

@@ -2,9 +2,9 @@
 
 **Make videos about your product just by asking.** Claude does the work for you: it writes, records, edits and checks the video. You answer a few questions and say "yes" or "change this".
 
-[![The 76-second launch video, made with these skills: what Product Focus Videos is and how to use it in three steps](media/video/preview.gif)](media/video/product-focus-videos-launch.mp4)
+[![The 83-second launch video, made with these skills: the 14 skills, slideshows, and how to use them in three steps](media/video/preview.gif)](media/video/product-focus-videos-launch.mp4)
 
-▶️ **[Watch the launch video with sound (MP4, 76 s, 16:9)](media/video/product-focus-videos-launch.mp4)** · [smaller copy for phones](media/video/product-focus-videos-launch-mobile.mp4) · [captions](media/video/launch-video.srt). Claude made all of it with the tools in this repo: the frames, the composed music, the sound effects, the lip-sync and the voice (Bismil, generated with [ElevenLabs](https://elevenlabs.io)). Every screen in it is real: the live GitHub page, the real installer and the README. How it was made, and the source of every screen: [`media/video/NOTES.md`](media/video/NOTES.md).
+▶️ **[Watch the launch video with sound (MP4, 83 s, 16:9)](media/video/product-focus-videos-launch.mp4)** · [smaller copy for phones](media/video/product-focus-videos-launch-mobile.mp4) · [captions](media/video/launch-video.srt). Claude made all of it with the tools in this repo: the frames, the composed music, the sound effects, the lip-sync and the voice (Bismil, generated with [ElevenLabs](https://elevenlabs.io)). Every screen in it is real: the live GitHub page, the real installer, the README, and a slideshow made with `product-focus-slideshow`. How it was made, and the source of every screen: [`media/video/NOTES.md`](media/video/NOTES.md).
 
 [![The 47-second intro reel: a talking cartoon avatar, made from photos, explains the skills](media/intro-reel/preview.gif)](media/intro-reel/intro-reel.mp4)
 
@@ -795,7 +795,7 @@ product-focus-videos/
 ├── tests/                             run.sh (the tests) and scenarios.tsv (every edge case and where it's handled)
 ├── .github/workflows/tests.yml        runs the tests on every push
 ├── media/
-│   ├── video/                         the 76 s launch video at the top, its preview GIF, captions, narration, notes and source
+│   ├── video/                         the 83 s launch video at the top, its preview GIF, captions, narration, notes and source
 │   ├── intro-reel/                    the 47 s avatar reel, its GIF, narration, captions, the poses, the talking mouths and the source
 │   ├── slideshow/                     the slideshow shown in section 10, and the file it was made from
 │   ├── avatar-guide/                  the guide's example images: pose sheet, mouth reference, all 8 talking strips, a mouth check
