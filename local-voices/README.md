@@ -6,8 +6,8 @@ them in commercial videos. They are built on [Kokoro-82M](https://huggingface.co
 video: a deep hook, a warm narrator, a bright product voice, an Indian English narrator and so on.
 
 **Listen first:** [`voices/all-local-voices.mp3`](../voices/all-local-voices.mp3) plays all twenty reading
-the same reel hook, in alphabetical order (dhuan, flint, granite, harbor, juniper, kesar, marigold, megh, nadi, porter, rang, saanjh, sable, shikhar, sprint, sutra, tarang, tarang-hi, toofan, zinnia). To play them one by one, clone the repo and open
-[`voices/listen.html`](../voices/listen.html) in a browser.
+the same reel hook, in alphabetical order (dhuan, flint, granite, harbor, juniper, kesar, marigold, megh, nadi, porter, rang, saanjh, sable, shikhar, sprint, sutra, tarang, tarang-hi, toofan, zinnia). To play them one by one, open the
+[listening page](https://OWNER.github.io/product-focus-videos/voices/listen.html).
 
 ## The voices
 
