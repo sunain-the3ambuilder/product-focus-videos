@@ -1,13 +1,14 @@
-# Launch video (16:9): notes and real-product sources
+# Launch video (16:9 and 9:16): notes and real-product sources
 
 **What it is:** the GitHub and LinkedIn launch and introduction video for Product Focus Videos. It's 83.4 s at 1920×1080 and 30 fps. It uses the same hook and style as the Instagram intro reel (`../intro-reel/`), in landscape, and it explains how to use the skills in three steps. Updated on 20 December 2026: 14 skills (it said 10) and a new slideshow scene.
 
 **Files**
 - `product-focus-videos-launch.mp4` is the master (LinkedIn, YouTube, the README).
 - `product-focus-videos-launch-mobile.mp4` is a smaller copy for WhatsApp.
-- `launch-video.srt` holds the captions, which are also burned in.
+- `product-focus-videos-reel.mp4` is the same video laid out for Reels, Shorts and TikTok (1080×1920).
+- `launch-video.srt` holds the captions, which are also burned in. They fit both shapes.
 - `narration.mp3` is the voice.
-- `source/` holds the page (`film.html`), the data (`data.js`: poses, mouth track and word timings), `score.py`, the real screenshots in `shots/`, six real slides in `slides/` and the frames from earlier videos in `thumbs/`.
+- `source/` holds the page for both shapes (`film.html`; for 9:16, render it with `W=1080 H=1920 QUERY=9x16`), the data (`data.js`: poses, mouth track and word timings), `score.py`, the real screenshots in `shots/`, six real slides in `slides/` and the frames from earlier videos in `thumbs/`.
 
 **Voice:** Bismil (ElevenLabs, eleven_v4). The first take cost 1,097 credits. Two lines were recorded on 20 December for 200 credits (the "fourteen free Claude skills" sentence and the slideshow line) and joined in at the pauses; `film.html` and `score.py` hold a time map, so the other scenes keep their first timings. Word timings come from local Whisper (large-v3-turbo), matched to the script. The mouth track comes from Rhubarb with loudness (`mouth_track.py`), giving 403 mouth changes.
 

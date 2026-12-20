@@ -6,9 +6,9 @@
 
 ▶️ **[Watch the launch video with sound (MP4, 83 s, 16:9)](media/video/product-focus-videos-launch.mp4)** · [smaller copy for phones](media/video/product-focus-videos-launch-mobile.mp4) · [captions](media/video/launch-video.srt). Claude made all of it with the tools in this repo: the frames, the composed music, the sound effects, the lip-sync and the voice (Bismil, generated with [ElevenLabs](https://elevenlabs.io)). Every screen in it is real: the live GitHub page, the real installer, the README, and a slideshow made with `product-focus-slideshow`. How it was made, and the source of every screen: [`media/video/NOTES.md`](media/video/NOTES.md).
 
-[![The 47-second intro reel: a talking cartoon avatar, made from photos, explains the skills](media/intro-reel/preview.gif)](media/intro-reel/intro-reel.mp4)
+[![The same video as a vertical reel: a talking cartoon avatar, made from photos, explains the 14 skills](media/video/reel-preview.gif)](media/video/product-focus-videos-reel.mp4)
 
-▶️ **[Watch the intro reel (MP4, 47 s, 9:16)](media/intro-reel/intro-reel.mp4).** A talking cartoon made from photos with `product-focus-avatar` (art from ChatGPT, everything else in code). The avatar is the author's own face: [not licensed for reuse](#19--questions-and-problems). Every one of its 8 poses has its own drawn mouths (closed, open, round), swapped in place on every syllable, with blinks and a pose change on each beat, 16 motion effects, one sound per on-screen event, and nothing still for more than a second. The voice is Bismil, generated with [ElevenLabs](https://elevenlabs.io). Captions: [intro-reel.srt](media/intro-reel/intro-reel.srt). Source: [`media/intro-reel/source/`](media/intro-reel/source/).
+▶️ **[Watch it as a reel (MP4, 83 s, 9:16)](media/video/product-focus-videos-reel.mp4).** The same video, laid out again for Reels, Shorts and TikTok, from the same page and the same voice. The presenter is a talking cartoon made from photos with `product-focus-avatar` (art from ChatGPT, everything else in code). The avatar is the author's own face: [not licensed for reuse](#19--questions-and-problems). Every one of its 8 poses has its own drawn mouths (closed, open, round), swapped in place on every syllable, with blinks and a pose change on each beat. Source for both shapes: [`media/video/source/`](media/video/source/). How to make your own avatar: [AVATAR-AND-LIP-SYNC.md](AVATAR-AND-LIP-SYNC.md).
 
 ---
 
@@ -795,8 +795,8 @@ product-focus-videos/
 ├── tests/                             run.sh (the tests) and scenarios.tsv (every edge case and where it's handled)
 ├── .github/workflows/tests.yml        runs the tests on every push
 ├── media/
-│   ├── video/                         the 83 s launch video at the top, its preview GIF, captions, narration, notes and source
-│   ├── intro-reel/                    the 47 s avatar reel, its GIF, narration, captions, the poses, the talking mouths and the source
+│   ├── video/                         the 83 s launch video at the top in 16:9 and 9:16, the preview GIFs, captions, narration, notes and source
+│   ├── intro-reel/                    the first avatar reel (47 s, the worked example in AVATAR-AND-LIP-SYNC.md), its GIF, narration, captions, the poses, the talking mouths and the source
 │   ├── slideshow/                     the slideshow shown in section 10, and the file it was made from
 │   ├── avatar-guide/                  the guide's example images: pose sheet, mouth reference, all 8 talking strips, a mouth check
 │   └── steps/                         still frames used in this README
