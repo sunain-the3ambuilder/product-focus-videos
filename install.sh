@@ -2,7 +2,7 @@
 # Product Focus Videos: one-command installer for Claude Code, Codex and other Agent Skills tools.
 #
 #   From a clone:   ./install.sh
-#   One line:       curl -fsSL https://raw.githubusercontent.com/sunainuxdesigner-web/product-focus-videos/main/install.sh | bash
+#   One line:       gh api repos/sunainuxdesigner-web/product-focus-videos/contents/install.sh -H "Accept: application/vnd.github.raw" | bash
 #
 # Options:
 #   --claude            install for Claude Code only   (~/.claude/skills)
@@ -40,7 +40,7 @@ while [ $# -gt 0 ]; do
 done
 [ $YES = 1 ] && [ "$START" = ask ] && START=none
 
-# Where the skills come from: this checkout, or a fresh clone when piped from curl.
+# Where the skills come from: this checkout, or a fresh clone when piped from gh.
 SRC=""
 if [ -n "${BASH_SOURCE[0]:-}" ] && [ -f "${BASH_SOURCE[0]}" ]; then
   HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

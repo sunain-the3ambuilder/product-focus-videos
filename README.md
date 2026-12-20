@@ -16,15 +16,17 @@
 
 **1 · Install it, with one command.** Open a terminal inside your product's folder (the code of the app the videos are about) and paste:
 
+**This repo is private.** You need an invitation from its owner, and the [GitHub CLI](https://cli.github.com) signed in once with `gh auth login`.
+
 ```bash
-curl -fsSL https://raw.githubusercontent.com/sunainuxdesigner-web/product-focus-videos/main/install.sh | bash
+gh api repos/sunainuxdesigner-web/product-focus-videos/contents/install.sh -H "Accept: application/vnd.github.raw" | bash
 ```
 
 **…or let Claude install it.** Open Claude Code in your product's folder and paste this as your first message:
 
 ```
 Install the Product Focus Videos skills from https://github.com/sunainuxdesigner-web/product-focus-videos
-Run its one-line installer: curl -fsSL https://raw.githubusercontent.com/sunainuxdesigner-web/product-focus-videos/main/install.sh | bash -s -- --yes --start none
+Run its one-line installer: gh api repos/sunainuxdesigner-web/product-focus-videos/contents/install.sh -H "Accept: application/vnd.github.raw" | bash -s -- --yes --start none
 Then tell me what it installed and which video tools are missing (and how to get them).
 After that, use the product-focus-videos skill: read it, look at the product in this folder, and ask me your first questions before making anything.
 ```
@@ -120,7 +122,7 @@ That's it. You don't need to know video editing.
 **Open a terminal inside your product's folder** (the code of the app the videos are about), then paste:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/sunainuxdesigner-web/product-focus-videos/main/install.sh | bash
+gh api repos/sunainuxdesigner-web/product-focus-videos/contents/install.sh -H "Accept: application/vnd.github.raw" | bash
 ```
 
 **Or clone it first:**
@@ -153,12 +155,12 @@ git clone https://github.com/sunainuxdesigner-web/product-focus-videos.git && cd
 
 ```
 Install the Product Focus Videos skills from https://github.com/sunainuxdesigner-web/product-focus-videos
-Run its one-line installer: curl -fsSL https://raw.githubusercontent.com/sunainuxdesigner-web/product-focus-videos/main/install.sh | bash -s -- --yes --start none
+Run its one-line installer: gh api repos/sunainuxdesigner-web/product-focus-videos/contents/install.sh -H "Accept: application/vnd.github.raw" | bash -s -- --yes --start none
 Then tell me what it installed and which video tools are missing (and how to get them).
 After that, use the product-focus-videos skill: read it, look at the product in this folder, and ask me your first questions before making anything.
 ```
 
-Pass options through curl like this: `curl -fsSL …/install.sh | bash -s -- --codex --start codex`.
+Pass options like this: `gh api … | bash -s -- --codex --start codex`.
 
 **Updating:** run the same command again. **Removing:** add `--uninstall`.
 
@@ -605,7 +607,7 @@ There are **37 ready voices: 20 open source and 17 from ElevenLabs**. You can al
 | **How to spot it** | File starts with `local-` | Any other file in `voices/` | Your recording |
 | **Say to Claude** | "Use granite" | "Use bismil" | "Use my own voice" |
 
-**▶︎ [Play all 37 voices on one page](https://sunainuxdesigner-web.github.io/product-focus-videos/voices/listen.html)**, with filters for open source, ElevenLabs, Indian, American, women and men. The ▶︎ links below also play in your browser.
+**▶︎ To play all 37 voices on one page, clone the repo and open [`voices/listen.html`](voices/listen.html)**, with filters for open source, ElevenLabs, Indian, American, women and men. Each ▶︎ link below opens one voice.
 
 ### Free local voices (no account, no credits)
 
@@ -613,28 +615,28 @@ There are **37 ready voices: 20 open source and 17 from ElevenLabs**. You can al
 
 | Voice | Listen | Sounds like | Good for | Pitch |
 |---|---|---|---|---|
-| **granite** | [▶︎ local-granite.mp3](https://sunainuxdesigner-web.github.io/product-focus-videos/voices/local-granite.mp3) | Deep, firm male hook voice (American) | Bold reel hooks (deepest) | 110 Hz |
-| **harbor** | [▶︎ local-harbor.mp3](https://sunainuxdesigner-web.github.io/product-focus-videos/voices/local-harbor.mp3) | Deep, warm male narrator (American) | Deep narration, faceless reels, launch videos | 118 Hz |
-| **flint** | [▶︎ local-flint.mp3](https://sunainuxdesigner-web.github.io/product-focus-videos/voices/local-flint.mp3) | Punchy male hook voice (American) | Fast, punchy reel hooks | 123 Hz |
-| **sprint** | [▶︎ local-sprint.mp3](https://sunainuxdesigner-web.github.io/product-focus-videos/voices/local-sprint.mp3) | Young, energetic male (American) | Reels and Shorts with energy | 124 Hz |
-| **porter** | [▶︎ local-porter.mp3](https://sunainuxdesigner-web.github.io/product-focus-videos/voices/local-porter.mp3) | Natural, conversational male (American) | Conversational explainers | 129 Hz |
-| **sable** | [▶︎ local-sable.mp3](https://sunainuxdesigner-web.github.io/product-focus-videos/voices/local-sable.mp3) | Smooth, calm male (American) | Calm product videos | 163 Hz |
-| **marigold** | [▶︎ local-marigold.mp3](https://sunainuxdesigner-web.github.io/product-focus-videos/voices/local-marigold.mp3) | Bright, warm female (American) | Friendly product videos | 193 Hz |
-| **juniper** | [▶︎ local-juniper.mp3](https://sunainuxdesigner-web.github.io/product-focus-videos/voices/local-juniper.mp3) | Mature, reassuring female (American) | Trustworthy product films, investor videos | 172 Hz |
-| **zinnia** | [▶︎ local-zinnia.mp3](https://sunainuxdesigner-web.github.io/product-focus-videos/voices/local-zinnia.mp3) | Energetic female (American) | Upbeat reels and promos | 184 Hz |
-| **tarang** | [▶︎ local-tarang.mp3](https://sunainuxdesigner-web.github.io/product-focus-videos/voices/local-tarang.mp3) | Indian English male narrator (English text, Indian timbre) | Indian English narration | 126 Hz |
-| **tarang-hi** | [▶︎ local-tarang-hi.mp3](https://sunainuxdesigner-web.github.io/product-focus-videos/voices/local-tarang-hi.mp3) | Hindi / Hinglish male narrator (Hindi G2P, write Hindi in Devanagari) | Hindi and Hinglish lines | 123 Hz |
-| **saanjh** | [▶︎ local-saanjh.mp3](https://sunainuxdesigner-web.github.io/product-focus-videos/voices/local-saanjh.mp3) | Indian English / Hinglish female (bright, friendly) | Indian English and Hinglish reels | 198 Hz |
-| **rang** | [▶︎ local-rang.mp3](https://sunainuxdesigner-web.github.io/product-focus-videos/voices/local-rang.mp3) | Charismatic creator, male (Indian English) | Creator reels with personality | 154 Hz |
-| **toofan** | [▶︎ local-toofan.mp3](https://sunainuxdesigner-web.github.io/product-focus-videos/voices/local-toofan.mp3) | Punchy male (Indian English and Hindi) | Punchy reels, Hindi and Hinglish skits | 154 Hz |
-| **megh** | [▶︎ local-megh.mp3](https://sunainuxdesigner-web.github.io/product-focus-videos/voices/local-megh.mp3) | Warm baritone, male (Indian English) | Cinematic narration, trailers | 157 Hz |
-| **dhuan** | [▶︎ local-dhuan.mp3](https://sunainuxdesigner-web.github.io/product-focus-videos/voices/local-dhuan.mp3) | Husky documentary male (Indian English) | Documentary narration | 178 Hz |
-| **nadi** | [▶︎ local-nadi.mp3](https://sunainuxdesigner-web.github.io/product-focus-videos/voices/local-nadi.mp3) | Calm narrator, male (Indian English) | Calm narration, investor videos | 158 Hz |
-| **sutra** | [▶︎ local-sutra.mp3](https://sunainuxdesigner-web.github.io/product-focus-videos/voices/local-sutra.mp3) | Clear teacher, male (Indian English) | Step-by-step explainers | 157 Hz |
-| **shikhar** | [▶︎ local-shikhar.mp3](https://sunainuxdesigner-web.github.io/product-focus-videos/voices/local-shikhar.mp3) | Confident tech voice, male (Indian English) | Tech, AI and launch videos | 167 Hz |
-| **kesar** | [▶︎ local-kesar.mp3](https://sunainuxdesigner-web.github.io/product-focus-videos/voices/local-kesar.mp3) | Energetic female (Indian English) | Reels and energetic promos | 232 Hz |
+| **granite** | [▶︎ local-granite.mp3](voices/local-granite.mp3) | Deep, firm male hook voice (American) | Bold reel hooks (deepest) | 110 Hz |
+| **harbor** | [▶︎ local-harbor.mp3](voices/local-harbor.mp3) | Deep, warm male narrator (American) | Deep narration, faceless reels, launch videos | 118 Hz |
+| **flint** | [▶︎ local-flint.mp3](voices/local-flint.mp3) | Punchy male hook voice (American) | Fast, punchy reel hooks | 123 Hz |
+| **sprint** | [▶︎ local-sprint.mp3](voices/local-sprint.mp3) | Young, energetic male (American) | Reels and Shorts with energy | 124 Hz |
+| **porter** | [▶︎ local-porter.mp3](voices/local-porter.mp3) | Natural, conversational male (American) | Conversational explainers | 129 Hz |
+| **sable** | [▶︎ local-sable.mp3](voices/local-sable.mp3) | Smooth, calm male (American) | Calm product videos | 163 Hz |
+| **marigold** | [▶︎ local-marigold.mp3](voices/local-marigold.mp3) | Bright, warm female (American) | Friendly product videos | 193 Hz |
+| **juniper** | [▶︎ local-juniper.mp3](voices/local-juniper.mp3) | Mature, reassuring female (American) | Trustworthy product films, investor videos | 172 Hz |
+| **zinnia** | [▶︎ local-zinnia.mp3](voices/local-zinnia.mp3) | Energetic female (American) | Upbeat reels and promos | 184 Hz |
+| **tarang** | [▶︎ local-tarang.mp3](voices/local-tarang.mp3) | Indian English male narrator (English text, Indian timbre) | Indian English narration | 126 Hz |
+| **tarang-hi** | [▶︎ local-tarang-hi.mp3](voices/local-tarang-hi.mp3) | Hindi / Hinglish male narrator (Hindi G2P, write Hindi in Devanagari) | Hindi and Hinglish lines | 123 Hz |
+| **saanjh** | [▶︎ local-saanjh.mp3](voices/local-saanjh.mp3) | Indian English / Hinglish female (bright, friendly) | Indian English and Hinglish reels | 198 Hz |
+| **rang** | [▶︎ local-rang.mp3](voices/local-rang.mp3) | Charismatic creator, male (Indian English) | Creator reels with personality | 154 Hz |
+| **toofan** | [▶︎ local-toofan.mp3](voices/local-toofan.mp3) | Punchy male (Indian English and Hindi) | Punchy reels, Hindi and Hinglish skits | 154 Hz |
+| **megh** | [▶︎ local-megh.mp3](voices/local-megh.mp3) | Warm baritone, male (Indian English) | Cinematic narration, trailers | 157 Hz |
+| **dhuan** | [▶︎ local-dhuan.mp3](voices/local-dhuan.mp3) | Husky documentary male (Indian English) | Documentary narration | 178 Hz |
+| **nadi** | [▶︎ local-nadi.mp3](voices/local-nadi.mp3) | Calm narrator, male (Indian English) | Calm narration, investor videos | 158 Hz |
+| **sutra** | [▶︎ local-sutra.mp3](voices/local-sutra.mp3) | Clear teacher, male (Indian English) | Step-by-step explainers | 157 Hz |
+| **shikhar** | [▶︎ local-shikhar.mp3](voices/local-shikhar.mp3) | Confident tech voice, male (Indian English) | Tech, AI and launch videos | 167 Hz |
+| **kesar** | [▶︎ local-kesar.mp3](voices/local-kesar.mp3) | Energetic female (Indian English) | Reels and energetic promos | 232 Hz |
 
-🎧 **[All twenty, one after another](https://sunainuxdesigner-web.github.io/product-focus-videos/voices/all-local-voices.mp3)** · recipes and licence: [local-voices/README.md](local-voices/README.md)
+🎧 **[All twenty, one after another](voices/all-local-voices.mp3)** · recipes and licence: [local-voices/README.md](local-voices/README.md)
 
 **Hindi and Hinglish:** use `tarang-hi`, `saanjh`, `rang`, `toofan`, `dhuan` or `sutra`, and write Hindi in Devanagari.
 
@@ -665,30 +667,30 @@ Only clone your own voice, or the voice of someone who clearly agreed. Never clo
 
 | Voice | Listen | Sounds like | Good for |
 |---|---|---|---|
-| **ameya** | [▶︎ ameya.mp3](https://sunainuxdesigner-web.github.io/product-focus-videos/voices/ameya.mp3) | Female, Indian English, energetic | Reels and promos |
-| **aryan** | [▶︎ aryan.mp3](https://sunainuxdesigner-web.github.io/product-focus-videos/voices/aryan.mp3) | Male, Indian English, clear teacher | Step-by-step explainers, Hinglish |
-| **deepak** | [▶︎ deepak.mp3](https://sunainuxdesigner-web.github.io/product-focus-videos/voices/deepak.mp3) | Male, Indian English, confident | Tech, AI and launch videos |
-| **mayur** | [▶︎ mayur.mp3](https://sunainuxdesigner-web.github.io/product-focus-videos/voices/mayur.mp3) | Male, Indian English, calm | Calm narration, investor videos |
-| **bella** | [▶︎ bella.mp3](https://sunainuxdesigner-web.github.io/product-focus-videos/voices/bella.mp3) | Female, American, bright and warm | Friendly product videos |
-| **sarah** | [▶︎ sarah.mp3](https://sunainuxdesigner-web.github.io/product-focus-videos/voices/sarah.mp3) | Female, American, mature and reassuring | Trustworthy product films |
+| **ameya** | [▶︎ ameya.mp3](voices/ameya.mp3) | Female, Indian English, energetic | Reels and promos |
+| **aryan** | [▶︎ aryan.mp3](voices/aryan.mp3) | Male, Indian English, clear teacher | Step-by-step explainers, Hinglish |
+| **deepak** | [▶︎ deepak.mp3](voices/deepak.mp3) | Male, Indian English, confident | Tech, AI and launch videos |
+| **mayur** | [▶︎ mayur.mp3](voices/mayur.mp3) | Male, Indian English, calm | Calm narration, investor videos |
+| **bella** | [▶︎ bella.mp3](voices/bella.mp3) | Female, American, bright and warm | Friendly product videos |
+| **sarah** | [▶︎ sarah.mp3](voices/sarah.mp3) | Female, American, mature and reassuring | Trustworthy product films |
 
 **Eleven more voices, all reading the same reel hook,** so you can compare them (lower pitch = deeper):
 
 | Voice | Listen | Sounds like | Pitch |
 |---|---|---|---|
-| **bismil** | [▶︎ bismil.mp3](https://sunainuxdesigner-web.github.io/product-focus-videos/voices/bismil.mp3) | Male, Indian English, charismatic creator | 159 Hz |
-| **brian** | [▶︎ brian.mp3](https://sunainuxdesigner-web.github.io/product-focus-videos/voices/brian.mp3) | Male, American, deep and warm | 117 Hz |
-| **adam** | [▶︎ adam.mp3](https://sunainuxdesigner-web.github.io/product-focus-videos/voices/adam.mp3) | Male, American, deep and firm | 112 Hz |
-| **ian** | [▶︎ ian.mp3](https://sunainuxdesigner-web.github.io/product-focus-videos/voices/ian.mp3) | Male, American, deep and punchy | 121 Hz |
-| **liam** | [▶︎ liam.mp3](https://sunainuxdesigner-web.github.io/product-focus-videos/voices/liam.mp3) | Male, American, young and energetic | 125 Hz |
-| **chris** | [▶︎ chris.mp3](https://sunainuxdesigner-web.github.io/product-focus-videos/voices/chris.mp3) | Male, American, natural, down-to-earth | 131 Hz |
-| **eric** | [▶︎ eric.mp3](https://sunainuxdesigner-web.github.io/product-focus-videos/voices/eric.mp3) | Male, American, smooth | 163 Hz |
-| **nikhil** | [▶︎ nikhil.mp3](https://sunainuxdesigner-web.github.io/product-focus-videos/voices/nikhil.mp3) | Male, Indian English, warm baritone | 162 Hz |
-| **akshay** | [▶︎ akshay.mp3](https://sunainuxdesigner-web.github.io/product-focus-videos/voices/akshay.mp3) | Male, Indian English, deep and calm | 127 Hz |
-| **bunty** | [▶︎ bunty.mp3](https://sunainuxdesigner-web.github.io/product-focus-videos/voices/bunty.mp3) | Male, Indian English and Hindi, punchy | 152 Hz |
-| **lokesh** | [▶︎ lokesh.mp3](https://sunainuxdesigner-web.github.io/product-focus-videos/voices/lokesh.mp3) | Male, Indian English, husky | 205 Hz |
+| **bismil** | [▶︎ bismil.mp3](voices/bismil.mp3) | Male, Indian English, charismatic creator | 159 Hz |
+| **brian** | [▶︎ brian.mp3](voices/brian.mp3) | Male, American, deep and warm | 117 Hz |
+| **adam** | [▶︎ adam.mp3](voices/adam.mp3) | Male, American, deep and firm | 112 Hz |
+| **ian** | [▶︎ ian.mp3](voices/ian.mp3) | Male, American, deep and punchy | 121 Hz |
+| **liam** | [▶︎ liam.mp3](voices/liam.mp3) | Male, American, young and energetic | 125 Hz |
+| **chris** | [▶︎ chris.mp3](voices/chris.mp3) | Male, American, natural, down-to-earth | 131 Hz |
+| **eric** | [▶︎ eric.mp3](voices/eric.mp3) | Male, American, smooth | 163 Hz |
+| **nikhil** | [▶︎ nikhil.mp3](voices/nikhil.mp3) | Male, Indian English, warm baritone | 162 Hz |
+| **akshay** | [▶︎ akshay.mp3](voices/akshay.mp3) | Male, Indian English, deep and calm | 127 Hz |
+| **bunty** | [▶︎ bunty.mp3](voices/bunty.mp3) | Male, Indian English and Hindi, punchy | 152 Hz |
+| **lokesh** | [▶︎ lokesh.mp3](voices/lokesh.mp3) | Male, Indian English, husky | 205 Hz |
 
-🎧 **[The first six, one after another](https://sunainuxdesigner-web.github.io/product-focus-videos/voices/all-six.mp3)** · 🎧 **[The eleven hook voices, one after another](https://sunainuxdesigner-web.github.io/product-focus-videos/voices/all-hook-voices.mp3)** · voice IDs and setup: [voices/README.md](voices/README.md)
+🎧 **[The first six, one after another](voices/all-six.mp3)** · 🎧 **[The eleven hook voices, one after another](voices/all-hook-voices.mp3)** · voice IDs and setup: [voices/README.md](voices/README.md)
 
 ### Switching and costs
 

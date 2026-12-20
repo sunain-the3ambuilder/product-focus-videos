@@ -1,6 +1,6 @@
 # Get started with Product Focus Videos
 
-You've installed the skills (`./install.sh` or the one-line curl). Open **Claude Code** or **Codex** **inside your product's folder** (the repo of the app the videos are about), then paste one of the prompts below.
+You've installed the skills (`./install.sh` or the one-line install). Open **Claude Code** or **Codex** **inside your product's folder** (the repo of the app the videos are about), then paste one of the prompts below.
 
 **Claude does the work itself:**
 
@@ -21,7 +21,7 @@ Open Claude Code (or Codex) in your product's folder and paste:
 
 ```
 Install the Product Focus Videos skills from https://github.com/sunainuxdesigner-web/product-focus-videos
-Run its one-line installer: curl -fsSL https://raw.githubusercontent.com/sunainuxdesigner-web/product-focus-videos/main/install.sh | bash -s -- --yes --start none
+Run its one-line installer: gh api repos/sunainuxdesigner-web/product-focus-videos/contents/install.sh -H "Accept: application/vnd.github.raw" | bash -s -- --yes --start none
 Then tell me what it installed and which video tools are missing (and how to get them).
 After that, use the product-focus-videos skill: read it, look at the product in this folder, and ask me your first questions before making anything.
 ```

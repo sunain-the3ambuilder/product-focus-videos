@@ -7,7 +7,7 @@ Generated from `skills/`. Upload this to a chat that cannot load skills, then pa
 
 # Get started with Product Focus Videos
 
-You've installed the skills (`./install.sh` or the one-line curl). Open **Claude Code** or **Codex** **inside your product's folder** (the repo of the app the videos are about), then paste one of the prompts below.
+You've installed the skills (`./install.sh` or the one-line install). Open **Claude Code** or **Codex** **inside your product's folder** (the repo of the app the videos are about), then paste one of the prompts below.
 
 **Claude does the work itself:**
 
@@ -28,7 +28,7 @@ Open Claude Code (or Codex) in your product's folder and paste:
 
 ```
 Install the Product Focus Videos skills from https://github.com/sunainuxdesigner-web/product-focus-videos
-Run its one-line installer: curl -fsSL https://raw.githubusercontent.com/sunainuxdesigner-web/product-focus-videos/main/install.sh | bash -s -- --yes --start none
+Run its one-line installer: gh api repos/sunainuxdesigner-web/product-focus-videos/contents/install.sh -H "Accept: application/vnd.github.raw" | bash -s -- --yes --start none
 Then tell me what it installed and which video tools are missing (and how to get them).
 After that, use the product-focus-videos skill: read it, look at the product in this folder, and ask me your first questions before making anything.
 ```
@@ -2420,7 +2420,7 @@ Native iOS/Swift skills, product-code skills, `awwwards-*` (web references only;
 3. **The founder picks.** Record the voice_id, model and settings (pitch, speed) in the brain. Never pick silently, and never reuse another product's character voice.
 4. **One take per line.** Re-take only for a pronunciation error.
 
-Free option: the pack's **local voices**: twenty original Kokoro-82M blends that run on the user's computer, with no account and no credits, and are fine for commercial use (Apache 2.0). They are listed in `voices.json` under `local`, with a role, pitch and sample for each (`voices/all-local-voices.mp3` plays them all). Pick by role: `granite` deep hook, `harbor` warm narrator, `flint` punchy hook, `sprint` young and energetic, `porter` conversational, `sable` smooth and calm, `marigold` bright female, `juniper` mature female, `zinnia` energetic female, `tarang` Indian English narrator, `tarang-hi` Hindi and Hinglish, `saanjh` Indian English female, `rang` Indian English creator, `toofan` punchy Indian English and Hindi, `megh` warm baritone, `dhuan` husky documentary, `nadi` calm narrator, `sutra` clear teacher, `shikhar` confident tech voice, `kesar` energetic Indian English female. Tell the user which voices are open source (free) and which are ElevenLabs (credits, paid plan for business) when you offer a choice; https://sunainuxdesigner-web.github.io/product-focus-videos/voices/listen.html plays them all.
+Free option: the pack's **local voices**: twenty original Kokoro-82M blends that run on the user's computer, with no account and no credits, and are fine for commercial use (Apache 2.0). They are listed in `voices.json` under `local`, with a role, pitch and sample for each (`voices/all-local-voices.mp3` plays them all). Pick by role: `granite` deep hook, `harbor` warm narrator, `flint` punchy hook, `sprint` young and energetic, `porter` conversational, `sable` smooth and calm, `marigold` bright female, `juniper` mature female, `zinnia` energetic female, `tarang` Indian English narrator, `tarang-hi` Hindi and Hinglish, `saanjh` Indian English female, `rang` Indian English creator, `toofan` punchy Indian English and Hindi, `megh` warm baritone, `dhuan` husky documentary, `nadi` calm narrator, `sutra` clear teacher, `shikhar` confident tech voice, `kesar` energetic Indian English female. Tell the user which voices are open source (free) and which are ElevenLabs (credits, paid plan for business) when you offer a choice; `voices/listen.html` in the repo plays them all.
 
 - **Make a line:** `python local-voices/say.py "<line>" <voice> <out.mp3>` from the repo checkout (`--list` shows them; `--speed 0.9` slows one down).
 - **If `local-voices/` isn't on the computer** (the installer copies only the skills), ask before downloading, then fetch only that folder: `git clone --depth 1 --filter=blob:none --sparse https://github.com/sunainuxdesigner-web/product-focus-videos ~/product-focus-voices && git -C ~/product-focus-voices sparse-checkout set local-voices voices`. Setup (a Python 3.10–3.12 venv, about 1 GB, plus a 330 MB model on first use) is in `local-voices/README.md`; state the size and ask first.

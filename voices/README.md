@@ -2,7 +2,7 @@
 
 **37 voices: 20 open source and 17 from ElevenLabs.** The file name tells you which is which: **`local-` files are open source** (free, on your computer, fine for commercial use); every other voice is **ElevenLabs** (your own account, its terms).
 
-**▶︎ [Play them all on one page](https://OWNER.github.io/product-focus-videos/voices/listen.html).** Clicking an MP3 in this folder on GitHub downloads it instead.
+**▶︎ [Play them all on one page](listen.html)** (clone the repo first, then open the file in your browser)**.** Clicking an MP3 in this folder on GitHub downloads it instead.
 
 ## ElevenLabs voices
 

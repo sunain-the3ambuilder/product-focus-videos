@@ -130,7 +130,7 @@ for s in $(ls skills); do
   check "START-PROMPT.md or README has a prompt for $s" "grep -q '$s' START-PROMPT.md || grep -q '$s' README.md"
   check "all-in-one file includes $s" "grep -q 'name: $s' PRODUCT-FOCUS-VIDEOS-ALL-IN-ONE.md"
 done
-check "README has the one-line install" "grep -q 'install.sh | bash' README.md"
+check "README has the one-line install" "grep -q 'contents/install.sh' README.md"
 check "README explains websites and mobile apps" "grep -qi 'website or web app' README.md && grep -qi 'mobile app' README.md"
 check "LICENSE keeps the likeness and voice exclusions" "grep -q \"author's likeness\" LICENSE && grep -q 'ElevenLabs' LICENSE"
 
