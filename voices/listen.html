@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product Focus Videos: voices</title>
+<style>
+:root{--bg:#F6F1E8;--ink:#141414;--mut:#5d574d;--card:#fffdf8;--line:#ddd4c3;--os:#176b3a;--el:#1f4fa8}
+@media(prefers-color-scheme:dark){:root{--bg:#171512;--ink:#f4efe6;--mut:#b5ac9d;--card:#211e1a;--line:#3a352d;--os:#6fd197;--el:#8fb4ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:32px 16px 64px}h1{margin:0 0 8px;font-size:30px;line-height:1.2}h2{margin:36px 0 4px;font-size:21px}
+p{margin:4px 0 14px;max-width:70ch;color:var(--mut)}a{color:inherit}.f{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+button{font:inherit;padding:8px 14px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}button:focus-visible{outline:3px solid var(--el);outline-offset:2px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}.c b{font-size:18px}
+.t{float:right;font-size:13px;font-weight:600}.os .t{color:var(--os)}.el .t{color:var(--el)}
+.c div{font-size:14px;color:var(--mut)}audio{width:100%;height:38px;margin-top:10px}[hidden]{display:none!important}
+</style></head><body><main>
+<h1>Pick a voice</h1>
+<p>Press play, then tell Claude the name: “Use granite”.</p>
+<div class="f" id="f"></div>
+<section id="os"><h2>Open source: free</h2><p>They run on your own computer, with no account and no credits. Fine for business videos (Apache 2.0).</p><div class="g"></div></section>
+<section id="el"><h2>ElevenLabs: your own account</h2><p>They use credits from your ElevenLabs plan. The free plan is non-commercial, so business videos need a paid plan.</p><div class="g"></div></section>
+</main><script>
+const V={os:[
+{"f": "local-granite.mp3", "n": "granite", "r": "Deep, firm male hook voice (American)", "b": "Bold reel hooks (deepest)", "p": 110, "g": "male", "a": "American"},
+{"f": "local-harbor.mp3", "n": "harbor", "r": "Deep, warm male narrator (American)", "b": "Deep narration, faceless reels, launch videos", "p": 118, "g": "male", "a": "American"},
+{"f": "local-flint.mp3", "n": "flint", "r": "Punchy male hook voice (American)", "b": "Fast, punchy reel hooks", "p": 123, "g": "male", "a": "American"},
+{"f": "local-sprint.mp3", "n": "sprint", "r": "Young, energetic male (American)", "b": "Reels and Shorts with energy", "p": 124, "g": "male", "a": "American"},
+{"f": "local-porter.mp3", "n": "porter", "r": "Natural, conversational male (American)", "b": "Conversational explainers", "p": 129, "g": "male", "a": "American"},
+{"f": "local-sable.mp3", "n": "sable", "r": "Smooth, calm male (American)", "b": "Calm product videos", "p": 163, "g": "male", "a": "American"},
+{"f": "local-marigold.mp3", "n": "marigold", "r": "Bright, warm female (American)", "b": "Friendly product videos", "p": 193, "g": "female", "a": "American"},
+{"f": "local-juniper.mp3", "n": "juniper", "r": "Mature, reassuring female (American)", "b": "Trustworthy product films, investor videos", "p": 172, "g": "female", "a": "American"},
+{"f": "local-zinnia.mp3", "n": "zinnia", "r": "Energetic female (American)", "b": "Upbeat reels and promos", "p": 184, "g": "female", "a": "American"},
+{"f": "local-tarang.mp3", "n": "tarang", "r": "Indian English male narrator (English text, Indian timbre)", "b": "Indian English narration", "p": 126, "g": "male", "a": "Indian"},
+{"f": "local-tarang-hi.mp3", "n": "tarang-hi", "r": "Hindi / Hinglish male narrator (Hindi G2P, write Hindi in Devanagari)", "b": "Hindi and Hinglish lines", "p": 123, "g": "male", "a": "Indian"},
+{"f": "local-saanjh.mp3", "n": "saanjh", "r": "Indian English / Hinglish female (bright, friendly)", "b": "Indian English and Hinglish reels", "p": 198, "g": "female", "a": "Indian"},
+{"f": "local-rang.mp3", "n": "rang", "r": "Charismatic creator, male (Indian English)", "b": "Creator reels with personality", "p": 154, "g": "male", "a": "Indian"},
+{"f": "local-toofan.mp3", "n": "toofan", "r": "Punchy male (Indian English and Hindi)", "b": "Punchy reels, Hindi and Hinglish skits", "p": 154, "g": "male", "a": "Indian"},
+{"f": "local-megh.mp3", "n": "megh", "r": "Warm baritone, male (Indian English)", "b": "Cinematic narration, trailers", "p": 157, "g": "male", "a": "Indian"},
+{"f": "local-dhuan.mp3", "n": "dhuan", "r": "Husky documentary male (Indian English)", "b": "Documentary narration", "p": 178, "g": "male", "a": "Indian"},
+{"f": "local-nadi.mp3", "n": "nadi", "r": "Calm narrator, male (Indian English)", "b": "Calm narration, investor videos", "p": 158, "g": "male", "a": "Indian"},
+{"f": "local-sutra.mp3", "n": "sutra", "r": "Clear teacher, male (Indian English)", "b": "Step-by-step explainers", "p": 157, "g": "male", "a": "Indian"},
+{"f": "local-shikhar.mp3", "n": "shikhar", "r": "Confident tech voice, male (Indian English)", "b": "Tech, AI and launch videos", "p": 167, "g": "male", "a": "Indian"},
+{"f": "local-kesar.mp3", "n": "kesar", "r": "Energetic female (Indian English)", "b": "Reels and energetic promos", "p": 232, "g": "female", "a": "Indian"}
+],el:[
+{"f": "ameya.mp3", "n": "ameya", "r": "Energetic, Indian Social Media (Indian English)", "b": "Reels and energetic promos", "p": null, "g": "female", "a": "Indian"},
+{"f": "aryan.mp3", "n": "aryan", "r": "Clear Indian English Teacher (Indian English)", "b": "Step-by-step explainers, Hinglish", "p": null, "g": "male", "a": "Indian"},
+{"f": "deepak.mp3", "n": "deepak", "r": "Confident Indian AI & Tech Expert (Indian English)", "b": "Tech, AI and launch videos", "p": null, "g": "male", "a": "Indian"},
+{"f": "mayur.mp3", "n": "mayur", "r": "Clear Indian English Narrator (Indian English)", "b": "Calm narration, investor videos", "p": null, "g": "male", "a": "Indian"},
+{"f": "bella.mp3", "n": "bella", "r": "Professional, Bright, Warm (American)", "b": "Bright, friendly product videos", "p": null, "g": "female", "a": "American"},
+{"f": "sarah.mp3", "n": "sarah", "r": "Mature, Reassuring, Confident (American)", "b": "Trustworthy product films, investor videos", "p": null, "g": "female", "a": "American"},
+{"f": "bismil.mp3", "n": "bismil", "r": "Charismatic Engaging Creator (Indian English)", "b": "Creator reels with personality; the intro reel voice", "p": 159, "g": "male", "a": "Indian"},
+{"f": "brian.mp3", "n": "brian", "r": "Deep, Resonant and Comforting (American)", "b": "Deep, warm narration; faceless reels", "p": 117, "g": "male", "a": "American"},
+{"f": "adam.mp3", "n": "adam", "r": "Dominant, Firm (American)", "b": "The deepest default voice; bold hooks", "p": 112, "g": "male", "a": "American"},
+{"f": "ian.mp3", "n": "ian", "r": "Deep, Punchy Social Hook (American)", "b": "Punchy, fast reel hooks", "p": 121, "g": "male", "a": "American"},
+{"f": "liam.mp3", "n": "liam", "r": "Energetic, Social Media Creator (American)", "b": "Young, energetic reels and shorts", "p": 125, "g": "male", "a": "American"},
+{"f": "chris.mp3", "n": "chris", "r": "Charming, Down-to-Earth (American)", "b": "Natural, conversational explainers", "p": 131, "g": "male", "a": "American"},
+{"f": "eric.mp3", "n": "eric", "r": "Smooth, Trustworthy (American)", "b": "Smooth, calm product videos", "p": 163, "g": "male", "a": "American"},
+{"f": "nikhil.mp3", "n": "nikhil", "r": "Deep, Warm baritone (Indian English)", "b": "Cinematic narration, trailers", "p": 162, "g": "male", "a": "Indian"},
+{"f": "akshay.mp3", "n": "akshay", "r": "Deep, Calm and Composed (Indian English)", "b": "Relaxed, deep reels and podcasts", "p": 127, "g": "male", "a": "Indian"},
+{"f": "bunty.mp3", "n": "bunty", "r": "Punchy, Crisp and Reel King (Indian English / Hindi)", "b": "Punchy reels, Hindi and Hinglish skits", "p": 152, "g": "male", "a": "Indian"},
+{"f": "lokesh.mp3", "n": "lokesh", "r": "Deep, Husky Narrator (Indian English)", "b": "Steady documentary narration", "p": 205, "g": "male", "a": "Indian"}
+]};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
+for(const k in V)for(const v of V[k]){
+  const c=el('article','c '+k);c.dataset.g=v.g;c.dataset.a=v.a;
+  c.append(el('span','t',k=='os'?'Open source':'ElevenLabs'),el('b','',v.n),el('div','',v.r),el('div','','Good for: '+v.b+(v.p?' · '+v.p+' Hz':'')));
+  const a=el('audio');a.controls=true;a.preload='none';a.src=v.f;a.setAttribute('aria-label',v.n);c.append(a);
+  document.querySelector('#'+k+' .g').append(c)}
+document.addEventListener('play',e=>document.querySelectorAll('audio').forEach(a=>a!==e.target&&a.pause()),true);
+const F={All:()=>1,'Open source':c=>c.classList.contains('os'),ElevenLabs:c=>c.classList.contains('el'),Indian:c=>c.dataset.a=='Indian',American:c=>c.dataset.a=='American',Women:c=>c.dataset.g=='female',Men:c=>c.dataset.g=='male'};
+for(const n in F){const b=el('button','',n);b.setAttribute('aria-pressed',n=='All');b.onclick=()=>{
+  f.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));
+  document.querySelectorAll('.c').forEach(c=>c.hidden=!F[n](c));
+  for(const k in V)document.getElementById(k).hidden=!document.querySelector('#'+k+' .c:not([hidden])')};f.append(b)}
+</script></body></html>

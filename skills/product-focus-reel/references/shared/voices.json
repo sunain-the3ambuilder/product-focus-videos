@@ -1,5 +1,5 @@
 {
-  "_note": "Starter voice roster (ElevenLabs, model eleven_v4). Listen to each one in the repo's voices/ folder (voices/<name>.mp3; the eleven 'hook' voices all read the same line, so voices/all-hook-voices.mp3 compares them side by side), then pick by name in the kickoff or in a brief's Voice: line. sarah, bella, brian, adam, liam, chris and eric are ElevenLabs default voices, so every account has them. The others are from the ElevenLabs Voice Library: if creative_list_voices doesn't show one, search its voice_id or label, or pick the closest voice the account has. pitch_hz is the measured median pitch of the sample (lower = deeper). Copy this file to video-brain/voices.json and change it freely: add your own voices, remove these, set a default. The 'local' voices are free: twelve original Kokoro-82M blends that run on the user's computer (Apache 2.0, no account, no credits, fine for commercial use). Make a line with: python local-voices/say.py \"text\" <name> out.mp3 (setup in local-voices/README.md). Listen to voices/all-local-voices.mp3.",
+  "_note": "Starter voice roster (ElevenLabs, model eleven_v4). Listen to each one in the repo's voices/ folder (voices/<name>.mp3; the eleven 'hook' voices all read the same line, so voices/all-hook-voices.mp3 compares them side by side), then pick by name in the kickoff or in a brief's Voice: line. sarah, bella, brian, adam, liam, chris and eric are ElevenLabs default voices, so every account has them. The others are from the ElevenLabs Voice Library: if creative_list_voices doesn't show one, search its voice_id or label, or pick the closest voice the account has. pitch_hz is the measured median pitch of the sample (lower = deeper). Copy this file to video-brain/voices.json and change it freely: add your own voices, remove these, set a default. The 'local' voices are free: twenty original Kokoro-82M blends that run on the user's computer (Apache 2.0, no account, no credits, fine for commercial use). Make a line with: python local-voices/say.py \"text\" <name> out.mp3 (setup in local-voices/README.md). Listen to voices/all-local-voices.mp3, or open voices/listen.html to play every voice. To use your own voice, see local-voices/clone/.",
   "default": null,
   "model_id": "eleven_v4",
   "voices": {
@@ -276,6 +276,86 @@
         "pitch_hz": 198,
         "recipe": "local-voices/voices/saanjh.json",
         "sample": "voices/local-saanjh.mp3"
+      },
+      "rang": {
+        "engine": "kokoro",
+        "role": "Charismatic creator, male (Indian English)",
+        "gender": "male",
+        "accent": "Indian English / Hindi",
+        "best_for": "Creator reels with personality",
+        "pitch_hz": 154,
+        "recipe": "local-voices/voices/rang.json",
+        "sample": "voices/local-rang.mp3"
+      },
+      "toofan": {
+        "engine": "kokoro",
+        "role": "Punchy male (Indian English and Hindi)",
+        "gender": "male",
+        "accent": "Indian English / Hindi",
+        "best_for": "Punchy reels, Hindi and Hinglish skits",
+        "pitch_hz": 154,
+        "recipe": "local-voices/voices/toofan.json",
+        "sample": "voices/local-toofan.mp3"
+      },
+      "megh": {
+        "engine": "kokoro",
+        "role": "Warm baritone, male (Indian English)",
+        "gender": "male",
+        "accent": "Indian English",
+        "best_for": "Cinematic narration, trailers",
+        "pitch_hz": 157,
+        "recipe": "local-voices/voices/megh.json",
+        "sample": "voices/local-megh.mp3"
+      },
+      "dhuan": {
+        "engine": "kokoro",
+        "role": "Husky documentary male (Indian English)",
+        "gender": "male",
+        "accent": "Indian English / Hindi",
+        "best_for": "Documentary narration",
+        "pitch_hz": 178,
+        "recipe": "local-voices/voices/dhuan.json",
+        "sample": "voices/local-dhuan.mp3"
+      },
+      "nadi": {
+        "engine": "kokoro",
+        "role": "Calm narrator, male (Indian English)",
+        "gender": "male",
+        "accent": "Indian English",
+        "best_for": "Calm narration, investor videos",
+        "pitch_hz": 158,
+        "recipe": "local-voices/voices/nadi.json",
+        "sample": "voices/local-nadi.mp3"
+      },
+      "sutra": {
+        "engine": "kokoro",
+        "role": "Clear teacher, male (Indian English)",
+        "gender": "male",
+        "accent": "Indian English / Hindi",
+        "best_for": "Step-by-step explainers",
+        "pitch_hz": 157,
+        "recipe": "local-voices/voices/sutra.json",
+        "sample": "voices/local-sutra.mp3"
+      },
+      "shikhar": {
+        "engine": "kokoro",
+        "role": "Confident tech voice, male (Indian English)",
+        "gender": "male",
+        "accent": "Indian English",
+        "best_for": "Tech, AI and launch videos",
+        "pitch_hz": 167,
+        "recipe": "local-voices/voices/shikhar.json",
+        "sample": "voices/local-shikhar.mp3"
+      },
+      "kesar": {
+        "engine": "kokoro",
+        "role": "Energetic female (Indian English)",
+        "gender": "female",
+        "accent": "Indian English",
+        "best_for": "Reels and energetic promos",
+        "pitch_hz": 232,
+        "recipe": "local-voices/voices/kesar.json",
+        "sample": "voices/local-kesar.mp3"
       }
     }
   }

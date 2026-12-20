@@ -123,7 +123,7 @@ Claude generates every voice line itself, using the first of these that's availa
 
 1. **A voice connector** in the tool (for example ElevenLabs).
 2. **An API key** in the environment (`ELEVENLABS_API_KEY`, `OPENAI_API_KEY`).
-3. **A local free voice:** the pack's local voices (`granite`, `harbor`, `marigold`, `tarang` and eight more; see `voices.json` → `local`), made with `local-voices/say.py`.
+3. **A local free voice:** the pack's local voices (`granite`, `harbor`, `marigold`, `tarang` and sixteen more; see `voices.json` → `local`), made with `local-voices/say.py`.
 
 **The voice comes from:**
 

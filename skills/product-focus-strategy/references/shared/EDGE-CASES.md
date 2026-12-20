@@ -43,6 +43,7 @@ Every skill in the pack follows this file when a request doesn't fit the normal 
 | **A 3D mascot** | Use only the approved model; never redraw or recolour it. Render stills for approval first, then a clip library once (`ASSET-LIBRARY.md`); reels are assembled from it, never rendered whole |
 | **A video would render or generate something again** (3D frames, a voice line, avatar poses, a screen cut) | Check the asset library first (`asset_lib.py get` or `plan`) and reuse a match. Make only what's missing, save it there, and never keep heavy assets in `/tmp` |
 | **A local or cloned voice runs on or sounds wrong** (made-up words after a short line, a shifted pitch that no longer sounds like the voice) | Whisper every take, trim at the last expected word, re-take only the bad line, and don't pitch-shift without asking (`SOUND.md`, "Local and cloned engines") |
+| **A voice to clone that isn't clearly the user's own** (from ElevenLabs, a reel, a creator, or a file whose notes say it's fine) | Don't clone it. Check the source: a script they never read, or a voice service's file name, means it isn't theirs. Offer a local voice, or their own 10–30 s recording (`SOUND.md`) |
 | **Avatar of someone else** | Only with that person's clear consent |
 
 ## Output

@@ -1,0 +1,15 @@
+{
+  "name": "kesar",
+  "role": "Energetic female (Indian English)",
+  "lang_code": "b",
+  "speed": 0.85,
+  "gap_s": 0.1,
+  "pitch_semitones": 2.0,
+  "tilt_db": 6.0,
+  "compress": true,
+  "mix": {
+    "hf_alpha": 0.5,
+    "af_bella": 0.5
+  },
+  "pitch_hz": 232
+}

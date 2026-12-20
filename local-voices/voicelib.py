@@ -4,7 +4,7 @@ Each voice is a recipe in voices/<name>.json: a weighted mix of Kokoro's own voi
 and a language. The blend is a weighted average of the voicepacks' style tensors, computed on the
 fly from the pinned Kokoro release, so the repo ships no model weights and no binary files.
 """
-import json, pathlib, subprocess, tempfile
+import json, pathlib, re, subprocess, tempfile
 import numpy as np
 import soundfile as sf
 import torch
@@ -54,16 +54,45 @@ def _pipeline(lang_code):
     return _pipes[lang_code]
 
 
+def _ffmpeg(audio, chain):
+    out = subprocess.run(
+        ["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
+         "-af", chain, "-f", "f32le", "-ar", str(SR), "-"],
+        input=audio.astype(np.float32).tobytes(), capture_output=True, check=True).stdout
+    return np.frombuffer(out, dtype=np.float32)
+
+
 def shift_pitch(audio, semitones):
     """Small pitch nudge that keeps duration (ffmpeg resample + time-stretch)."""
     if not semitones:
         return audio
     ratio = 2 ** (semitones / 12)
-    out = subprocess.run(
-        ["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
-         "-af", f"asetrate={SR * ratio:.3f},aresample={SR},atempo={1 / ratio:.6f}", "-f", "f32le", "-"],
-        input=audio.astype(np.float32).tobytes(), capture_output=True, check=True).stdout
-    return np.frombuffer(out, dtype=np.float32)
+    return _ffmpeg(audio, f"asetrate={SR * ratio:.3f},aresample={SR},atempo={1 / ratio:.6f}")
+
+
+def shape_tone(audio, tilt_db, compress):
+    """Optional finish: tilt_db brightens (+) or darkens (-) the voice; compress evens out loud and quiet words."""
+    chain = []
+    if tilt_db:
+        chain.append(f"treble=g={tilt_db}:f=3000")
+    if compress:
+        chain.append("acompressor=threshold=-24dB:ratio=3:attack=8:release=120:makeup=1.5")
+    if not chain:
+        return audio
+    return _ffmpeg(audio, ",".join(chain + ["alimiter=limit=0.95:level=false"]))
+
+
+def sentences(text):
+    return [t for t in re.split(r"(?<=[.!?।…])\s+", text.strip()) if t]
+
+
+def trim(audio, floor=0.01, pad=0.03):
+    """Cut the silence at both ends, keeping a few milliseconds."""
+    loud = np.flatnonzero(np.abs(audio) > floor * max(np.abs(audio).max(), 1e-6))
+    if not len(loud):
+        return audio
+    n = int(pad * SR)
+    return audio[max(0, loud[0] - n):loud[-1] + n]
 
 
 def synth(text, voice, speed=None):
@@ -71,8 +100,17 @@ def synth(text, voice, speed=None):
     r = load_recipe(voice)
     pack = blend(r["mix"])
     pipe = _pipeline(r["lang_code"])
-    chunks = [a for _, _, a in pipe(text, voice=pack, speed=speed or r.get("speed", 1.0)) if a is not None]
-    return shift_pitch(torch.cat(chunks).numpy(), r.get("pitch_semitones", 0))
+
+    def say(t):
+        return torch.cat([a for _, _, a in pipe(t, voice=pack, speed=speed or r.get("speed", 1.0)) if a is not None]).numpy()
+
+    if "gap_s" in r:  # a fixed pause between sentences
+        gap = np.zeros(int(r["gap_s"] * SR), np.float32)
+        parts = [trim(say(t)) for t in sentences(text)]
+        audio = np.concatenate([x for p in parts for x in (p, gap)][:-1])
+    else:
+        audio = say(text)
+    return shape_tone(shift_pitch(audio, r.get("pitch_semitones", 0)), r.get("tilt_db", 0), r.get("compress", False))
 
 
 def write(audio, out):

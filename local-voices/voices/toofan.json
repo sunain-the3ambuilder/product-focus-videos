@@ -1,0 +1,14 @@
+{
+  "name": "toofan",
+  "role": "Punchy male (Indian English and Hindi)",
+  "lang_code": "h",
+  "speed": 0.92,
+  "gap_s": 0.5,
+  "pitch_semitones": 1.78,
+  "tilt_db": 6.0,
+  "mix": {
+    "hm_omega": 0.5,
+    "am_eric": 0.5
+  },
+  "pitch_hz": 154
+}

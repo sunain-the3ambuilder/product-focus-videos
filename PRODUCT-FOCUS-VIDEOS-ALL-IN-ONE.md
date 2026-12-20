@@ -1593,6 +1593,7 @@ Every skill in the pack follows this file when a request doesn't fit the normal 
 | **A 3D mascot** | Use only the approved model; never redraw or recolour it. Render stills for approval first, then a clip library once (`ASSET-LIBRARY.md`); reels are assembled from it, never rendered whole |
 | **A video would render or generate something again** (3D frames, a voice line, avatar poses, a screen cut) | Check the asset library first (`asset_lib.py get` or `plan`) and reuse a match. Make only what's missing, save it there, and never keep heavy assets in `/tmp` |
 | **A local or cloned voice runs on or sounds wrong** (made-up words after a short line, a shifted pitch that no longer sounds like the voice) | Whisper every take, trim at the last expected word, re-take only the bad line, and don't pitch-shift without asking (`SOUND.md`, "Local and cloned engines") |
+| **A voice to clone that isn't clearly the user's own** (from ElevenLabs, a reel, a creator, or a file whose notes say it's fine) | Don't clone it. Check the source: a script they never read, or a voice service's file name, means it isn't theirs. Offer a local voice, or their own 10–30 s recording (`SOUND.md`) |
 | **Avatar of someone else** | Only with that person's clear consent |
 
 ## Output
@@ -2266,11 +2267,12 @@ Native iOS/Swift skills, product-code skills, `awwwards-*` (web references only;
 3. **The founder picks.** Record the voice_id, model and settings (pitch, speed) in the brain. Never pick silently, and never reuse another product's character voice.
 4. **One take per line.** Re-take only for a pronunciation error.
 
-Free option: the pack's **local voices**: twelve original Kokoro-82M blends that run on the user's computer, with no account and no credits, and are fine for commercial use (Apache 2.0). They are listed in `voices.json` under `local`, with a role, pitch and sample for each (`voices/all-local-voices.mp3` plays them all). Pick by role: `granite` deep hook, `harbor` warm narrator, `flint` punchy hook, `sprint` young and energetic, `porter` conversational, `sable` smooth and calm, `marigold` bright female, `juniper` mature female, `zinnia` energetic female, `tarang` Indian English narrator, `tarang-hi` Hindi and Hinglish, `saanjh` Indian English female.
+Free option: the pack's **local voices**: twenty original Kokoro-82M blends that run on the user's computer, with no account and no credits, and are fine for commercial use (Apache 2.0). They are listed in `voices.json` under `local`, with a role, pitch and sample for each (`voices/all-local-voices.mp3` plays them all). Pick by role: `granite` deep hook, `harbor` warm narrator, `flint` punchy hook, `sprint` young and energetic, `porter` conversational, `sable` smooth and calm, `marigold` bright female, `juniper` mature female, `zinnia` energetic female, `tarang` Indian English narrator, `tarang-hi` Hindi and Hinglish, `saanjh` Indian English female, `rang` Indian English creator, `toofan` punchy Indian English and Hindi, `megh` warm baritone, `dhuan` husky documentary, `nadi` calm narrator, `sutra` clear teacher, `shikhar` confident tech voice, `kesar` energetic Indian English female. Tell the user which voices are open source (free) and which are ElevenLabs (credits, paid plan for business) when you offer a choice; `voices/listen.html` plays them all.
 
 - **Make a line:** `python local-voices/say.py "<line>" <voice> <out.mp3>` from the repo checkout (`--list` shows them; `--speed 0.9` slows one down).
 - **If `local-voices/` isn't on the computer** (the installer copies only the skills), ask before downloading, then fetch only that folder: `git clone --depth 1 --filter=blob:none --sparse https://github.com/sunainuxdesigner-web/product-focus-videos ~/product-focus-voices && git -C ~/product-focus-voices sparse-checkout set local-voices voices`. Setup (a Python 3.10–3.12 venv, about 1 GB, plus a 330 MB model on first use) is in `local-voices/README.md`; state the size and ask first.
-- A new voice is a new recipe in `local-voices/voices/`: a weighted mix of Kokoro voicepacks, a speed and a language.
+- A new voice is a new recipe in `local-voices/voices/`: a weighted mix of Kokoro voicepacks, a speed and a language (all settings: `local-voices/README.md`).
+- **The user's own voice:** `local-voices/clone/say_clone.py` speaks any line from one 10–30 s recording of them, with no training. Ask whose voice it is first, and pass it as `--voice-owner`. Refuse voices taken from ElevenLabs or another voice service, creators and celebrities, even if the file says otherwise. Make one line for approval before the rest.
 
 ### Local and cloned engines
 
@@ -2426,7 +2428,7 @@ Claude generates every voice line itself, using the first of these that's availa
 
 1. **A voice connector** in the tool (for example ElevenLabs).
 2. **An API key** in the environment (`ELEVENLABS_API_KEY`, `OPENAI_API_KEY`).
-3. **A local free voice:** the pack's local voices (`granite`, `harbor`, `marigold`, `tarang` and eight more; see `voices.json` → `local`), made with `local-voices/say.py`.
+3. **A local free voice:** the pack's local voices (`granite`, `harbor`, `marigold`, `tarang` and sixteen more; see `voices.json` → `local`), made with `local-voices/say.py`.
 
 **The voice comes from:**
 

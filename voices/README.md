@@ -1,5 +1,11 @@
 # Voice samples
 
+**37 voices: 20 open source and 17 from ElevenLabs.** The file name tells you which is which: **`local-` files are open source** (free, on your computer, fine for commercial use); every other voice is **ElevenLabs** (your own account, its terms).
+
+**To play them:** clone the repo and open [`listen.html`](listen.html) in a browser. GitHub can't play MP3s, so clicking one here downloads it.
+
+## ElevenLabs voices
+
 Seventeen ElevenLabs voices the skills offer as a starting point. Click a file to listen. `all-six.mp3` plays the first six one after another, and `all-hook-voices.mp3` plays the other eleven, all reading the same reel hook, so you can compare them side by side.
 
 | Name | Sample | Sounds like | Good for | voice_id |
@@ -39,9 +45,9 @@ Pitch is the measured median of each sample: lower is deeper. A deep male reel v
 - You don't have to use these. Name any voice you like, use your own recorded voice, or pick one of the free local voices below and spend no credits.
 - **Posting rules:** ElevenLabs' free plan is for non-commercial use and asks for attribution. Use a paid plan before you post a video voiced with any of these for a business.
 
-## Free local voices
+## Open-source voices (free)
 
-Twelve original voices that run on your own computer with [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M): no account, no credits, fine for commercial use. `all-local-voices.mp3` plays them all, reading the same hook line. Setup and recipes: [`../local-voices/README.md`](../local-voices/README.md).
+Twenty original voices that run on your own computer with [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M): no account, no credits, fine for commercial use. `all-local-voices.mp3` plays them all, reading the same hook line. Setup and recipes: [`../local-voices/README.md`](../local-voices/README.md).
 
 | Name | Sample | Sounds like | Good for | Pitch |
 |---|---|---|---|---|
@@ -57,5 +63,15 @@ Twelve original voices that run on your own computer with [Kokoro-82M](https://h
 | **tarang** | [local-tarang.mp3](local-tarang.mp3) | Indian English male narrator (English text, Indian timbre) | Indian English narration | 126 Hz |
 | **tarang-hi** | [local-tarang-hi.mp3](local-tarang-hi.mp3) | Hindi / Hinglish male narrator (Hindi G2P, write Hindi in Devanagari) | Hindi and Hinglish lines | 123 Hz |
 | **saanjh** | [local-saanjh.mp3](local-saanjh.mp3) | Indian English / Hinglish female (bright, friendly) | Indian English and Hinglish reels | 198 Hz |
+| **rang** | [local-rang.mp3](local-rang.mp3) | Charismatic creator, male (Indian English) | Creator reels with personality | 154 Hz |
+| **toofan** | [local-toofan.mp3](local-toofan.mp3) | Punchy male (Indian English and Hindi) | Punchy reels, Hindi and Hinglish skits | 154 Hz |
+| **megh** | [local-megh.mp3](local-megh.mp3) | Warm baritone, male (Indian English) | Cinematic narration, trailers | 157 Hz |
+| **dhuan** | [local-dhuan.mp3](local-dhuan.mp3) | Husky documentary male (Indian English) | Documentary narration | 178 Hz |
+| **nadi** | [local-nadi.mp3](local-nadi.mp3) | Calm narrator, male (Indian English) | Calm narration, investor videos | 158 Hz |
+| **sutra** | [local-sutra.mp3](local-sutra.mp3) | Clear teacher, male (Indian English) | Step-by-step explainers | 157 Hz |
+| **shikhar** | [local-shikhar.mp3](local-shikhar.mp3) | Confident tech voice, male (Indian English) | Tech, AI and launch videos | 167 Hz |
+| **kesar** | [local-kesar.mp3](local-kesar.mp3) | Energetic female (Indian English) | Reels and energetic promos | 232 Hz |
 
 The `local-*.mp3` samples and `all-local-voices.mp3` were made with these voices and are under the Apache 2.0 licence of `local-voices/`, not ElevenLabs' terms.
+
+Want your own voice instead? See [`../local-voices/clone/README.md`](../local-voices/clone/README.md).

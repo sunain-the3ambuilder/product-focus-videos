@@ -1,0 +1,15 @@
+{
+  "name": "sutra",
+  "role": "Clear teacher, male (Indian English)",
+  "lang_code": "h",
+  "speed": 0.92,
+  "gap_s": 0.2,
+  "pitch_semitones": 1.55,
+  "tilt_db": 6.0,
+  "compress": true,
+  "mix": {
+    "hm_psi": 0.7,
+    "hf_beta": 0.3
+  },
+  "pitch_hz": 157
+}

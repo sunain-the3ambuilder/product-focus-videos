@@ -1,0 +1,14 @@
+{
+  "name": "shikhar",
+  "role": "Confident tech voice, male (Indian English)",
+  "lang_code": "b",
+  "speed": 0.97,
+  "gap_s": 0.3,
+  "pitch_semitones": 1.56,
+  "tilt_db": 4.0,
+  "mix": {
+    "hm_psi": 0.7,
+    "hf_alpha": 0.3
+  },
+  "pitch_hz": 167
+}

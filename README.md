@@ -566,7 +566,81 @@ Make a UGC-style video for [product] for [audience]. Ask me your questions first
 
 ## 12 · Voices (listen here)
 
-Claude can generate every voice line itself. There are 17 starter ElevenLabs voices, and [12 free local voices](#free-local-voices-no-account-no-credits) that run on your own computer. Click to listen:
+There are **37 ready voices: 20 open source and 17 from ElevenLabs**. You can also use your own voice. Claude makes every line for you.
+
+| | 🟢 Open source (20) | 🔵 ElevenLabs (17) | 🎙️ Your own voice |
+|---|---|---|---|
+| **Cost** | Free, no limit | Credits from your ElevenLabs plan | Free |
+| **Account** | None | Your own ElevenLabs account | None |
+| **Runs on** | Your computer, offline after setup | ElevenLabs' servers | Your computer |
+| **Videos for a business** | ✅ Yes (Apache 2.0) | Paid plan only | ✅ Yes, if it's you or someone who agreed |
+| **Best at** | Free drafts and finished videos | The most natural, emotional reads | Sounding like you |
+| **How to spot it** | File starts with `local-` | Any other file in `voices/` | Your recording |
+| **Say to Claude** | "Use granite" | "Use bismil" | "Use my own voice" |
+
+**▶︎ To play them all on one page:** clone the repo and open `voices/listen.html`.
+
+```bash
+git clone --depth 1 https://github.com/sunainuxdesigner-web/product-focus-videos
+open product-focus-videos/voices/listen.html      # Windows: start · Linux: xdg-open
+```
+
+GitHub can't play MP3s itself, so the links below download the file.
+
+### Free local voices (no account, no credits)
+
+🟢 **Twenty open-source voices** built on [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M). Each one is an original blend of Kokoro's own voicepacks, tuned for one job. All of them read the same reel hook. A lower pitch is a deeper voice:
+
+| Voice | Listen | Sounds like | Good for | Pitch |
+|---|---|---|---|---|
+| **granite** | [▶︎ local-granite.mp3](voices/local-granite.mp3) | Deep, firm male hook voice (American) | Bold reel hooks (deepest) | 110 Hz |
+| **harbor** | [▶︎ local-harbor.mp3](voices/local-harbor.mp3) | Deep, warm male narrator (American) | Deep narration, faceless reels, launch videos | 118 Hz |
+| **flint** | [▶︎ local-flint.mp3](voices/local-flint.mp3) | Punchy male hook voice (American) | Fast, punchy reel hooks | 123 Hz |
+| **sprint** | [▶︎ local-sprint.mp3](voices/local-sprint.mp3) | Young, energetic male (American) | Reels and Shorts with energy | 124 Hz |
+| **porter** | [▶︎ local-porter.mp3](voices/local-porter.mp3) | Natural, conversational male (American) | Conversational explainers | 129 Hz |
+| **sable** | [▶︎ local-sable.mp3](voices/local-sable.mp3) | Smooth, calm male (American) | Calm product videos | 163 Hz |
+| **marigold** | [▶︎ local-marigold.mp3](voices/local-marigold.mp3) | Bright, warm female (American) | Friendly product videos | 193 Hz |
+| **juniper** | [▶︎ local-juniper.mp3](voices/local-juniper.mp3) | Mature, reassuring female (American) | Trustworthy product films, investor videos | 172 Hz |
+| **zinnia** | [▶︎ local-zinnia.mp3](voices/local-zinnia.mp3) | Energetic female (American) | Upbeat reels and promos | 184 Hz |
+| **tarang** | [▶︎ local-tarang.mp3](voices/local-tarang.mp3) | Indian English male narrator (English text, Indian timbre) | Indian English narration | 126 Hz |
+| **tarang-hi** | [▶︎ local-tarang-hi.mp3](voices/local-tarang-hi.mp3) | Hindi / Hinglish male narrator (Hindi G2P, write Hindi in Devanagari) | Hindi and Hinglish lines | 123 Hz |
+| **saanjh** | [▶︎ local-saanjh.mp3](voices/local-saanjh.mp3) | Indian English / Hinglish female (bright, friendly) | Indian English and Hinglish reels | 198 Hz |
+| **rang** | [▶︎ local-rang.mp3](voices/local-rang.mp3) | Charismatic creator, male (Indian English) | Creator reels with personality | 154 Hz |
+| **toofan** | [▶︎ local-toofan.mp3](voices/local-toofan.mp3) | Punchy male (Indian English and Hindi) | Punchy reels, Hindi and Hinglish skits | 154 Hz |
+| **megh** | [▶︎ local-megh.mp3](voices/local-megh.mp3) | Warm baritone, male (Indian English) | Cinematic narration, trailers | 157 Hz |
+| **dhuan** | [▶︎ local-dhuan.mp3](voices/local-dhuan.mp3) | Husky documentary male (Indian English) | Documentary narration | 178 Hz |
+| **nadi** | [▶︎ local-nadi.mp3](voices/local-nadi.mp3) | Calm narrator, male (Indian English) | Calm narration, investor videos | 158 Hz |
+| **sutra** | [▶︎ local-sutra.mp3](voices/local-sutra.mp3) | Clear teacher, male (Indian English) | Step-by-step explainers | 157 Hz |
+| **shikhar** | [▶︎ local-shikhar.mp3](voices/local-shikhar.mp3) | Confident tech voice, male (Indian English) | Tech, AI and launch videos | 167 Hz |
+| **kesar** | [▶︎ local-kesar.mp3](voices/local-kesar.mp3) | Energetic female (Indian English) | Reels and energetic promos | 232 Hz |
+
+🎧 **[All twenty, one after another](voices/all-local-voices.mp3)** · recipes and licence: [local-voices/README.md](local-voices/README.md)
+
+**Hindi and Hinglish:** use `tarang-hi`, `saanjh`, `rang`, `toofan`, `dhuan` or `sutra`, and write Hindi in Devanagari.
+
+**The easy way:** tell Claude "Use a free local voice" or name one. It asks before it downloads anything.
+
+**By hand** (Python 3.10 to 3.12 and ffmpeg; about 1 GB, plus a 330 MB model the first time):
+
+```bash
+cd product-focus-videos/local-voices
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python say.py --list
+.venv/bin/python say.py "I typed one line, and Claude made all of it." granite hook.mp3
+```
+
+### Make a new voice, or use your own
+
+| You want | Do this | Training needed? |
+|---|---|---|
+| **A new voice nobody else has** | Copy a recipe in `local-voices/voices/`, change the mix, speed and pitch, and listen. [How to blend](local-voices/README.md#make-your-own-voice-by-blending-no-recording-no-training) | No |
+| **Videos in your own voice** | Record 10 to 30 seconds of yourself and run `say_clone.py`. [How to use your own voice](local-voices/clone/README.md) | No |
+
+Only clone your own voice, or the voice of someone who clearly agreed. Never clone an ElevenLabs voice, a creator or a celebrity.
+
+### ElevenLabs voices (your own account)
+
+🔵 **Seventeen starter voices.** Connect ElevenLabs to Claude (its connector, or an `ELEVENLABS_API_KEY`), then name a voice. The free plan is non-commercial and asks for attribution, so use a paid plan for business videos.
 
 | Voice | Listen | Sounds like | Good for |
 |---|---|---|---|
@@ -595,39 +669,15 @@ Claude can generate every voice line itself. There are 17 starter ElevenLabs voi
 
 🎧 **[The first six, one after another](voices/all-six.mp3)** · 🎧 **[The eleven hook voices, one after another](voices/all-hook-voices.mp3)** · voice IDs and setup: [voices/README.md](voices/README.md)
 
-### Free local voices (no account, no credits)
-
-Twelve original voices built on [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M). They run on your own computer, cost nothing, and you can use them in commercial videos (Apache 2.0). Each one is a blend of Kokoro's own voicepacks, tuned for one job. All twelve read the same reel hook:
-
-| Voice | Listen | Sounds like | Good for | Pitch |
-|---|---|---|---|---|
-| **granite** | [▶︎ local-granite.mp3](voices/local-granite.mp3) | Deep, firm male hook voice (American) | Bold reel hooks (deepest) | 110 Hz |
-| **harbor** | [▶︎ local-harbor.mp3](voices/local-harbor.mp3) | Deep, warm male narrator (American) | Deep narration, faceless reels, launch videos | 118 Hz |
-| **flint** | [▶︎ local-flint.mp3](voices/local-flint.mp3) | Punchy male hook voice (American) | Fast, punchy reel hooks | 123 Hz |
-| **sprint** | [▶︎ local-sprint.mp3](voices/local-sprint.mp3) | Young, energetic male (American) | Reels and Shorts with energy | 124 Hz |
-| **porter** | [▶︎ local-porter.mp3](voices/local-porter.mp3) | Natural, conversational male (American) | Conversational explainers | 129 Hz |
-| **sable** | [▶︎ local-sable.mp3](voices/local-sable.mp3) | Smooth, calm male (American) | Calm product videos | 163 Hz |
-| **marigold** | [▶︎ local-marigold.mp3](voices/local-marigold.mp3) | Bright, warm female (American) | Friendly product videos | 193 Hz |
-| **juniper** | [▶︎ local-juniper.mp3](voices/local-juniper.mp3) | Mature, reassuring female (American) | Trustworthy product films, investor videos | 172 Hz |
-| **zinnia** | [▶︎ local-zinnia.mp3](voices/local-zinnia.mp3) | Energetic female (American) | Upbeat reels and promos | 184 Hz |
-| **tarang** | [▶︎ local-tarang.mp3](voices/local-tarang.mp3) | Indian English male narrator (English text, Indian timbre) | Indian English narration | 126 Hz |
-| **tarang-hi** | [▶︎ local-tarang-hi.mp3](voices/local-tarang-hi.mp3) | Hindi / Hinglish male narrator (Hindi G2P, write Hindi in Devanagari) | Hindi and Hinglish lines | 123 Hz |
-| **saanjh** | [▶︎ local-saanjh.mp3](voices/local-saanjh.mp3) | Indian English / Hinglish female (bright, friendly) | Indian English and Hinglish reels | 198 Hz |
-
-🎧 **[All twelve, one after another](voices/all-local-voices.mp3)** · setup, recipes and licence: [local-voices/README.md](local-voices/README.md)
-
-```bash
-cd local-voices && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python say.py "I typed one line, and Claude made all of it." granite hook.mp3
-```
+### Switching and costs
 
 **To switch voices,** just say so: "Use mayur for this one" or "use granite". Claude regenerates the lines and re-mixes.
 
 **Where the voice comes from:**
 
 - **ElevenLabs:** through its Claude connector or an `ELEVENLABS_API_KEY`. The free plan gives 10,000 credits a month; about 13 credits make one second of speech, so a 30 s reel costs roughly 400. Claude tells you the cost first and stays inside your budget.
-- **The local voices** above: free, on your own computer, through `local-voices/say.py`.
-- **Your own recording.**
+- **The open-source voices:** free, on your own computer, through `local-voices/say.py`.
+- **Your own voice:** a recording you read yourself, or your voice cloned on your own computer with `local-voices/clone/`.
 
 ---
 
@@ -717,8 +767,8 @@ product-focus-videos/
 ├── PRODUCT-FOCUS-VIDEOS-ALL-IN-ONE.md everything in one file, for chat-only AIs
 ├── AVATAR-AND-LIP-SYNC.md             the talking-avatar guide: every prompt, every step, fixes
 ├── skills/                            the 13 skills (this is what gets installed)
-├── voices/                            the 17 ElevenLabs voice samples, the 12 local voice samples, README
-├── local-voices/                      the 12 free local voices: recipes, say.py, setup (Apache 2.0)
+├── voices/                            17 ElevenLabs and 20 open-source samples (local-*), listen.html
+├── local-voices/                      the 20 open-source voices: recipes, say.py, and clone/ for your own voice
 ├── tests/                             run.sh (the tests) and scenarios.tsv (every edge case and where it's handled)
 ├── .github/workflows/tests.yml        runs the tests on every push
 ├── media/

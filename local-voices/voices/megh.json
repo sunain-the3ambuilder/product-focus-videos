@@ -1,0 +1,14 @@
+{
+  "name": "megh",
+  "role": "Warm baritone, male (Indian English)",
+  "lang_code": "b",
+  "speed": 0.93,
+  "gap_s": 0.1,
+  "pitch_semitones": 2.0,
+  "tilt_db": 4.0,
+  "mix": {
+    "hm_psi": 0.5,
+    "bm_george": 0.5
+  },
+  "pitch_hz": 157
+}
