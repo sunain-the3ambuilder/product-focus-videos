@@ -41,7 +41,7 @@ All families share the format spec, the safe zone, the sound targets and the che
 ## The format spec
 
 - **Size:** 1080×1920, 30 fps; safe zone x 60–1020, y 285–1635.
-- **Length:** 27–42 s, one idea.
+- **Length:** 27–42 s, one idea. If the user names a shorter length, keep theirs: one hook, one proof, one CTA (short shapes are in `REEL-FORMATS.md`).
 - **Product:** real captures or the app's own components only, with no badge words.
 
 ## The beat sheet

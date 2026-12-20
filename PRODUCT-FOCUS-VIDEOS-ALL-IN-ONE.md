@@ -270,7 +270,7 @@ description: One combined video skill for any product. It asks a few kickoff que
 2. **Read** `references/shared/RULES.md`, `WORKFLOW.md` (how every video is made), `PRODUCT-TYPES.md` (how to get the real product for a website, a mobile app and the rest), `EDGE-CASES.md`, `CAST.md` (characters), `REEL-FORMATS.md`, `INSTAGRAM-POSTING.md`, `MOTION-EFFECTS.md` (effects, sound events, pace check), `SHORT-FORM-CRAFT.md`, `PIPELINE.md`, `SOUND.md` and `SKILL-MAP.md`. Load the product's `video-brain/CAST.md` and `video-brain/STYLE-LOCK.md` if they exist. **If the product has a kit** (`<product>-reels/START-HERE.md`, made by `product-focus-kit`), read it first: it holds the brain, cast, voices, accounts and the reels done and next.
 3. **Check the tools:** ffmpeg, Node + Playwright + Chrome, a Python venv (numpy, scipy, soundfile, Whisper), and TTS access. Ask before installing anything.
 4. **Always ask before making anything.** Every new request, in any tool (Claude, Codex or another), starts with a few questions, and the output follows the answers. **Ask the kickoff questions** (`WORKFLOW.md` §1A, plus §1B for the format once it's known) that the brain doesn't answer yet. Ask them in one message, with a suggested answer for each.
-5. **When ready, reply "done"** with what you found, then ask which video to make first. From the request on, follow `WORKFLOW.md`: build, self-review, founder rounds, then lock the approved pattern. Do the work yourself (captures, voice, music, render, checks); stop only at the gates the founder chose.
+5. **When ready, reply "done"** with what you found, then ask which video to make first. If the request already names the video, skip that and put what you found above the kickoff questions, in the same message. From the request on, follow `WORKFLOW.md`: build, self-review, founder rounds, then lock the approved pattern. Do the work yourself (captures, voice, music, render, checks); stop only at the gates the founder chose.
 
 ## Route the request
 
@@ -369,7 +369,7 @@ All families share the format spec, the safe zone, the sound targets and the che
 ## The format spec
 
 - **Size:** 1080×1920, 30 fps; safe zone x 60–1020, y 285–1635.
-- **Length:** 27–42 s, one idea.
+- **Length:** 27–42 s, one idea. If the user names a shorter length, keep theirs: one hook, one proof, one CTA (short shapes are in `REEL-FORMATS.md`).
 - **Product:** real captures or the app's own components only, with no badge words.
 
 ## The beat sheet
@@ -1852,7 +1852,7 @@ Every visible event gets one short sound: cut → whoosh + a glitch tick; word o
 
 - Something changes **at least every 1 s** in an animated explainer (2–3 s is fine for calmer formats). Run `check.sh video.mp4 1`.
 - The **first 2 s are never still,** and the hook's text is fully readable on frame 1.
-- **Safe zones** for 1080×1920: keep text out of the top 220 px, the bottom 420 px and the right-hand 140 px icon column.
+- **Safe zones** for 1080×1920: keep text inside x 60–1020, y 285–1635 (`RULES.md`), and keep the right-hand 140 px clear in the lower half, where the app's buttons sit.
 - **Look at stills first:** render 6–12 stills at key moments and check them before a full render.
 
 ## One-prompt reel (a template the user can paste)
@@ -2484,7 +2484,7 @@ Every format skill follows these four stages. The founder answers questions once
 1. **Product, audience and goal.** Which product, who should watch, and what should they do afterwards (follow, comment, book, sign up, reply to the email)?
 2. **Where it goes.** The platform(s) and shape (9:16, 16:9, 1:1), the length, and the language(s) of voice and captions.
 3. **Look and feel.** Calm and premium, energetic, playful, or serious? Any video they love? (Links are studied for principles only, never copied.)
-4. **Voice.** Founders' own voices, a narrator, characters from the cast, or no voice (text and music)? For a narrator, offer the six starter voices in `voices.json` (ameya, aryan, deepak, mayur, bella, sarah; samples in the repo's `voices/` folder), or another voice they name.
+4. **Voice.** Founders' own voices, a narrator, characters from the cast, or no voice (text and music)? For a narrator, suggest three that fit from `voices.json`: the local ones are free and run on their computer, the ElevenLabs ones use their own account and credits. Their own recording or another voice they name is fine too.
 5. **Presenter.** Who is on screen: nobody (product, narrator and text), **your own cartoon avatar made from your photo** (`product-focus-avatar`), a character from the cast, **you on camera**, or **an AI creator** (`product-focus-ugc`, costs credits)? For characters, branch on the answer (full flow: `CAST.md` → "Three ways to get a character"):
    - **"Do you already have characters or a mascot?"** If yes: which ones, and where are the files (images, layered art, a 3D model, a link) or a description? Load or create the cast entry.
    - **If not: "Do you want one?"** Options: *no characters* (product, narrator and text only); *yes, Claude creates an original one*; *not sure, suggest some*.

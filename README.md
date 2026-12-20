@@ -2,13 +2,13 @@
 
 **Make videos about your product just by asking.** Claude does the work for you: it writes, records, edits and checks the video. You answer a few questions and say "yes" or "change this".
 
-[![The 83-second launch video, made with these skills: the 14 skills, slideshows, and how to use them in three steps](media/video/preview.gif)](media/video/product-focus-videos-launch.mp4)
+[![The launch video, made with these skills: the 14 skills, slideshows, and how to use them in three steps](media/video/preview.gif)](media/video/product-focus-videos-launch.mp4)
 
-▶️ **[Watch the launch video with sound (MP4, 83 s, 16:9)](media/video/product-focus-videos-launch.mp4)** · [smaller copy for phones](media/video/product-focus-videos-launch-mobile.mp4) · [captions](media/video/launch-video.srt). Claude made all of it with the tools in this repo: the frames, the composed music, the sound effects, the lip-sync and the voice (Bismil, generated with [ElevenLabs](https://elevenlabs.io)). Every screen in it is real: the live GitHub page, the real installer, the README, and a slideshow made with `product-focus-slideshow`. How it was made, and the source of every screen: [`media/video/NOTES.md`](media/video/NOTES.md).
+▶️ **[Watch the launch video with sound (MP4, 72 s, 16:9)](media/video/product-focus-videos-launch.mp4)** · [smaller copy for phones](media/video/product-focus-videos-launch-mobile.mp4) · [captions](media/video/launch-video.srt). Claude made all of it with the tools in this repo: the frames, the composed music, the sound effects, the lip-sync and the voice (Bismil, generated with [ElevenLabs](https://elevenlabs.io)). How it was made, and where everything on screen comes from: [`media/video/NOTES.md`](media/video/NOTES.md).
 
 [![The same video as a vertical reel: a talking cartoon avatar, made from photos, explains the 14 skills](media/video/reel-preview.gif)](media/video/product-focus-videos-reel.mp4)
 
-▶️ **[Watch it as a reel (MP4, 83 s, 9:16)](media/video/product-focus-videos-reel.mp4).** The same video, laid out again for Reels, Shorts and TikTok, from the same page and the same voice. The presenter is a talking cartoon made from photos with `product-focus-avatar` (art from ChatGPT, everything else in code). The avatar is the author's own face: [not licensed for reuse](#19--questions-and-problems). Every one of its 8 poses has its own drawn mouths (closed, open, round), swapped in place on every syllable, with blinks and a pose change on each beat. Source for both shapes: [`media/video/source/`](media/video/source/). How to make your own avatar: [AVATAR-AND-LIP-SYNC.md](AVATAR-AND-LIP-SYNC.md).
+▶️ **[Watch it as a reel (MP4, 74 s, 9:16)](media/video/product-focus-videos-reel.mp4).** The same video, laid out again for Reels, Shorts and TikTok, from the same page and the same voice. It ends where it begins, so it loops. The presenter is a talking cartoon made from photos with `product-focus-avatar` (art from ChatGPT, everything else in code). The avatar is the author's own face: [not licensed for reuse](#19--questions-and-problems). Every one of its 8 poses has its own drawn mouths (closed, open, round), swapped in place on every syllable, with blinks and a pose change on each beat. Source for both shapes: [`media/video/source/`](media/video/source/). How to make your own avatar: [AVATAR-AND-LIP-SYNC.md](AVATAR-AND-LIP-SYNC.md).
 
 ---
 
@@ -369,7 +369,7 @@ Set up a private reel kit for [product]. My finished reels are in [folder], my s
 
 ## 9 · How a video gets made, step by step
 
-These pictures are frames from the video at the top of this page.
+What each step looks like:
 
 | | |
 |---|---|
@@ -493,7 +493,7 @@ Analyse this video for structure, pacing and sound only — not its footage, mus
 
 Slideshows are the photo posts people swipe through on TikTok and Instagram. You need no camera, no voice and no editing. Claude made this one about this repo, with its real screens:
 
-![Six slides made with product-focus-slideshow: "I make product videos by typing", say what you want, answer its questions, pick a voice, let it check itself, free and open source](media/slideshow/slideshow.jpg)
+![Five slides made with product-focus-slideshow: "I make product videos by typing", say what you want, answer its questions, pick a voice, let it check itself](media/slideshow/slideshow.jpg)
 
 **How to make yours:**
 
@@ -797,7 +797,7 @@ product-focus-videos/
 ├── tests/                             run.sh (the tests) and scenarios.tsv (every edge case and where it's handled)
 ├── .github/workflows/tests.yml        runs the tests on every push
 ├── media/
-│   ├── video/                         the 83 s launch video at the top in 16:9 and 9:16, the preview GIFs, captions, narration, notes and source
+│   ├── video/                         the launch video at the top in 16:9 (72 s) and 9:16 (74 s), the preview GIFs, captions, narration, notes and source
 │   ├── intro-reel/                    the first avatar reel (47 s, the worked example in AVATAR-AND-LIP-SYNC.md), its GIF, narration, captions, the poses, the talking mouths and the source
 │   ├── slideshow/                     the slideshow shown in section 10, and the file it was made from
 │   ├── avatar-guide/                  the guide's example images: pose sheet, mouth reference, all 8 talking strips, a mouth check

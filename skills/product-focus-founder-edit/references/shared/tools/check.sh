@@ -20,7 +20,9 @@ echo "== attention (no still stretch over ${MAX}s)"
 if [ -n "${PY:-}" ]; then "$PY" -I "$HERE/distractatron.py" "$V" "$MAX" || FAILED+=("attention")
 else echo "SKIPPED: no python with numpy found. Re-run with PY=<venv python> (PIPELINE.md, Setup). This check has NOT passed."; FAILED+=("attention (skipped)"); fi
 S="${V%.*}-sheet.png"
-if ffmpeg -v error -y -i "$V" -vf "fps=1/1.6,scale=270:-1,tile=9x3" -frames:v 1 "$S"; then echo "== frame sheet: $S (look at it)"; else FAILED+=("frame sheet"); fi
+# at least 27 frames, and one every 1.6 s on longer videos
+GRID="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$V" | awk '{r=27/$1; if(r<0.625) r=0.625; n=int($1*r/9+0.999); if(n<1) n=1; printf "fps=%.4f,scale=270:-1,tile=9x%d", r, n}')"
+if ffmpeg -v error -y -i "$V" -vf "$GRID" -frames:v 1 "$S"; then echo "== frame sheet: $S (look at it)"; else FAILED+=("frame sheet"); fi
 SRT="${V%.*}.srt"
 if [ -f "$SRT" ]; then
   echo "== banned words in $SRT:"
@@ -29,4 +31,4 @@ else echo "== no $SRT, so banned words were not checked here: grep the transcrip
 if [ ${#FAILED[@]} -gt 0 ]; then
   printf '== FAILED:'; printf ' [%s]' "${FAILED[@]}"; printf '. Fix and re-run, or tell the founder which check failed and why.\n'; exit 1
 fi
-echo "== PASSED. Still to do by eye and ear: the frame sheet and a transcript of the final mix."
+echo "== PASSED. Still to do by eye and ear: the frame sheet, the words on screen, and a transcript of the final mix."

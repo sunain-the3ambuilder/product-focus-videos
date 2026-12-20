@@ -1,49 +1,32 @@
-# Launch video (16:9 and 9:16): notes and real-product sources
+# Launch video (16:9 and 9:16): notes and sources
 
-**What it is:** the GitHub and LinkedIn launch and introduction video for Product Focus Videos. It's 83.4 s at 1920×1080 and 30 fps. It uses the same hook and style as the Instagram intro reel (`../intro-reel/`), in landscape, and it explains how to use the skills in three steps. Updated on 20 December 2026: 14 skills (it said 10) and a new slideshow scene.
+**What it is:** the introduction video for Product Focus Videos, in the hook and style of the Instagram intro reel (`../intro-reel/`). It explains what the 14 skills make and how to use them in three steps. Updated on 20 December 2026: shorter, a new step one, and a reel that loops.
 
 **Files**
-- `product-focus-videos-launch.mp4` is the master (LinkedIn, YouTube, the README).
+- `product-focus-videos-launch.mp4` (1920×1080, 72 s) is the wide video. It ends on a card with The 3AM Builder logo.
 - `product-focus-videos-launch-mobile.mp4` is a smaller copy for WhatsApp.
-- `product-focus-videos-reel.mp4` is the same video laid out for Reels, Shorts and TikTok (1080×1920).
-- `launch-video.srt` holds the captions, which are also burned in. They fit both shapes.
-- `narration.mp3` is the voice.
-- `source/` holds the page for both shapes (`film.html`; for 9:16, render it with `W=1080 H=1920 QUERY=9x16`), the data (`data.js`: poses, mouth track and word timings), `score.py`, the real screenshots in `shots/`, six real slides in `slides/` and the frames from earlier videos in `thumbs/`.
+- `product-focus-videos-reel.mp4` (1080×1920, 74 s) is for Reels, Shorts and TikTok. It ends with "Comment Focus", and its last frame matches its first, so the replay carries straight on.
+- `launch-video.srt` and `reel.srt` hold the captions, which are also burned in.
+- `narration.mp3` is the reel's voice.
+- `source/` holds the page for both shapes (`film.html`; for 9:16, render it with `W=1080 H=1920 QUERY=9x16`), the data (`data.js`: poses, mouth track and word timings), `timeline.py` and `score.py`, four real slides in `slides/` and frames from earlier videos in `thumbs/`.
 
-**Voice:** Bismil (ElevenLabs, eleven_v4). The first take cost 1,097 credits. Two lines were recorded on 20 December for 200 credits (the "fourteen free Claude skills" sentence and the slideshow line) and joined in at the pauses; `film.html` and `score.py` hold a time map, so the other scenes keep their first timings. Word timings come from local Whisper (large-v3-turbo), matched to the script. The mouth track comes from Rhubarb with loudness (`mouth_track.py`), giving 403 mouth changes.
+**Voice:** Bismil (ElevenLabs, eleven_v4). The original narration was kept and three lines were replaced, joined in at the pauses. `timeline.py` maps the old times to the new ones, so voice, lips, captions, pictures and sound all read one clock. The mouth track comes from Rhubarb with loudness (`mouth_track.py`).
 
-**Script**
-> Claude made this entire video. I didn't edit a single frame. Wild, right? Stay, I'll show you exactly how, and how you can do it too. It's called Product Focus Videos: fourteen free Claude skills that make videos about your product. Reels, product launches, investor videos, LinkedIn videos, and even a talking cartoon of you, like me. And now, slideshows too. TikTok slides and Instagram carousels, with your real screens, ready to post. Here's how to use it. Step one: install it with one command. Paste this line in your product's folder, or just ask Claude to install it for you. Step two: ask for a video. Type slash product focus videos, and say what you want. It reads your app, captures the real screens, and asks you a few questions first. Step three: it builds everything. The script, the voice, the music, every frame in code, and it lip-syncs your cartoon on every syllable. Then it checks its own work: loudness, pace, and that only your real product is on screen. You give notes, it fixes them. Approve it once, and every next video keeps your style. It works with Claude Code, Codex, and other agent tools. It's free and open source on GitHub. Install it today, and make your first video.
+**Script (reel)**
+> Claude made this entire video. I didn't edit a single frame. Wild, right? Stay, I'll show you exactly how, and how you can do it too. It's called Product Focus Videos: fourteen Claude skills that make videos about your product. Reels, product launches, investor videos, LinkedIn videos, and even a talking cartoon of you, like me. And now, slideshows too. TikTok slides and Instagram carousels, with your real screens, ready to post. Here's how to use it. Step one: get the skills, and connect them to Claude. Step two: ask for a video. Type slash product focus videos, and say what you want. It reads your app, captures the real screens, and asks you a few questions first. Step three: it builds everything. The script, the voice, the music, every frame in code, and it lip-syncs your cartoon on every syllable. Then it checks its own work: loudness, pace, and that only your real product is on screen. You give notes, it fixes them. Approve it once, and every next video keeps your style. It works with Claude Code, Codex, and other agent tools. Comment Focus, and I'll send you the link and the step-by-step guide. Because, remember…
 
-**Beats**
+The wide video stops after "other agent tools."
 
-| Time | Beat | On screen |
-|---|---|---|
-| 0–9.5 | Hook | The headline at frame 0, real frames from earlier videos fanned out, a 0 FRAMES EDITED stamp, the "stay, here's how" loop pill |
-| 9.5–22.5 | What it is | The live GitHub repo page, then five format cards on the words |
-| 22.5–29.5 | Slideshows | `/product-focus-slideshow` typed, six real slides swiped, three ticks on the words |
-| 29.5–38.5 | Step 1: install | The real install line typed, the real installer output, the README's "let Claude install it" block ringed |
-| 38.5–49 | Step 2: ask | The real slash command typed, three ticks, the README's real kickoff questions table |
-| 49–59 | Step 3: it builds | Script, voice, music, frames and lip-sync cards, each on its word; the lip-sync card shows the real mouth track |
-| 59–70.5 | It checks | The real check.sh numbers from the intro reel, notes v1→v3 (real notes from making the reel), APPROVED, the STYLE-LOCK card |
-| 70.5–83.4 | Get it | Claude Code, Codex, other agent tools; "free & open source"; the repo page; the install line and the GitHub URL (end card) |
+**Where the things on screen come from**
 
-**Real-product sources:** every screen is real. The repo, quick start and questions pages were captured again on 2026-12-20, the rest on 2026-12-12.
-
-| Shot | Source | Claim it supports |
-|---|---|---|
-| `shots/repo.png` | The live https://github.com/sunainuxdesigner-web/product-focus-videos (Playwright, 1440×900 @2x) | Free, open source, public on GitHub |
-| `shots/quickstart.png` | The README Quick start section, live | One-command install; "let Claude install it" |
-| `shots/kickoff-table.png` | The README kickoff questions table, live | It asks you a few questions first |
-| `shots/commands.png`, `skills.png`, `guide.png` | The README skill table, the skills folder, AVATAR-AND-LIP-SYNC.md, live | Not used in this version (they show the 10 skills of 12 December) |
-| Installer output (typed in scene 3) | A real run of the public curl installer into a fresh clone (`install.sh`, 14 skills, Claude Code + Codex targets, tool checks) | One command installs it |
-| `slides/01–06.jpg` | The slideshow about this repo, made with `product-focus-slideshow` (`../slideshow/`) | It makes slideshows and carousels with real screens |
-| `thumbs/reel_*.jpg` | Frames of `../intro-reel/intro-reel.mp4` | Videos it made |
-| `thumbs/film_*.jpg` | Frames of the earlier 16:9 film | Videos it made |
-| check.sh numbers | The real check of the intro reel v4: −14.4 LUFS, peak −1.8, longest still 0.0 s | It checks its own work |
-| v1/v2/v3 notes | Real founder notes from making the intro reel | You give notes, it fixes them |
-| The lip-sync card and the presenter | The author's own avatar poses (`../intro-reel/avatar/talk/`) driven by this video's mouth track | Lip-sync on every syllable |
-
-The kickoff answers were not captured from a live Claude Code session, because the headless run failed with an expired sign-in. Scene 4 shows the questions as the README lists them, and the typed command is the real slash command.
+| On screen | Source |
+|---|---|
+| The list of 14 skills | The real folder names in `skills/` |
+| The typed requests | The real slash commands of the installed skills |
+| `slides/` | The slideshow made with `product-focus-slideshow` (`../slideshow/`) |
+| `thumbs/` | Frames of `../intro-reel/intro-reel.mp4` and an earlier 16:9 film |
+| check.sh numbers | The real check of the intro reel v4: −14.4 LUFS, peak −1.8, no still moment over 1 s |
+| v1, v2, v3 notes | Real founder notes from making the intro reel |
+| The presenter | The author's own avatar poses (`../intro-reel/avatar/talk/`), driven by this video's mouth track |
 
 **Rights:** the author's face, avatar and likeness are not licensed for reuse (see `../../LICENSE`, EXCLUSIONS). The voice audio is under ElevenLabs' terms.

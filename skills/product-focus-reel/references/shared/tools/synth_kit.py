@@ -1,4 +1,6 @@
-# Shared synth kit for the launch-video music scripts (instruments, filters, effects). Import with: from synth_kit import *
+# Synth kit for the music script of a video (instruments, filters, effects).
+# Next to this file: from synth_kit import *   ·   or copy the sounds you use to the top of your script.
+# Set DUR (seconds) and BPM for your video first: BEAT, BAR, N and the two buffers are made from them.
 import sys
 import numpy as np
 from scipy.signal import butter, lfilter
@@ -9,8 +11,13 @@ N = int(SR * DUR); rng = np.random.default_rng(5)
 mus = np.zeros(N); sfx = np.zeros(N)
 
 def add(buf, at, sig, g=1.0):
+    """Mix a sound into a buffer. Both can be mono (N,) or stereo (N, 2)."""
     i = int(at * SR)
-    if 0 <= i < N: sig = sig[: N - i]; buf[i:i + len(sig)] += sig * g
+    if not 0 <= i < len(buf): return
+    sig = sig[: len(buf) - i]
+    if buf.ndim == 1 and sig.ndim == 2: sig = sig.sum(1) / np.sqrt(2)   # stereo sound, mono buffer
+    if buf.ndim == 2 and sig.ndim == 1: sig = sig[:, None]
+    buf[i:i + len(sig)] += sig * g
 def t_(d): return np.arange(int(d * SR)) / SR
 def hz(n): return 440 * 2 ** ((n - 69) / 12)
 def filt(x, f, kind='low'): b, a = butter(2, np.clip(np.array(f) / (SR / 2), 1e-4, .999), kind); return lfilter(b, a, x)

@@ -1,6 +1,7 @@
 // Renders an HTML page frame by frame (window.render(t) → screenshot) into PNGs.
 // The page must set window.DURATION (seconds), window.render(t) and, if it loads assets, window.ready (a Promise).
 // Usage: PAGE=/abs/path/page.html W=1080 H=1920 [QR_URL=https://your.site/] node render-film.mjs <frames-dir> [fps=30] [from] [to]
+// Also: QUERY=9x16 (added to the page's address as ?9x16), TRANSPARENT=1 (no background), CHROME_PATH=/path/to/chrome.
 // Every element with a data-qr attribute is filled with a real, scannable QR to QR_URL (needs react, react-dom, qrcode.react).
 // Packages are looked up from the folder you run it in (your product repo or video/ folder), then next to this file,
 // so the script works from inside the installed skill without its own node_modules.

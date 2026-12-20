@@ -11,7 +11,6 @@ slides:
   - {kind: tip, title: "Answer its *questions*", body: "It asks once, with a suggested answer for each.", image: 01215f9f13192c8b.jpg}
   - {kind: screenshot, title: "Pick a voice. *20 are free*", image: 4ec99b6c69c72c89.jpg}
   - {kind: tip, title: "Let it *check itself*", body: "Sound level, pace and banned words, before you see it.", image: 3065ccbd725961ab.jpg}
-  - {kind: text, title: "Free and *open source*", body: "Product Focus Videos. Search it on GitHub.", image: 310dde1f46845ff3.jpg}
 caption: "Which would you make first: a reel, a launch video or an investor video?"
-hashtags: [claudecode, buildinpublic, productvideo, opensource]
+hashtags: [claudecode, buildinpublic, productvideo]
 accounts: [instagram, tiktok]

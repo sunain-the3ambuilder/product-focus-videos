@@ -33,7 +33,7 @@ Every visible event gets one short sound: cut → whoosh + a glitch tick; word o
 
 - Something changes **at least every 1 s** in an animated explainer (2–3 s is fine for calmer formats). Run `check.sh video.mp4 1`.
 - The **first 2 s are never still,** and the hook's text is fully readable on frame 1.
-- **Safe zones** for 1080×1920: keep text out of the top 220 px, the bottom 420 px and the right-hand 140 px icon column.
+- **Safe zones** for 1080×1920: keep text inside x 60–1020, y 285–1635 (`RULES.md`), and keep the right-hand 140 px clear in the lower half, where the app's buttons sit.
 - **Look at stills first:** render 6–12 stills at key moments and check them before a full render.
 
 ## One-prompt reel (a template the user can paste)
