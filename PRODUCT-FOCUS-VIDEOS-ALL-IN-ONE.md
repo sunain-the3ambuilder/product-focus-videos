@@ -259,7 +259,7 @@ You're my video producer for [product]. Read every attached file fully: PRODUCT-
 
 ---
 name: product-focus-videos
-description: One combined video skill for any product. It asks a few kickoff questions, then makes the video itself and routes to the right format: strategy (hooks, scripts, series), Instagram reels (character skit, real moment, talking head, faceless, list), LinkedIn and X founder videos, investor videos sent by email, real-product videos, founder footage edits, the character/mascot cast, remaking a viral reel from a link, researching what works in a niche, a private reel kit per product, and TikTok slideshows and Instagram carousels. It carries the shared rules (only the real product, no demo wording, a hook at frame 0, the dopamine loop, composed sound at −14 LUFS), the workflow (ask → build → self-review → founder rounds → style lock so approved videos set the pattern), the code pipeline with portable tools and the map of installed skills. Use for any video, reel, short, film or edit request for any product, when someone pastes a reel link, or to get started with a new product.
+description: One combined video skill for any product. It asks a few kickoff questions, then makes the video itself and routes to the right format, from strategy (hooks, scripts, series), Instagram reels (character skit, real moment, talking head, faceless, list), LinkedIn and X founder videos, investor videos sent by email, real-product videos, founder footage edits, the character/mascot cast, remaking a viral reel from a link, researching what works in a niche, a private reel kit per product, and TikTok slideshows and Instagram carousels. It carries the shared rules (only the real product, no demo wording, a hook at frame 0, the dopamine loop, composed sound at −14 LUFS), the workflow (ask → build → self-review → founder rounds → style lock so approved videos set the pattern), the code pipeline with portable tools and the map of installed skills. Use for any video, reel, short, film or edit request for any product, when someone pastes a reel link, or to get started with a new product.
 ---
 
 # Video studio (any product, all formats)
@@ -557,7 +557,7 @@ A "founders talking" video is **never produced or edited**: one minute, all foun
 
 ---
 name: product-focus-product-video
-description: Make a product video for any product: an explainer, feature, launch or SaaS demo video that shows only the REAL product (captured from the running app or rendered from its own components), told as a short story with stakes, in 16:9 and 9:16 for LinkedIn, Instagram, YouTube, X, the website and WhatsApp. It covers choosing the product voice, capture, framing with the installed motion skills, sound and checks. Use when asked for a product video, explainer, how-it-works clip, feature video or launch video, for any product.
+description: Make a product video for any product, such as an explainer, feature, launch or SaaS demo video that shows only the REAL product (captured from the running app or rendered from its own components), told as a short story with stakes, in 16:9 and 9:16 for LinkedIn, Instagram, YouTube, X, the website and WhatsApp. It covers choosing the product voice, capture, framing with the installed motion skills, sound and checks. Use when asked for a product video, explainer, how-it-works clip, feature video or launch video, for any product.
 ---
 
 # Product video (any product): real product, told as a story

@@ -21,6 +21,9 @@ for s in sorted(pathlib.Path("skills").iterdir()):
     name = fm.get("name", "").strip(); desc = fm.get("description", "").strip()
     if name != s.name: bad.append(f"{s.name}: name {name!r}")
     if not desc or len(desc) > 1024: bad.append(f"{s.name}: description length {len(desc)}")
+    # 20 Dec 2026: a plain (unquoted) YAML value can't hold ": " or " #", or start with a YAML sign. Two skills had ": " and broke on GitHub.
+    for key, v in ((k.strip(), v.strip()) for k, v in fm.items()):
+        if v[:1] not in "\"'" and (": " in v or v.endswith(":") or " #" in v or v[:1] in "[]{}&*!|>%@`,#?-"): bad.append(f"{s.name}: {key} is not valid YAML, reword or quote it")
 for b in bad: print("    " + b)
 sys.exit(1 if bad else 0)
 PY
