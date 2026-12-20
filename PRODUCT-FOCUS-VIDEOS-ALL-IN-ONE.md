@@ -1077,6 +1077,7 @@ Name the format from `REEL-FORMATS.md`.
 - Write a beat table: time range, the line, who says it, what's on screen (recording name + timestamp).
 - Write 3 hook options. Score them with `ig-reel`'s hook scorer if it's installed (aim for 60+), and say the score.
 - **Honesty check:** every claim must be true for the product today. No invented numbers, reviews, results or health claims. No "Day 1" or "see you tomorrow" unless the founder will really post daily.
+- **Check the reference's feature claims against your product's rules** before copying a beat. A competitor's reel can show a feature your product doesn't have or mustn't have. For example, "4–5★ go to Google, 1–3★ come to you privately" is review gating, which Google's review policy forbids. Never copy a claim your product doesn't, or mustn't, make; rebuild the beat around what it really does.
 - Two versions (for example mascot and avatar)? Same beats and screens, a voice and a caption each.
 
 ## 6 · Show it before building
@@ -1577,6 +1578,7 @@ Every skill in the pack follows this file when a request doesn't fit the normal 
 | **The reference uses a song** | Never copy or rip the song. Note the mood and tempo. In `POST.md`, tell the user to add a song from Instagram's audio picker when posting (Creator accounts only), or use composed music |
 | **The reference is from a direct competitor** | Fine for structure. Never copy their words, their mascot, their look, or show their app |
 | **The reference breaks a rule** (swearing, fake stats, health claims, a fake customer) | Keep the structure, drop what breaks the rule, and say so |
+| **The reference shows a feature claim your product doesn't or mustn't make** (for example sending only happy customers to Google, which is review gating) | Check every feature beat against the product's rules and the platform's policies. Drop the claim and rebuild the beat around what the product really does, and tell the founder why |
 | **The reference needs something the user doesn't have** (a face on camera, two actors, a location) | Offer the closest honest swap: their avatar, their mascot, text on screen, or one person twice |
 
 ## Voice and presenters
@@ -1590,6 +1592,7 @@ Every skill in the pack follows this file when a request doesn't fit the normal 
 | **No avatar or mascot yet** | Offer: no presenter (product and text), the founder's cartoon avatar from one photo (`product-focus-avatar`), an original mascot (`product-focus-cast`), or the founder on camera. Never borrow a famous or another brand's character |
 | **A 3D mascot** | Use only the approved model; never redraw or recolour it. Render stills for approval first, then a clip library once (`ASSET-LIBRARY.md`); reels are assembled from it, never rendered whole |
 | **A video would render or generate something again** (3D frames, a voice line, avatar poses, a screen cut) | Check the asset library first (`asset_lib.py get` or `plan`) and reuse a match. Make only what's missing, save it there, and never keep heavy assets in `/tmp` |
+| **A local or cloned voice runs on or sounds wrong** (made-up words after a short line, a shifted pitch that no longer sounds like the voice) | Whisper every take, trim at the last expected word, re-take only the bad line, and don't pitch-shift without asking (`SOUND.md`, "Local and cloned engines") |
 | **Avatar of someone else** | Only with that person's clear consent |
 
 ## Output
@@ -1726,8 +1729,8 @@ Every video is code: an HTML page draws any moment with `window.render(t)`, Play
 | Need | Install / check |
 |---|---|
 | ffmpeg | `ffmpeg -version` (with libx264 and the loudnorm, ebur128 and sidechaincompress filters) |
-| Node + Playwright + Chrome | In the product repo or a `video/` folder: `npm i -D playwright react react-dom qrcode.react` (react and qrcode only for `data-qr`). Chrome is used via `channel: 'chrome'`, or set `CHROME_PATH` |
-| Python 3.10+ venv | `numpy scipy soundfile`. Use `mlx_whisper` (Apple silicon) or `faster-whisper` for transcripts and word timings. Run scripts with `python -I` |
+| Node + Playwright + Chrome | In the product repo or a `video/` folder: `npm i -D playwright react react-dom qrcode.react` (react and qrcode only for `data-qr`). Chrome is used via `channel: 'chrome'`, or set `CHROME_PATH`. **Run `render-film.mjs` from that folder:** it looks up Playwright from the folder you run it in, then next to the script, and stops with a clear message if neither has it |
+| Python 3.10+ venv | `numpy scipy soundfile` (system `python3` often lacks numpy; `check.sh` finds a python that has it, or set `PY=<venv python>`). Use `mlx_whisper` (Apple silicon) or `faster-whisper` for transcripts and word timings. Run scripts with `python -I` |
 | Optional | Rhubarb Lip Sync (character mouths), Demucs (voice clean-up), Kokoro-82M for the pack's free local voices (`local-voices/`) |
 | TTS | ElevenLabs (connector `creative_*` tools; **costs credits**) or the pack's local voices (Kokoro-82M; free, local, see `SOUND.md`) |
 
@@ -1742,7 +1745,8 @@ Every video is code: an HTML page draws any moment with `window.render(t)`, Play
 - Load the timeline (lines, word timings, phrases) from a generated `<name>-data.js`.
 
 ```bash
-PAGE=$PWD/video/ep1.html W=1080 H=1920 QR_URL=https://product.site/ node tools/render-film.mjs work/ep1/frames 30
+cd video   # the folder where Playwright is installed
+PAGE=$PWD/ep1.html W=1080 H=1920 QR_URL=https://product.site/ node tools/render-film.mjs work/ep1/frames 30
 ```
 
 Render long videos in 3 parallel parts by passing `[from] [to]`.
@@ -1750,9 +1754,10 @@ Render long videos in 3 parallel parts by passing `[from] [to]`.
 ## The voice spine
 
 1. **One TTS take per line.** First `asset_lib.py get … voice` with the voice, model, settings and exact text; reuse a match. Otherwise generate it, then `put` `<id>.mp3` and the word timings (ElevenLabs returns them; otherwise run Whisper with word timestamps) in the library.
-2. **Build `speech.wav`.** Place lines with natural gaps (0.15–0.35 s), apply per-character pitch and speed when one voice plays two characters (e.g. pitch 0.94 for the elder, 1.035 with 1.09 speed for the younger), and level each line.
+2. **Build `speech.wav`.** Place lines with natural gaps (0.15–0.35 s), level each line. When one voice plays two characters, a light pitch and speed change can separate them (e.g. pitch 0.94 for the elder, 1.035 with 1.09 speed for the younger), but ask the founder first and play them both versions: a shifted voice can stop sounding like the voice they chose. Prefer two voices.
 3. **Write `timeline.json`**: duration, and per line the start, end, words with times, and subtitle phrases. Export `<name>-data.js` for the page, and the `.srt`.
-4. **For characters:** run Rhubarb (`-r phonetic` for non-English) per line, and draw the mouth shape over the approved character art at its mouth point every frame. Never redraw the characters.
+4. **Local or cloned TTS engines** (Kokoro, Chatterbox, an engine running on the computer): see `SOUND.md`, "Local and cloned engines". Their takes need trimming and Whisper word timings before step 2.
+5. **For characters:** run Rhubarb (`-r phonetic` for non-English) per line, and draw the mouth shape over the approved character art at its mouth point every frame. Never redraw the characters.
 
 ## Music and SFX
 
@@ -1783,10 +1788,10 @@ Make a mobile copy with: `ffmpeg -i X.mp4 -vf scale=720:-2 -c:v libx264 -crf 26 
 ## Checks (before anything is delivered)
 
 ```bash
-PY=<venv python> bash tools/check.sh out/ep1.mp4 3
+bash tools/check.sh out/ep1.mp4 3      # or PY=<venv python> bash tools/check.sh …
 ```
 
-It reports loudness, the attention check (`distractatron.py`) and a frame sheet, and greps the `.srt` for banned words. Then:
+It finds a python with numpy by itself (`$PY` first). If it finds none, it prints **SKIPPED … This check has NOT passed**: install numpy or set `PY`, and never deliver with that line. It reports loudness, the attention check (`distractatron.py`) and a frame sheet, and greps the `.srt` for banned words. It ends with **PASSED** or **FAILED** and the checks that failed, and exits 1 on a failed or skipped check, so a script can stop on it. Then:
 
 - **look at the frame sheet** (crops, overlaps, logo, label words, tap landing);
 - **transcribe the final mix** and compare it with the script, including the product name's pronunciation;
@@ -2266,6 +2271,18 @@ Free option: the pack's **local voices**: twelve original Kokoro-82M blends that
 - **Make a line:** `python local-voices/say.py "<line>" <voice> <out.mp3>` from the repo checkout (`--list` shows them; `--speed 0.9` slows one down).
 - **If `local-voices/` isn't on the computer** (the installer copies only the skills), ask before downloading, then fetch only that folder: `git clone --depth 1 --filter=blob:none --sparse https://github.com/sunainuxdesigner-web/product-focus-videos ~/product-focus-voices && git -C ~/product-focus-voices sparse-checkout set local-voices voices`. Setup (a Python 3.10–3.12 venv, about 1 GB, plus a 330 MB model on first use) is in `local-voices/README.md`; state the size and ask first.
 - A new voice is a new recipe in `local-voices/voices/`: a weighted mix of Kokoro voicepacks, a speed and a language.
+
+### Local and cloned engines
+
+Engines that run on the computer (Kokoro, Chatterbox and similar) are free, but they need checks that a paid API does for you.
+
+- **Run-on after short lines.** Some engines keep talking after a short line ends and add seconds of made-up words. Transcribe every take with Whisper and word timestamps, and compare the words with the script.
+- **Trim every take** at the earlier of the energy end and the last expected word + 0.35 s. If a take runs on, keep only its first N expected words (N = the script's word count) and cut after the Nth word.
+- **Cache the word timings per take** (`<id>.words.json`), so a rebuild never re-transcribes. When Whisper's word count differs from the script's, spread the script's words over the spoken span; captions always use the script's spelling.
+- **Listen to the lines where Whisper misheard short words** (one-syllable nouns and verbs, names). A mishearing can mean a slurred word. Re-take only that line.
+- **Budget the time.** On a CPU, an engine like Chatterbox takes about 4–5 minutes a line, so 16 lines is over an hour. Say so up front, generate in the background, and skip takes that already exist.
+- **Don't pitch-shift a cloned voice hard.** Pitch and speed changes make it stop sounding like the voice the founder picked. Use the take as generated; if two characters share the voice, ask before shifting and play both versions.
+- **Consent and licence:** clone only a voice whose owner agreed, and check the licence of the engine and of any voice it was built from before anything is posted.
 
 ### A roster of switchable voices
 

@@ -92,6 +92,13 @@ check "voices.json lists exactly the local voices" "[ \"\$(python3 -c 'import js
 check "say.py --list works without the model" "python3 local-voices/say.py --list | grep -q granite"
 check "local-voices keeps its Apache licence and Kokoro notice" "grep -q 'Apache License' local-voices/LICENSE && grep -q 'Kokoro-82M' local-voices/NOTICE && grep -q 'Apache' LICENSE"
 
+if command -v ffmpeg >/dev/null; then
+  TMP="$(mktemp -d)"
+  ffmpeg -v error -y -f lavfi -i color=c=red:s=270x480:d=4 -f lavfi -i sine=d=4 -shortest "$TMP/still.mp4" 2>/dev/null
+  check "check.sh fails a still, quiet video" "[ -f '$TMP/still.mp4' ] && ! bash '$T/check.sh' '$TMP/still.mp4' 1"
+  rm -rf "$TMP"
+fi
+
 echo "3. Installer"
 TMP="$(mktemp -d)"
 check "installer lists exactly the skills in skills/" "diff <(grep -o '^SKILLS=(.*)' install.sh | tr -d '()' | sed 's/SKILLS=//' | tr ' ' '\n' | sort) <(ls skills | sort)"

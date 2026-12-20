@@ -67,6 +67,7 @@ Name the format from `REEL-FORMATS.md`.
 - Write a beat table: time range, the line, who says it, what's on screen (recording name + timestamp).
 - Write 3 hook options. Score them with `ig-reel`'s hook scorer if it's installed (aim for 60+), and say the score.
 - **Honesty check:** every claim must be true for the product today. No invented numbers, reviews, results or health claims. No "Day 1" or "see you tomorrow" unless the founder will really post daily.
+- **Check the reference's feature claims against your product's rules** before copying a beat. A competitor's reel can show a feature your product doesn't have or mustn't have. For example, "4–5★ go to Google, 1–3★ come to you privately" is review gating, which Google's review policy forbids. Never copy a claim your product doesn't, or mustn't, make; rebuild the beat around what it really does.
 - Two versions (for example mascot and avatar)? Same beats and screens, a voice and a caption each.
 
 ## 6 · Show it before building

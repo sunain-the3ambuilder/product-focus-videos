@@ -11,8 +11,8 @@ Every video is code: an HTML page draws any moment with `window.render(t)`, Play
 | Need | Install / check |
 |---|---|
 | ffmpeg | `ffmpeg -version` (with libx264 and the loudnorm, ebur128 and sidechaincompress filters) |
-| Node + Playwright + Chrome | In the product repo or a `video/` folder: `npm i -D playwright react react-dom qrcode.react` (react and qrcode only for `data-qr`). Chrome is used via `channel: 'chrome'`, or set `CHROME_PATH` |
-| Python 3.10+ venv | `numpy scipy soundfile`. Use `mlx_whisper` (Apple silicon) or `faster-whisper` for transcripts and word timings. Run scripts with `python -I` |
+| Node + Playwright + Chrome | In the product repo or a `video/` folder: `npm i -D playwright react react-dom qrcode.react` (react and qrcode only for `data-qr`). Chrome is used via `channel: 'chrome'`, or set `CHROME_PATH`. **Run `render-film.mjs` from that folder:** it looks up Playwright from the folder you run it in, then next to the script, and stops with a clear message if neither has it |
+| Python 3.10+ venv | `numpy scipy soundfile` (system `python3` often lacks numpy; `check.sh` finds a python that has it, or set `PY=<venv python>`). Use `mlx_whisper` (Apple silicon) or `faster-whisper` for transcripts and word timings. Run scripts with `python -I` |
 | Optional | Rhubarb Lip Sync (character mouths), Demucs (voice clean-up), Kokoro-82M for the pack's free local voices (`local-voices/`) |
 | TTS | ElevenLabs (connector `creative_*` tools; **costs credits**) or the pack's local voices (Kokoro-82M; free, local, see `SOUND.md`) |
 
@@ -27,7 +27,8 @@ Every video is code: an HTML page draws any moment with `window.render(t)`, Play
 - Load the timeline (lines, word timings, phrases) from a generated `<name>-data.js`.
 
 ```bash
-PAGE=$PWD/video/ep1.html W=1080 H=1920 QR_URL=https://product.site/ node tools/render-film.mjs work/ep1/frames 30
+cd video   # the folder where Playwright is installed
+PAGE=$PWD/ep1.html W=1080 H=1920 QR_URL=https://product.site/ node tools/render-film.mjs work/ep1/frames 30
 ```
 
 Render long videos in 3 parallel parts by passing `[from] [to]`.
@@ -35,9 +36,10 @@ Render long videos in 3 parallel parts by passing `[from] [to]`.
 ## The voice spine
 
 1. **One TTS take per line.** First `asset_lib.py get … voice` with the voice, model, settings and exact text; reuse a match. Otherwise generate it, then `put` `<id>.mp3` and the word timings (ElevenLabs returns them; otherwise run Whisper with word timestamps) in the library.
-2. **Build `speech.wav`.** Place lines with natural gaps (0.15–0.35 s), apply per-character pitch and speed when one voice plays two characters (e.g. pitch 0.94 for the elder, 1.035 with 1.09 speed for the younger), and level each line.
+2. **Build `speech.wav`.** Place lines with natural gaps (0.15–0.35 s), level each line. When one voice plays two characters, a light pitch and speed change can separate them (e.g. pitch 0.94 for the elder, 1.035 with 1.09 speed for the younger), but ask the founder first and play them both versions: a shifted voice can stop sounding like the voice they chose. Prefer two voices.
 3. **Write `timeline.json`**: duration, and per line the start, end, words with times, and subtitle phrases. Export `<name>-data.js` for the page, and the `.srt`.
-4. **For characters:** run Rhubarb (`-r phonetic` for non-English) per line, and draw the mouth shape over the approved character art at its mouth point every frame. Never redraw the characters.
+4. **Local or cloned TTS engines** (Kokoro, Chatterbox, an engine running on the computer): see `SOUND.md`, "Local and cloned engines". Their takes need trimming and Whisper word timings before step 2.
+5. **For characters:** run Rhubarb (`-r phonetic` for non-English) per line, and draw the mouth shape over the approved character art at its mouth point every frame. Never redraw the characters.
 
 ## Music and SFX
 
@@ -68,10 +70,10 @@ Make a mobile copy with: `ffmpeg -i X.mp4 -vf scale=720:-2 -c:v libx264 -crf 26 
 ## Checks (before anything is delivered)
 
 ```bash
-PY=<venv python> bash tools/check.sh out/ep1.mp4 3
+bash tools/check.sh out/ep1.mp4 3      # or PY=<venv python> bash tools/check.sh …
 ```
 
-It reports loudness, the attention check (`distractatron.py`) and a frame sheet, and greps the `.srt` for banned words. Then:
+It finds a python with numpy by itself (`$PY` first). If it finds none, it prints **SKIPPED … This check has NOT passed**: install numpy or set `PY`, and never deliver with that line. It reports loudness, the attention check (`distractatron.py`) and a frame sheet, and greps the `.srt` for banned words. It ends with **PASSED** or **FAILED** and the checks that failed, and exits 1 on a failed or skipped check, so a script can stop on it. Then:
 
 - **look at the frame sheet** (crops, overlaps, logo, label words, tap landing);
 - **transcribe the final mix** and compare it with the script, including the product name's pronunciation;

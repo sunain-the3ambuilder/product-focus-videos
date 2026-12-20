@@ -50,6 +50,18 @@ Free option: the pack's **local voices**: twelve original Kokoro-82M blends that
 - **If `local-voices/` isn't on the computer** (the installer copies only the skills), ask before downloading, then fetch only that folder: `git clone --depth 1 --filter=blob:none --sparse https://github.com/sunainuxdesigner-web/product-focus-videos ~/product-focus-voices && git -C ~/product-focus-voices sparse-checkout set local-voices voices`. Setup (a Python 3.10–3.12 venv, about 1 GB, plus a 330 MB model on first use) is in `local-voices/README.md`; state the size and ask first.
 - A new voice is a new recipe in `local-voices/voices/`: a weighted mix of Kokoro voicepacks, a speed and a language.
 
+### Local and cloned engines
+
+Engines that run on the computer (Kokoro, Chatterbox and similar) are free, but they need checks that a paid API does for you.
+
+- **Run-on after short lines.** Some engines keep talking after a short line ends and add seconds of made-up words. Transcribe every take with Whisper and word timestamps, and compare the words with the script.
+- **Trim every take** at the earlier of the energy end and the last expected word + 0.35 s. If a take runs on, keep only its first N expected words (N = the script's word count) and cut after the Nth word.
+- **Cache the word timings per take** (`<id>.words.json`), so a rebuild never re-transcribes. When Whisper's word count differs from the script's, spread the script's words over the spoken span; captions always use the script's spelling.
+- **Listen to the lines where Whisper misheard short words** (one-syllable nouns and verbs, names). A mishearing can mean a slurred word. Re-take only that line.
+- **Budget the time.** On a CPU, an engine like Chatterbox takes about 4–5 minutes a line, so 16 lines is over an hour. Say so up front, generate in the background, and skip takes that already exist.
+- **Don't pitch-shift a cloned voice hard.** Pitch and speed changes make it stop sounding like the voice the founder picked. Use the take as generated; if two characters share the voice, ask before shifting and play both versions.
+- **Consent and licence:** clone only a voice whose owner agreed, and check the licence of the engine and of any voice it was built from before anything is posted.
+
 ### A roster of switchable voices
 
 If the founder wants to keep several voices and switch between them, keep a roster file in the brand brain. It's a `voices.json` with, for each voice: a short name, the voice_id, the model, the accent and what it's best for. Keep one audition take per voice, all reading the same lines, plus a small listening page.

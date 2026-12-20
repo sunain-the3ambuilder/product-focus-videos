@@ -28,6 +28,7 @@ Every skill in the pack follows this file when a request doesn't fit the normal 
 | **The reference uses a song** | Never copy or rip the song. Note the mood and tempo. In `POST.md`, tell the user to add a song from Instagram's audio picker when posting (Creator accounts only), or use composed music |
 | **The reference is from a direct competitor** | Fine for structure. Never copy their words, their mascot, their look, or show their app |
 | **The reference breaks a rule** (swearing, fake stats, health claims, a fake customer) | Keep the structure, drop what breaks the rule, and say so |
+| **The reference shows a feature claim your product doesn't or mustn't make** (for example sending only happy customers to Google, which is review gating) | Check every feature beat against the product's rules and the platform's policies. Drop the claim and rebuild the beat around what the product really does, and tell the founder why |
 | **The reference needs something the user doesn't have** (a face on camera, two actors, a location) | Offer the closest honest swap: their avatar, their mascot, text on screen, or one person twice |
 
 ## Voice and presenters
@@ -41,6 +42,7 @@ Every skill in the pack follows this file when a request doesn't fit the normal 
 | **No avatar or mascot yet** | Offer: no presenter (product and text), the founder's cartoon avatar from one photo (`product-focus-avatar`), an original mascot (`product-focus-cast`), or the founder on camera. Never borrow a famous or another brand's character |
 | **A 3D mascot** | Use only the approved model; never redraw or recolour it. Render stills for approval first, then a clip library once (`ASSET-LIBRARY.md`); reels are assembled from it, never rendered whole |
 | **A video would render or generate something again** (3D frames, a voice line, avatar poses, a screen cut) | Check the asset library first (`asset_lib.py get` or `plan`) and reuse a match. Make only what's missing, save it there, and never keep heavy assets in `/tmp` |
+| **A local or cloned voice runs on or sounds wrong** (made-up words after a short line, a shifted pitch that no longer sounds like the voice) | Whisper every take, trim at the last expected word, re-take only the bad line, and don't pitch-shift without asking (`SOUND.md`, "Local and cloned engines") |
 | **Avatar of someone else** | Only with that person's clear consent |
 
 ## Output

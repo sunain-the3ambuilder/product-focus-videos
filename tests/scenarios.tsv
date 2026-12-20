@@ -39,3 +39,10 @@ Posting: Creator vs Business accounts	shared/INSTAGRAM-POSTING.md	**Creator or B
 Songs added at upload, never baked in	shared/INSTAGRAM-POSTING.md	**Named songs are added in Instagram's audio picker
 A video would render or generate an asset again	shared/EDGE-CASES.md	A video would render or generate something again
 Asset library: make once, reuse	shared/ASSET-LIBRARY.md	make it once, reuse it in every video
+A reference reel shows a feature claim the product mustn't make (review gating)	shared/EDGE-CASES.md	The reference shows a feature claim your product doesn't or mustn't make
+Replicate: check the reference's feature claims before copying a beat	formats/replicate.md	Check the reference's feature claims against your product's rules
+A local or cloned voice runs on after a short line	shared/SOUND.md	Run-on after short lines
+Don't pitch-shift a cloned voice without asking	shared/SOUND.md	Don't pitch-shift a cloned voice hard
+check.sh finds a python with numpy or says the check has not passed	shared/PIPELINE.md	This check has NOT passed
+render-film.mjs is run from the folder where Playwright is installed	shared/PIPELINE.md	it looks up Playwright from the folder you run it in
+check.sh exits 1 on a failed or skipped check	shared/PIPELINE.md	exits 1 on a failed or skipped check

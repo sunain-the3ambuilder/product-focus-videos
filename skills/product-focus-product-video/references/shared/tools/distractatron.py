@@ -1,7 +1,7 @@
 # The "Distractatron" check for a finished film (the CoComelon idea: find where a viewer would look away).
 # Reads the film at 10 fps in grey at 96×54 and flags every stretch where nothing new lands on screen for longer than
 # MAX seconds: no cut, no element popping in, no camera move. Small motion (a breathing button) doesn't count as "new".
-# Usage: python distractatron.py <film.mp4> [MAX=3.0]
+# Usage: python distractatron.py <film.mp4> [MAX=3.0]   (exits 1 if any stretch is longer than MAX)
 import subprocess, sys
 import numpy as np
 F = sys.argv[1]; MAX = float(sys.argv[2]) if len(sys.argv) > 2 else 3.0; FPS = 10; Wd, H = 96, 54
@@ -17,3 +17,4 @@ for t in list(t_ev) + [len(v) / FPS]:
     last = t
 print(f"{len(v) / FPS:.1f} s · {len(t_ev)} change samples · longest still stretch {max([b - a for a, b in gaps], default=0):.1f} s")
 for a, b in gaps: print(f"  still {a:6.1f} – {b:6.1f}  ({b - a:.1f} s)")
+sys.exit(1 if gaps else 0)
