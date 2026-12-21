@@ -1,0 +1,16 @@
+Product Focus Videos: local voices
+Copyright 2026 Product Focus Videos contributors
+
+The local voices are licensed under the Apache License, Version 2.0 (see APACHE-2.0.txt).
+It covers the voice recipes and voice code in shared/tools/say.py and say_clone.py.
+
+The voices are built on Kokoro-82M by hexgrad, licensed under the Apache License, Version 2.0:
+  https://huggingface.co/hexgrad/Kokoro-82M
+Each voice here is a recipe: a weighted average of Kokoro-82M's own voicepacks, plus a speed,
+a language and, for some voices, a small pitch, pause and tone setting. The model and its voicepacks are not
+included; they are downloaded from Hugging Face at a pinned revision when you first run say.py.
+
+The voices are original blends. They are not clones of any person or of any commercial voice,
+and no third-party voice recordings were used to make them.
+Some recipes were tuned by ear and by general measurements (pitch, pace, brightness) of typical
+narration. Those recordings were only measured: none of their audio is in any voice.

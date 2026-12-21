@@ -1,0 +1,304 @@
+{
+  "_note": "Starter voices. 'voices' are ElevenLabs voices (model eleven_v4; they use the user's own account and credits, and business use needs a paid plan). sarah, bella, brian, adam, liam, chris and eric are in every account; the others are in the ElevenLabs Voice Library: search the voice_id or label, or pick the closest. 'local' voices run on the user's computer with no account: python shared/tools/say.py \"text\" <name> out.mp3. pitch_hz: lower is deeper. Save the user's choice in video-brain/voices.json.",
+  "default": null,
+  "model_id": "eleven_v4",
+  "voices": {
+    "ameya": {
+      "voice_id": "ykb88DAudn0qYahWNIXF",
+      "label": "Ameya - Energetic, Indian Social Media",
+      "gender": "female",
+      "accent": "Indian English",
+      "best_for": "Reels and energetic promos"
+    },
+    "aryan": {
+      "voice_id": "ElIc9v5XQ6ti2wNsviQz",
+      "label": "Aryan - Clear Indian English Teacher",
+      "gender": "male",
+      "accent": "Indian English",
+      "best_for": "Step-by-step explainers, Hinglish"
+    },
+    "deepak": {
+      "voice_id": "kl7otY2fICBwLVzeNEb6",
+      "label": "Deepak - Confident Indian AI & Tech Expert",
+      "gender": "male",
+      "accent": "Indian English",
+      "best_for": "Tech, AI and launch videos"
+    },
+    "mayur": {
+      "voice_id": "9IAi5SvX5bAamiDIdLdI",
+      "label": "Mayur - Clear Indian English Narrator",
+      "gender": "male",
+      "accent": "Indian English",
+      "best_for": "Calm narration, investor videos"
+    },
+    "bella": {
+      "voice_id": "hpp4J3VqNfWAUOO0d1Us",
+      "label": "Bella - Professional, Bright, Warm",
+      "gender": "female",
+      "accent": "American",
+      "best_for": "Bright, friendly product videos"
+    },
+    "sarah": {
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "label": "Sarah - Mature, Reassuring, Confident",
+      "gender": "female",
+      "accent": "American",
+      "best_for": "Trustworthy product films, investor videos"
+    },
+    "bismil": {
+      "voice_id": "RWvWdFMuZr98zFeIHh4p",
+      "label": "Bismil - Charismatic Engaging Creator",
+      "gender": "male",
+      "accent": "Indian English",
+      "best_for": "Creator reels with personality; the intro reel voice",
+      "pitch_hz": 159
+    },
+    "brian": {
+      "voice_id": "nPczCjzI2devNBz1zQrb",
+      "label": "Brian - Deep, Resonant and Comforting",
+      "gender": "male",
+      "accent": "American",
+      "best_for": "Deep, warm narration; faceless reels",
+      "pitch_hz": 117
+    },
+    "adam": {
+      "voice_id": "pNInz6obpgDQGcFmaJgB",
+      "label": "Adam - Dominant, Firm",
+      "gender": "male",
+      "accent": "American",
+      "best_for": "The deepest default voice; bold hooks",
+      "pitch_hz": 112
+    },
+    "ian": {
+      "voice_id": "uC1r2TVqMMkHyjSAteKk",
+      "label": "Ian - Deep, Punchy Social Hook",
+      "gender": "male",
+      "accent": "American",
+      "best_for": "Punchy, fast reel hooks",
+      "pitch_hz": 121
+    },
+    "liam": {
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "label": "Liam - Energetic, Social Media Creator",
+      "gender": "male",
+      "accent": "American",
+      "best_for": "Young, energetic reels and shorts",
+      "pitch_hz": 125
+    },
+    "chris": {
+      "voice_id": "iP95p4xoKVk53GoZ742B",
+      "label": "Chris - Charming, Down-to-Earth",
+      "gender": "male",
+      "accent": "American",
+      "best_for": "Natural, conversational explainers",
+      "pitch_hz": 131
+    },
+    "eric": {
+      "voice_id": "cjVigY5qzO86Huf0OWal",
+      "label": "Eric - Smooth, Trustworthy",
+      "gender": "male",
+      "accent": "American",
+      "best_for": "Smooth, calm product videos",
+      "pitch_hz": 163
+    },
+    "nikhil": {
+      "voice_id": "LJzXgvcZP7awSIDkiJSn",
+      "label": "Nikhil - Deep, Warm baritone",
+      "gender": "male",
+      "accent": "Indian English",
+      "best_for": "Cinematic narration, trailers",
+      "pitch_hz": 162
+    },
+    "akshay": {
+      "voice_id": "LI5GStUqX2yyFznzb8TG",
+      "label": "Akshay - Deep, Calm and Composed",
+      "gender": "male",
+      "accent": "Indian English",
+      "best_for": "Relaxed, deep reels and podcasts",
+      "pitch_hz": 127
+    },
+    "bunty": {
+      "voice_id": "FZkK3TvQ0pjyDmT8fzIW",
+      "label": "Bunty - Punchy, Crisp and Reel King",
+      "gender": "male",
+      "accent": "Indian English / Hindi",
+      "best_for": "Punchy reels, Hindi and Hinglish skits",
+      "pitch_hz": 152
+    },
+    "lokesh": {
+      "voice_id": "QcoyYxMZfX69P4DjVwLG",
+      "label": "Lokesh - Deep, Husky Narrator",
+      "gender": "male",
+      "accent": "Indian English",
+      "best_for": "Steady documentary narration",
+      "pitch_hz": 205
+    }
+  },
+  "local": {
+    "engine": "kokoro-82m",
+    "licence": "Apache-2.0",
+    "say": "python shared/tools/say.py \"<line>\" <name> <out.mp3>",
+    "voices": {
+      "granite": {
+        "engine": "kokoro",
+        "role": "Deep, firm male hook voice (American)",
+        "gender": "male",
+        "accent": "American",
+        "best_for": "Bold reel hooks (deepest)",
+        "pitch_hz": 110
+      },
+      "harbor": {
+        "engine": "kokoro",
+        "role": "Deep, warm male narrator (American)",
+        "gender": "male",
+        "accent": "American",
+        "best_for": "Deep narration, faceless reels, launch videos",
+        "pitch_hz": 118
+      },
+      "flint": {
+        "engine": "kokoro",
+        "role": "Punchy male hook voice (American)",
+        "gender": "male",
+        "accent": "American",
+        "best_for": "Fast, punchy reel hooks",
+        "pitch_hz": 123
+      },
+      "sprint": {
+        "engine": "kokoro",
+        "role": "Young, energetic male (American)",
+        "gender": "male",
+        "accent": "American",
+        "best_for": "Reels and Shorts with energy",
+        "pitch_hz": 124
+      },
+      "porter": {
+        "engine": "kokoro",
+        "role": "Natural, conversational male (American)",
+        "gender": "male",
+        "accent": "American",
+        "best_for": "Conversational explainers",
+        "pitch_hz": 129
+      },
+      "sable": {
+        "engine": "kokoro",
+        "role": "Smooth, calm male (American)",
+        "gender": "male",
+        "accent": "American",
+        "best_for": "Calm product videos",
+        "pitch_hz": 163
+      },
+      "marigold": {
+        "engine": "kokoro",
+        "role": "Bright, warm female (American)",
+        "gender": "female",
+        "accent": "American",
+        "best_for": "Friendly product videos",
+        "pitch_hz": 193
+      },
+      "juniper": {
+        "engine": "kokoro",
+        "role": "Mature, reassuring female (American)",
+        "gender": "female",
+        "accent": "American",
+        "best_for": "Trustworthy product films, investor videos",
+        "pitch_hz": 172
+      },
+      "zinnia": {
+        "engine": "kokoro",
+        "role": "Energetic female (American)",
+        "gender": "female",
+        "accent": "American",
+        "best_for": "Upbeat reels and promos",
+        "pitch_hz": 184
+      },
+      "tarang": {
+        "engine": "kokoro",
+        "role": "Indian English male narrator (English text, Indian timbre)",
+        "gender": "male",
+        "accent": "Indian English / Hindi",
+        "best_for": "Indian English narration",
+        "pitch_hz": 126
+      },
+      "tarang-hi": {
+        "engine": "kokoro",
+        "role": "Hindi / Hinglish male narrator (Hindi G2P, write Hindi in Devanagari)",
+        "gender": "male",
+        "accent": "Indian English / Hindi",
+        "best_for": "Hindi and Hinglish lines",
+        "pitch_hz": 123
+      },
+      "saanjh": {
+        "engine": "kokoro",
+        "role": "Indian English / Hinglish female (bright, friendly)",
+        "gender": "female",
+        "accent": "Indian English / Hindi",
+        "best_for": "Indian English and Hinglish reels",
+        "pitch_hz": 198
+      },
+      "rang": {
+        "engine": "kokoro",
+        "role": "Charismatic creator, male (Indian English)",
+        "gender": "male",
+        "accent": "Indian English / Hindi",
+        "best_for": "Creator reels with personality",
+        "pitch_hz": 154
+      },
+      "toofan": {
+        "engine": "kokoro",
+        "role": "Punchy male (Indian English and Hindi)",
+        "gender": "male",
+        "accent": "Indian English / Hindi",
+        "best_for": "Punchy reels, Hindi and Hinglish skits",
+        "pitch_hz": 154
+      },
+      "megh": {
+        "engine": "kokoro",
+        "role": "Warm baritone, male (Indian English)",
+        "gender": "male",
+        "accent": "Indian English",
+        "best_for": "Cinematic narration, trailers",
+        "pitch_hz": 157
+      },
+      "dhuan": {
+        "engine": "kokoro",
+        "role": "Husky documentary male (Indian English)",
+        "gender": "male",
+        "accent": "Indian English / Hindi",
+        "best_for": "Documentary narration",
+        "pitch_hz": 178
+      },
+      "nadi": {
+        "engine": "kokoro",
+        "role": "Calm narrator, male (Indian English)",
+        "gender": "male",
+        "accent": "Indian English",
+        "best_for": "Calm narration, investor videos",
+        "pitch_hz": 158
+      },
+      "sutra": {
+        "engine": "kokoro",
+        "role": "Clear teacher, male (Indian English)",
+        "gender": "male",
+        "accent": "Indian English / Hindi",
+        "best_for": "Step-by-step explainers",
+        "pitch_hz": 157
+      },
+      "shikhar": {
+        "engine": "kokoro",
+        "role": "Confident tech voice, male (Indian English)",
+        "gender": "male",
+        "accent": "Indian English",
+        "best_for": "Tech, AI and launch videos",
+        "pitch_hz": 167
+      },
+      "kesar": {
+        "engine": "kokoro",
+        "role": "Energetic female (Indian English)",
+        "gender": "female",
+        "accent": "Indian English",
+        "best_for": "Reels and energetic promos",
+        "pitch_hz": 232
+      }
+    }
+  }
+}

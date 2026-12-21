@@ -1,0 +1,9 @@
+Product Focus Videos: AI Video Studio
+Copyright (c) 2026 the author of Product Focus Videos. All rights reserved.
+
+Your use of this edition follows the buyer licence of the marketplace where you bought it. The videos, pictures, captions and
+other results you make with it are yours, for personal and commercial use, including any part of shared/tools that has to
+be inside them to work (for example talking-avatar.js in a video page). Check the licence of every voice, song, font, photo
+and recording you put in them.
+
+shared/tools/say.py includes voice recipes licensed under the Apache License 2.0: see shared/licenses/.
